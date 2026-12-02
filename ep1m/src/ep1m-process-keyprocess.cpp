@@ -23,34 +23,13 @@ void EP1m::keyProcess(const simulator_time_t& t, const double& dt)
 
     tumbler_power_supply.step(t.simulation_seconds, dt);
 
-    // Автозапуск
+    // Обработка управляющих сигналов от IOController (автозапуск,
+    // автовыключение и зеркалирование тумблеров/кнопок)
+    stepControls(t.simulation_seconds, dt);
+
+    // Если запущена программа автозапуска/автовыключения - дальше не обрабатываем
     if (autoStartTimer->isStarted())
     {
-        return;
-    }
-
-    if (getKeyState(KEY_R, CAB1) && isAlt(CAB1) && initAutostartProgram(CAB1))
-    {
-        autoStartTimer->start();
-        return;
-    }
-
-    if (getKeyState(KEY_R, CAB2) && isAlt(CAB2) && initAutostartProgram(CAB2))
-    {
-        autoStartTimer->start();
-        return;
-    }
-
-    // Автовыключение
-    if (getKeyState(KEY_T, CAB1) && isAlt(CAB1) && initShutdownProgram(CAB1))
-    {
-        autoStartTimer->start();
-        return;
-    }
-
-    if (getKeyState(KEY_T, CAB2) && isAlt(CAB2) && initShutdownProgram(CAB2))
-    {
-        autoStartTimer->start();
         return;
     }
 
@@ -97,22 +76,6 @@ void EP1m::keyProcess(const simulator_time_t& t, const double& dt)
 
         // Тумблеры в кабинах
         tumblers_panel[cab_idx]->step(t.simulation_seconds, dt);
-
-        for (size_t i = 0; i < TUMBLERS_COUNT; ++i)
-        {
-            if ((i == BUTTON_RBS) && control_signals.analogSignal[CS_RBS].is_active)
-            {
-                // реагируем на состояние РБС на внешнем пульте
-                if (static_cast<bool>(control_signals.analogSignal[CS_RBS].cur_value))
-                    tumblers[BUTTON_RBS][cab_idx].set();
-                else
-                    tumblers[BUTTON_RBS][cab_idx].reset();
-            }
-            else
-            {
-                tumblers[i][cab_idx].step(t.simulation_seconds, dt);
-            }
-        }
 
         for (size_t i = 0; i < SWITCHERS_COUNT; ++i)
         {

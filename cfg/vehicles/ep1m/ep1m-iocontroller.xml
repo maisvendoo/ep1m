@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+
+	<Common>
+		<CabinesNum>2</CabinesNum>
+	</Common>
+
+	<!-- Тумблер "Выбор комплекта МПК-1/2" -->
+	<Control>
+		<ID>100</ID>
+		<Name>МПК-1/2</Name>
+		<Description>Тумблер выбора комплекта</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_6</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<!-- Тумблер "Выбор режима управления" -->
+	<Control>
+		<ID>101</ID>
+		<Name>Автоматическое регулирование</Name>
+		<Description>Тумблер выбора режима управления (авто/ручное)</Description>
+		<Type>Toggle</Type>
+		<value1>1.0</value1>
+		<value2>1.0</value2>
+		<KeyName>KEY_F</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<!-- Цвет левого буферного огня -->
+	<Control>
+		<ID>102</ID>
+		<Name>Цвет буферного левого</Name>
+		<Description>Переключение красного/белого цвета</Description>
+		<Type>Toggle</Type>
+		<value1>1.0</value1>
+		<value2>1.0</value2>
+		<KeyName>KEY_G</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<KeyModOffName>Alt</KeyModOffName>
+	</Control>
+
+	<!-- Включение левого буферного огня -->
+	<Control>
+		<ID>103</ID>
+		<Name>Буферный левый</Name>
+		<Description>Включение левого буферного огня</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_G</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<!-- Включение правого буферного огня -->
+	<Control>
+		<ID>104</ID>
+		<Name>Буферный правый</Name>
+		<Description>Включение правого буферного огня</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_J</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<!-- Цвет правого буферного огня -->
+	<Control>
+		<ID>105</ID>
+		<Name>Цвет буферного правого</Name>
+		<Description>Переключение красного/белого цвета</Description>
+		<Type>Toggle</Type>
+		<value1>1.0</value1>
+		<value2>1.0</value2>
+		<KeyName>KEY_J</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<KeyModOffName>Alt</KeyModOffName>
+	</Control>
+
+	<!-- Прожектор тусклый -->
+	<Control>
+		<ID>106</ID>
+		<Name>Прожектор тускло</Name>
+		<Description>Включение прожектора (тускло)</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_H</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<!-- Прожектор яркий -->
+	<Control>
+		<ID>107</ID>
+		<Name>Прожектор ярко</Name>
+		<Description>Включение прожектора (ярко)</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_H</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<KeyModOffName>Alt</KeyModOffName>
+	</Control>
+
+	<!-- Освещение кабины тусклое -->
+	<Control>
+		<ID>108</ID>
+		<Name>Освещение кабины тускло</Name>
+		<Description>Включение освещения кабины (тускло)</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_K</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<!-- Освещение кабины яркое -->
+	<Control>
+		<ID>109</ID>
+		<Name>Освещение кабины ярко</Name>
+		<Description>Включение освещения кабины (ярко)</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_K</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<KeyModOffName>Alt</KeyModOffName>
+	</Control>
+
+	<!-- Освещение кабины зелёное -->
+	<Control>
+		<ID>110</ID>
+		<Name>Освещение кабины зелёное</Name>
+		<Description>Включение зелёного освещения кабины</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Backslash</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<KeyModOffName>Alt</KeyModOffName>
+	</Control>
+
+	<!-- Освещение приборов -->
+	<Control>
+		<ID>111</ID>
+		<Name>Подсветка приборов</Name>
+		<Description>Включение подсветки приборов и пульта</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_L</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<KeyModOffName>Alt</KeyModOffName>
+	</Control>
+
+	<!-- Напряжение батареи или ЭПТ -->
+	<Control>
+		<ID>112</ID>
+		<Name>Напряжение батареи или ЭПТ</Name>
+		<Description>Тумблер выбора источника напряжения</Description>
+		<Type>Toggle</Type>
+		<value1>1.0</value1>
+		<value2>1.0</value2>
+		<KeyName>KEY_5</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<!-- Кнопка "Отпуск тормозов" -->
+	<Control>
+		<ID>113</ID>
+		<Name>Отпуск тормозов</Name>
+		<Description>Кнопка отпуска тормозов</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Slash</KeyName>
+	</Control>
+
+	<!-- Кнопка "Компрессор" -->
+	<Control>
+		<ID>114</ID>
+		<Name>Компрессор</Name>
+		<Description>Кнопка включения компрессора</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_R</KeyName>
+	</Control>
+
+	<!-- Тумблер "Сигнализация БС-002" -->
+	<Control>
+		<ID>115</ID>
+		<Name>Сигнализация БС-002</Name>
+		<Description>Включение блока сигнализации</Description>
+		<Type>Toggle</Type>
+		<value1>1.0</value1>
+		<value2>1.0</value2>
+		<KeyName>KEY_8</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<!-- Тумблер "ПЧФ" -->
+	<Control>
+		<ID>116</ID>
+		<Name>ПЧФ</Name>
+		<Description>Включение преобразователя частоты фаз</Description>
+		<Type>Toggle</Type>
+		<value1>1.0</value1>
+		<value2>1.0</value2>
+		<KeyName>KEY_7</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<!-- Рукоятка бдительности -->
+	<Control>
+		<ID>117</ID>
+		<Name>Рукоятка бдительности</Name>
+		<Description>Подтверждение бдительности</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Z</KeyName>
+	</Control>
+
+	<!-- Рукоятка бдительности специальная -->
+	<Control>
+		<ID>118</ID>
+		<Name>Рукоятка бдительности специальная</Name>
+		<Description>Подтверждение бдительности при срабатывании УКБМ</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_M</KeyName>
+	</Control>
+
+	<!-- Автозапуск -->
+	<Control>
+		<ID>119</ID>
+		<Name>Автозапуск</Name>
+		<Description>Запуск программы автозапуска</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_R</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+	</Control>
+
+	<!-- Автовыключение -->
+	<Control>
+		<ID>120</ID>
+		<Name>Автовыключение</Name>
+		<Description>Запуск программы автовыключения</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_T</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+	</Control>
+
+</Config>

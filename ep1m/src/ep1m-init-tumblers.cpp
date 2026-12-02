@@ -116,55 +116,32 @@ void EP1m::initControl(const QString &modules_dir, const QString &custom_cfg_dir
         tumblers[TUMBLER_SAND_ON_EMERGENCY][cab_idx].setInitState(false);
 
         // Тумблер "Выбор комплекта: МПК-1 или МПК-2"
-        tumblers[TUMBLER_MPK][cab_idx].setKeySymbolOn(KEY_6);
-        tumblers[TUMBLER_MPK][cab_idx].setKeyModifierOn(MODIFIER_OnlyShift);
-        tumblers[TUMBLER_MPK][cab_idx].setKeySymbolOff(KEY_6);
-        tumblers[TUMBLER_MPK][cab_idx].setKeyModifierOff(MODIFIER_OnlyControl);
-        tumblers[TUMBLER_MPK][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Управление через IOController
+        tumblers[TUMBLER_MPK][cab_idx].setInitState(false);
 
         // Кнопка "Возврат реле (защиты вспом. машин)"
         // Не реализовано в схеме
         tumblers[BUTTON_RETURN_AUX_PROTECTION][cab_idx].setInitState(false);
 
         // Тумблер "Выбор режима управления"
-        tumblers[TUMBLER_AUTO_MODE][cab_idx].setKeySymbolOn(KEY_F);
-        tumblers[TUMBLER_AUTO_MODE][cab_idx].setKeyModifierOn(MODIFIER_OnlyShift);
-        tumblers[TUMBLER_AUTO_MODE][cab_idx].setKeySymbolOff(KEY_F);
-        tumblers[TUMBLER_AUTO_MODE][cab_idx].setKeyModifierOff(MODIFIER_OnlyControl);
-        tumblers[TUMBLER_AUTO_MODE][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Управление через IOController
         // Автоматическое регулирование по умолчанию
         tumblers[TUMBLER_AUTO_MODE][cab_idx].setInitState(true);
 
         // Панель на средней тумбе
         // Цвет левого буферного огня
-        tumblers[TUMBLER_BUFFERCOLOR_L][cab_idx].setKeySymbolOn(KEY_G);
-        tumblers[TUMBLER_BUFFERCOLOR_L][cab_idx].setKeyModifierOn(MODIFIER_OnlyAlt);
-        tumblers[TUMBLER_BUFFERCOLOR_L][cab_idx].setKeySymbolOff(KEY_G);
-        tumblers[TUMBLER_BUFFERCOLOR_L][cab_idx].setKeyModifierOff(MODIFIER_OnlyAlt);
-        tumblers[TUMBLER_BUFFERCOLOR_L][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Управление через IOController
         // Белый по умолчанию
         tumblers[TUMBLER_BUFFERCOLOR_L][cab_idx].setInitState(true);
 
         // Включение левого буферного огня
-        tumblers[TUMBLER_BUFFERLIGHT_L][cab_idx].setKeySymbolOn(KEY_G);
-        tumblers[TUMBLER_BUFFERLIGHT_L][cab_idx].setKeyModifierOn(MODIFIER_OnlyShift);
-        tumblers[TUMBLER_BUFFERLIGHT_L][cab_idx].setKeySymbolOff(KEY_G);
-        tumblers[TUMBLER_BUFFERLIGHT_L][cab_idx].setKeyModifierOff(MODIFIER_OnlyControl);
-        tumblers[TUMBLER_BUFFERLIGHT_L][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Управление через IOController
 
         // Включение правого буферного огня
-        tumblers[TUMBLER_BUFFERLIGHT_R][cab_idx].setKeySymbolOn(KEY_J);
-        tumblers[TUMBLER_BUFFERLIGHT_R][cab_idx].setKeyModifierOn(MODIFIER_OnlyShift);
-        tumblers[TUMBLER_BUFFERLIGHT_R][cab_idx].setKeySymbolOff(KEY_J);
-        tumblers[TUMBLER_BUFFERLIGHT_R][cab_idx].setKeyModifierOff(MODIFIER_OnlyControl);
-        tumblers[TUMBLER_BUFFERLIGHT_R][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Управление через IOController
 
         // Цвет правого буферного огня
-        tumblers[TUMBLER_BUFFERCOLOR_R][cab_idx].setKeySymbolOn(KEY_J);
-        tumblers[TUMBLER_BUFFERCOLOR_R][cab_idx].setKeyModifierOn(MODIFIER_OnlyAlt);
-        tumblers[TUMBLER_BUFFERCOLOR_R][cab_idx].setKeySymbolOff(KEY_J);
-        tumblers[TUMBLER_BUFFERCOLOR_R][cab_idx].setKeyModifierOff(MODIFIER_OnlyAlt);
-        tumblers[TUMBLER_BUFFERCOLOR_R][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Управление через IOController
         // Белый по умолчанию
         tumblers[TUMBLER_BUFFERCOLOR_R][cab_idx].setInitState(true);
 
@@ -174,46 +151,22 @@ void EP1m::initControl(const QString &modules_dir, const QString &custom_cfg_dir
         tumblers[TUMBLER_SHASSIS_LIGHT][cab_idx].setInitState(false);
 
         // Тумблер "Прожектор тусклый"
-        tumblers[TUMBLER_SPOTLIGHT_LOW][cab_idx].setKeySymbolOn(KEY_H);
-        tumblers[TUMBLER_SPOTLIGHT_LOW][cab_idx].setKeyModifierOn(MODIFIER_OnlyShift);
-        tumblers[TUMBLER_SPOTLIGHT_LOW][cab_idx].setKeySymbolOff(KEY_H);
-        tumblers[TUMBLER_SPOTLIGHT_LOW][cab_idx].setKeyModifierOff(MODIFIER_OnlyControl);
-        tumblers[TUMBLER_SPOTLIGHT_LOW][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Управление через IOController
 
         // Тумблер "Прожектор яркий"
-        tumblers[TUMBLER_SPOTLIGHT_HIGH][cab_idx].setKeySymbolOn(KEY_H);
-        tumblers[TUMBLER_SPOTLIGHT_HIGH][cab_idx].setKeyModifierOn(MODIFIER_OnlyAlt);
-        tumblers[TUMBLER_SPOTLIGHT_HIGH][cab_idx].setKeySymbolOff(KEY_H);
-        tumblers[TUMBLER_SPOTLIGHT_HIGH][cab_idx].setKeyModifierOff(MODIFIER_OnlyAlt);
-        tumblers[TUMBLER_SPOTLIGHT_HIGH][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Управление через IOController
 
         // Тумблер "Освещение кабины тускло"
-        tumblers[TUMBLER_CAB_LIGHT_LOW][cab_idx].setKeySymbolOn(KEY_K);
-        tumblers[TUMBLER_CAB_LIGHT_LOW][cab_idx].setKeyModifierOn(MODIFIER_OnlyShift);
-        tumblers[TUMBLER_CAB_LIGHT_LOW][cab_idx].setKeySymbolOff(KEY_K);
-        tumblers[TUMBLER_CAB_LIGHT_LOW][cab_idx].setKeyModifierOff(MODIFIER_OnlyControl);
-        tumblers[TUMBLER_CAB_LIGHT_LOW][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Управление через IOController
 
         // Тумблер "Освещение кабины ярко"
-        tumblers[TUMBLER_CAB_LIGHT_HIGH][cab_idx].setKeySymbolOn(KEY_K);
-        tumblers[TUMBLER_CAB_LIGHT_HIGH][cab_idx].setKeyModifierOn(MODIFIER_OnlyAlt);
-        tumblers[TUMBLER_CAB_LIGHT_HIGH][cab_idx].setKeySymbolOff(KEY_K);
-        tumblers[TUMBLER_CAB_LIGHT_HIGH][cab_idx].setKeyModifierOff(MODIFIER_OnlyAlt);
-        tumblers[TUMBLER_CAB_LIGHT_HIGH][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Управление через IOController
 
         // Тумблер "Освещение кабины зелёный свет"
-        tumblers[TUMBLER_CAB_LIGHT_GREEN][cab_idx].setKeySymbolOn(KEY_Backslash);
-        tumblers[TUMBLER_CAB_LIGHT_GREEN][cab_idx].setKeyModifierOn(MODIFIER_OnlyAlt);
-        tumblers[TUMBLER_CAB_LIGHT_GREEN][cab_idx].setKeySymbolOff(KEY_Backslash);
-        tumblers[TUMBLER_CAB_LIGHT_GREEN][cab_idx].setKeyModifierOff(MODIFIER_OnlyAlt);
-        tumblers[TUMBLER_CAB_LIGHT_GREEN][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Управление через IOController
 
         // Тумблер "Освещение приборов и пульта"
-        tumblers[TUMBLER_DEVICES_LIGHT][cab_idx].setKeySymbolOn(KEY_L);
-        tumblers[TUMBLER_DEVICES_LIGHT][cab_idx].setKeyModifierOn(MODIFIER_OnlyAlt);
-        tumblers[TUMBLER_DEVICES_LIGHT][cab_idx].setKeySymbolOff(KEY_L);
-        tumblers[TUMBLER_DEVICES_LIGHT][cab_idx].setKeyModifierOff(MODIFIER_OnlyAlt);
-        tumblers[TUMBLER_DEVICES_LIGHT][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Управление через IOController
 
         // Регулятор "Яркость освещения пульта"
         // Не реализовано
@@ -236,43 +189,23 @@ void EP1m::initControl(const QString &modules_dir, const QString &custom_cfg_dir
         switchers[SWITCHER_DEVICES_BRIGHTNESS][cab_idx].setInitPosition(1);
 
         // Тумблер "Напряжение батареи или напряжение СПН ЭПТ"
-        tumblers[TUMBLER_BATTERY_OR_EPB_VOLTAGE][cab_idx].setKeySymbolOn(KEY_5);
-        tumblers[TUMBLER_BATTERY_OR_EPB_VOLTAGE][cab_idx].setKeyModifierOn(MODIFIER_OnlyShift);
-        tumblers[TUMBLER_BATTERY_OR_EPB_VOLTAGE][cab_idx].setKeySymbolOff(KEY_5);
-        tumblers[TUMBLER_BATTERY_OR_EPB_VOLTAGE][cab_idx].setKeyModifierOff(MODIFIER_OnlyControl);
-        tumblers[TUMBLER_BATTERY_OR_EPB_VOLTAGE][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Управление через IOController
         tumblers[TUMBLER_BATTERY_OR_EPB_VOLTAGE][cab_idx].setInitState(true);
 
         // Панель на столешнице слева
         // Кнопка "Отпуск тормозов"
-        tumblers[BUTTON_RELEASE_BRAKES][cab_idx].setKeySymbolOn(KEY_Slash);
-        tumblers[BUTTON_RELEASE_BRAKES][cab_idx].setKeyModifierOn(ANY_MODIFIERS);
-        tumblers[BUTTON_RELEASE_BRAKES][cab_idx].setKeySymbolOff(KEY_Undefined);
-        tumblers[BUTTON_RELEASE_BRAKES][cab_idx].setKeyModifierOff(KEY_Undefined);
-        tumblers[BUTTON_RELEASE_BRAKES][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Управление через IOController
 
         // Кнопка "Компрессор"
-        tumblers[BUTTON_COMPRESSOR][cab_idx].setKeySymbolOn(KEY_R);
-        tumblers[BUTTON_COMPRESSOR][cab_idx].setKeyModifierOn(KEY_Undefined);
-        tumblers[BUTTON_COMPRESSOR][cab_idx].setKeySymbolOff(KEY_Undefined);
-        tumblers[BUTTON_COMPRESSOR][cab_idx].setKeyModifierOff(KEY_Undefined);
-        tumblers[BUTTON_COMPRESSOR][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Управление через IOController
 
         // Тумблер "Сигнализация"
-        tumblers[TUMBLER_SIGNAL_PANEL_BS_002][cab_idx].setKeySymbolOn(KEY_8);
-        tumblers[TUMBLER_SIGNAL_PANEL_BS_002][cab_idx].setKeyModifierOn(MODIFIER_OnlyShift);
-        tumblers[TUMBLER_SIGNAL_PANEL_BS_002][cab_idx].setKeySymbolOff(KEY_8);
-        tumblers[TUMBLER_SIGNAL_PANEL_BS_002][cab_idx].setKeyModifierOff(MODIFIER_OnlyControl);
-        tumblers[TUMBLER_SIGNAL_PANEL_BS_002][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Управление через IOController
         // Включен по умолчанию
         tumblers[TUMBLER_SIGNAL_PANEL_BS_002][cab_idx].setInitState(true);
 
         // Тумблер "ПЧФ (преобразователь частоты фаз)"
-        tumblers[TUMBLER_PCHF][cab_idx].setKeySymbolOn(KEY_7);
-        tumblers[TUMBLER_PCHF][cab_idx].setKeyModifierOn(MODIFIER_OnlyShift);
-        tumblers[TUMBLER_PCHF][cab_idx].setKeySymbolOff(KEY_7);
-        tumblers[TUMBLER_PCHF][cab_idx].setKeyModifierOff(MODIFIER_OnlyControl);
-        tumblers[TUMBLER_PCHF][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Управление через IOController
         // Включен по умолчанию
         tumblers[TUMBLER_PCHF][cab_idx].setInitState(true);
 
@@ -281,17 +214,8 @@ void EP1m::initControl(const QString &modules_dir, const QString &custom_cfg_dir
         tumblers[TUMBLER_USAVP][cab_idx].setInitState(false);
 
         // Рукоятки бдительности
-        tumblers[BUTTON_RB][cab_idx].setKeySymbolOn(KEY_Z);
-        tumblers[BUTTON_RB][cab_idx].setKeyModifierOn(ANY_MODIFIERS);
-        tumblers[BUTTON_RB][cab_idx].setKeySymbolOff(KEY_Undefined);
-        tumblers[BUTTON_RB][cab_idx].setKeyModifierOff(KEY_Undefined);
-        tumblers[BUTTON_RB][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Управление через IOController
 
-        tumblers[BUTTON_RBS][cab_idx].setKeySymbolOn(KEY_M);
-        tumblers[BUTTON_RBS][cab_idx].setKeyModifierOn(ANY_MODIFIERS);
-        tumblers[BUTTON_RBS][cab_idx].setKeySymbolOff(KEY_Undefined);
-        tumblers[BUTTON_RBS][cab_idx].setKeyModifierOff(KEY_Undefined);
-        tumblers[BUTTON_RBS][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
 
         //tumblers[BUTTON_RBP][cab_idx].setKeySymbolOn(KEY_Tilde);
         //tumblers[BUTTON_RBP][cab_idx].setKeyModifierOn(ANY_MODIFIERS);

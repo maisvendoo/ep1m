@@ -18,6 +18,9 @@
 
 		<CustomModulesDir>ep1m</CustomModulesDir>
 
+		<IOControllerModule>ep1m-iocontroller</IOControllerModule>
+		<IOControllerConfig>ep1m-iocontroller</IOControllerConfig>
+
 		<AutopilotModule>ep1m-autopilot</AutopilotModule>
 		<AutopilotConfig>ep1m-autopilot</AutopilotConfig>
 

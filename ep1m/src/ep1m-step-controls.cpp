@@ -1,0 +1,115 @@
+#include    "ep1m.h"
+
+#include    <ep1m-controls.h>
+
+//------------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------------
+void EP1m::stepControls(const double& t, const double& dt)
+{
+    // Автозапуск / автовыключение
+    // Отсекаем управление, если идёт соответствующая программа
+    if (autoStartTimer->isStarted())
+    {
+        return;
+    }
+
+    for (auto cab_idx : {CAB1, CAB2})
+    {
+        // Автозапуск по нажатию кнопки в текущей кабине
+        if (vc_inputs.getBool(cab_idx, EP1M_CTRL_AUTOSTART_PROGRAM))
+        {
+            if (initAutostartProgram(cab_idx))
+            {
+                autoStartTimer->start();
+            }
+
+            initClientInputSignal(cab_idx, EP1M_CTRL_AUTOSTART_PROGRAM, 0.0f);
+
+            return;
+        }
+
+        // Автовыключение по нажатию кнопки в текущей кабине
+        if (vc_inputs.getBool(cab_idx, EP1M_CTRL_AUTOSHUTDOWN_PROGRAM))
+        {
+            if (initShutdownProgram(cab_idx))
+            {
+                autoStartTimer->start();
+            }
+
+            initClientInputSignal(cab_idx, EP1M_CTRL_AUTOSHUTDOWN_PROGRAM, 0.0f);
+
+            return;
+        }
+    }
+
+    // Зеркалирование состояния тумблеров и кнопок из vc_inputs
+    for (auto cab_idx : {CAB1, CAB2})
+    {
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_MPK) ?
+            tumblers[TUMBLER_MPK][cab_idx].set() : tumblers[TUMBLER_MPK][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_AUTO_MODE) ?
+            tumblers[TUMBLER_AUTO_MODE][cab_idx].set() : tumblers[TUMBLER_AUTO_MODE][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_BUFFERCOLOR_L) ?
+            tumblers[TUMBLER_BUFFERCOLOR_L][cab_idx].set() : tumblers[TUMBLER_BUFFERCOLOR_L][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_BUFFERLIGHT_L) ?
+            tumblers[TUMBLER_BUFFERLIGHT_L][cab_idx].set() : tumblers[TUMBLER_BUFFERLIGHT_L][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_BUFFERLIGHT_R) ?
+            tumblers[TUMBLER_BUFFERLIGHT_R][cab_idx].set() : tumblers[TUMBLER_BUFFERLIGHT_R][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_BUFFERCOLOR_R) ?
+            tumblers[TUMBLER_BUFFERCOLOR_R][cab_idx].set() : tumblers[TUMBLER_BUFFERCOLOR_R][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_SPOTLIGHT_LOW) ?
+            tumblers[TUMBLER_SPOTLIGHT_LOW][cab_idx].set() : tumblers[TUMBLER_SPOTLIGHT_LOW][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_SPOTLIGHT_HIGH) ?
+            tumblers[TUMBLER_SPOTLIGHT_HIGH][cab_idx].set() : tumblers[TUMBLER_SPOTLIGHT_HIGH][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_CAB_LIGHT_LOW) ?
+            tumblers[TUMBLER_CAB_LIGHT_LOW][cab_idx].set() : tumblers[TUMBLER_CAB_LIGHT_LOW][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_CAB_LIGHT_HIGH) ?
+            tumblers[TUMBLER_CAB_LIGHT_HIGH][cab_idx].set() : tumblers[TUMBLER_CAB_LIGHT_HIGH][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_CAB_LIGHT_GREEN) ?
+            tumblers[TUMBLER_CAB_LIGHT_GREEN][cab_idx].set() : tumblers[TUMBLER_CAB_LIGHT_GREEN][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_DEVICES_LIGHT) ?
+            tumblers[TUMBLER_DEVICES_LIGHT][cab_idx].set() : tumblers[TUMBLER_DEVICES_LIGHT][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_BATTERY_OR_EPB_VOLTAGE) ?
+            tumblers[TUMBLER_BATTERY_OR_EPB_VOLTAGE][cab_idx].set() : tumblers[TUMBLER_BATTERY_OR_EPB_VOLTAGE][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_RELEASE_BRAKES) ?
+            tumblers[BUTTON_RELEASE_BRAKES][cab_idx].set() : tumblers[BUTTON_RELEASE_BRAKES][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_COMPRESSOR) ?
+            tumblers[BUTTON_COMPRESSOR][cab_idx].set() : tumblers[BUTTON_COMPRESSOR][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_SIGNAL_PANEL_BS_002) ?
+            tumblers[TUMBLER_SIGNAL_PANEL_BS_002][cab_idx].set() : tumblers[TUMBLER_SIGNAL_PANEL_BS_002][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_PCHF) ?
+            tumblers[TUMBLER_PCHF][cab_idx].set() : tumblers[TUMBLER_PCHF][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_RB) ?
+            tumblers[BUTTON_RB][cab_idx].set() : tumblers[BUTTON_RB][cab_idx].reset();
+
+        // РБС с учётом возможного наличия внешнего пульта
+        if (control_signals.analogSignal[CS_RBS].is_active)
+        {
+            static_cast<bool>(control_signals.analogSignal[CS_RBS].cur_value) ?
+                tumblers[BUTTON_RBS][cab_idx].set() : tumblers[BUTTON_RBS][cab_idx].reset();
+        }
+        else
+        {
+            vc_inputs.getBool(cab_idx, EP1M_CTRL_RBS) ?
+                tumblers[BUTTON_RBS][cab_idx].set() : tumblers[BUTTON_RBS][cab_idx].reset();
+        }
+    }
+}

@@ -469,6 +469,8 @@ private:
 
     void stepControlPower(const double& t, const double& dt);
 
+    void stepControls(const double& t, const double& dt);
+
     void stepControlCircuit(const double& t, const double& dt);
 
     bool getHoldingCoilState();
