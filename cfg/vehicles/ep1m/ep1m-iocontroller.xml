@@ -16,6 +16,8 @@
 		<KeyName>KEY_6</KeyName>
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TOOGLE_MPK_1_OR_2</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TOOGLE_MPK_1_OR_2</ObjectNameCab2>
 	</Control>
 
 	<!-- Тумблер "Выбор режима управления" -->
@@ -29,6 +31,8 @@
 		<KeyName>KEY_F</KeyName>
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TOOGLE_MANUAL_OR_AUTO</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TOOGLE_MANUAL_OR_AUTO</ObjectNameCab2>
 	</Control>
 
 	<!-- Цвет левого буферного огня -->
@@ -42,6 +46,8 @@
 		<KeyName>KEY_G</KeyName>
 		<KeyModOnName>Alt</KeyModOnName>
 		<KeyModOffName>Alt</KeyModOffName>
+		<ObjectNameCab1>CAB1_TOOGLE_BUFFERCOLOR_L</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TOOGLE_BUFFERCOLOR_L</ObjectNameCab2>
 	</Control>
 
 	<!-- Включение левого буферного огня -->
@@ -55,6 +61,8 @@
 		<KeyName>KEY_G</KeyName>
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TOOGLE_BUFFERLIGHT_L</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TOOGLE_BUFFERLIGHT_L</ObjectNameCab2>
 	</Control>
 
 	<!-- Включение правого буферного огня -->
@@ -68,6 +76,8 @@
 		<KeyName>KEY_J</KeyName>
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TOOGLE_BUFFERLIGHT_R</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TOOGLE_BUFFERLIGHT_R</ObjectNameCab2>
 	</Control>
 
 	<!-- Цвет правого буферного огня -->
@@ -81,6 +91,8 @@
 		<KeyName>KEY_J</KeyName>
 		<KeyModOnName>Alt</KeyModOnName>
 		<KeyModOffName>Alt</KeyModOffName>
+		<ObjectNameCab1>CAB1_TOOGLE_BUFFERCOLOR_R</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TOOGLE_BUFFERCOLOR_R</ObjectNameCab2>
 	</Control>
 
 	<!-- Прожектор тусклый -->
@@ -94,6 +106,8 @@
 		<KeyName>KEY_H</KeyName>
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TUMBLER_SPOTLIGHT_LOW</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TUMBLER_SPOTLIGHT_LOW</ObjectNameCab2>
 	</Control>
 
 	<!-- Прожектор яркий -->
@@ -107,6 +121,8 @@
 		<KeyName>KEY_H</KeyName>
 		<KeyModOnName>Alt</KeyModOnName>
 		<KeyModOffName>Alt</KeyModOffName>
+		<ObjectNameCab1>CAB1_TUMBLER_SPOTLIGHT_HIGH</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TUMBLER_SPOTLIGHT_HIGH</ObjectNameCab2>
 	</Control>
 
 	<!-- Освещение кабины тусклое -->
@@ -120,6 +136,8 @@
 		<KeyName>KEY_K</KeyName>
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TOOGLE_CAB_LIGHT_LOW</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TOOGLE_CAB_LIGHT_LOW</ObjectNameCab2>
 	</Control>
 
 	<!-- Освещение кабины яркое -->
@@ -133,6 +151,8 @@
 		<KeyName>KEY_K</KeyName>
 		<KeyModOnName>Alt</KeyModOnName>
 		<KeyModOffName>Alt</KeyModOffName>
+		<ObjectNameCab1>CAB1_TOOGLE_CAB_LIGHT_HIGH</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TOOGLE_CAB_LIGHT_HIGH</ObjectNameCab2>
 	</Control>
 
 	<!-- Освещение кабины зелёное -->
@@ -146,6 +166,8 @@
 		<KeyName>KEY_Backslash</KeyName>
 		<KeyModOnName>Alt</KeyModOnName>
 		<KeyModOffName>Alt</KeyModOffName>
+		<ObjectNameCab1>CAB1_TOOGLE_CAB_LIGHT_GREEN</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TOOGLE_CAB_LIGHT_GREEN</ObjectNameCab2>
 	</Control>
 
 	<!-- Освещение приборов -->
@@ -159,6 +181,8 @@
 		<KeyName>KEY_L</KeyName>
 		<KeyModOnName>Alt</KeyModOnName>
 		<KeyModOffName>Alt</KeyModOffName>
+		<ObjectNameCab1>CAB1_TOOGLE_DEVICES_LIGHT</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TOOGLE_DEVICES_LIGHT</ObjectNameCab2>
 	</Control>
 
 	<!-- Напряжение батареи или ЭПТ -->
@@ -172,6 +196,8 @@
 		<KeyName>KEY_5</KeyName>
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TOOGLE_BATTERY_OR_EPB_VOLTAGE</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TOOGLE_BATTERY_OR_EPB_VOLTAGE</ObjectNameCab2>
 	</Control>
 
 	<!-- Кнопка "Отпуск тормозов" -->
@@ -183,6 +209,8 @@
 		<value1>0.0</value1>
 		<value2>0.0</value2>
 		<KeyName>KEY_Slash</KeyName>
+		<ObjectNameCab1>CAB1_BUTTON_RELEASE_BRAKES</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_BUTTON_RELEASE_BRAKES</ObjectNameCab2>
 	</Control>
 
 	<!-- Кнопка "Компрессор" -->
@@ -194,6 +222,8 @@
 		<value1>0.0</value1>
 		<value2>0.0</value2>
 		<KeyName>KEY_R</KeyName>
+		<ObjectNameCab1>CAB1_BUTTON_COMPRESSOR</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_BUTTON_COMPRESSOR</ObjectNameCab2>
 	</Control>
 
 	<!-- Тумблер "Сигнализация БС-002" -->
@@ -207,6 +237,8 @@
 		<KeyName>KEY_8</KeyName>
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TOOGLE_SIGNAL_PANEL</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TOOGLE_SIGNAL_PANEL</ObjectNameCab2>
 	</Control>
 
 	<!-- Тумблер "ПЧФ" -->
@@ -220,6 +252,8 @@
 		<KeyName>KEY_7</KeyName>
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TOOGLE_PCHF</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TOOGLE_PCHF</ObjectNameCab2>
 	</Control>
 
 	<!-- Рукоятка бдительности -->
@@ -231,6 +265,8 @@
 		<value1>0.0</value1>
 		<value2>0.0</value2>
 		<KeyName>KEY_Z</KeyName>
+		<ObjectNameCab1>CAB1_BUTTON_RB</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_BUTTON_RB</ObjectNameCab2>
 	</Control>
 
 	<!-- Рукоятка бдительности специальная -->
@@ -242,6 +278,8 @@
 		<value1>0.0</value1>
 		<value2>0.0</value2>
 		<KeyName>KEY_M</KeyName>
+		<ObjectNameCab1>CAB1_BUTTON_RBS</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_BUTTON_RBS</ObjectNameCab2>
 	</Control>
 
 	<!-- Автозапуск -->
