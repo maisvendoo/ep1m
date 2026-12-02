@@ -56,6 +56,10 @@ enum
     , EP1M_CTRL_PANEL_MOTOR_FAN2 = 132
     , EP1M_CTRL_PANEL_MOTOR_FAN3 = 133
     , EP1M_CTRL_PANEL_EPT = 134
+
+    // Краны машиниста
+    , EP1M_CTRL_BRAKE_CRANE = 135          // Поездной кран 395 (позиции 0..6)
+    , EP1M_CTRL_LOCO_CRANE = 136           // Кран вспомогательного тормоза 215 (ось 0..1)
 };
 
 #endif // EP1M_CONTROLS_H

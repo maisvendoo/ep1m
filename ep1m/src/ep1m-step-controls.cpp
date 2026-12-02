@@ -140,5 +140,40 @@ void EP1m::stepControls(const double& t, const double& dt)
                                                  vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_MOTOR_FAN3));
         tumblers_panel[cab_idx]->setTumblerState(EP1MTumblersPanel::TUMBLER_EPT,
                                                  vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_EPT));
+
+        // Поездной кран машиниста (с учётом наличия внешнего пульта)
+        if (control_signals.analogSignal[CS_BRAKE_CRANE].is_active)
+        {
+            int brake_crane_pos = static_cast<int>(control_signals.analogSignal[CS_BRAKE_CRANE].cur_value);
+            brake_crane[cab_idx]->setHandlePosition(brake_crane_pos);
+        }
+        else
+        {
+            brake_crane[cab_idx]->setHandlePosition(
+                static_cast<int>(std::round(vc_inputs.getValue(cab_idx, EP1M_CTRL_BRAKE_CRANE))));
+        }
+
+        // Кран вспомогательного тормоза (с учётом наличия внешнего пульта)
+        if (control_signals.analogSignal[CS_LOCO_CRANE].is_active)
+        {
+            double pos = 0.0;
+
+            if (static_cast<bool>(control_signals.analogSignal[CS_RELEASE_VALVE].cur_value))
+            {
+                loco_crane[cab_idx]->release(true);
+                pos = -1.0;
+            }
+            else
+            {
+                loco_crane[cab_idx]->release(false);
+                pos = control_signals.analogSignal[CS_LOCO_CRANE].cur_value;
+            }
+
+            loco_crane[cab_idx]->setHandlePosition(pos);
+        }
+        else
+        {
+            loco_crane[cab_idx]->setHandlePosition(vc_inputs.getValue(cab_idx, EP1M_CTRL_LOCO_CRANE));
+        }
     }
 }

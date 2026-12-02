@@ -515,4 +515,48 @@
 		<ObjectNameCab2>CAB2_TUMBLER_EPB</ObjectNameCab2>
 	</Control>
 
+	<!-- Поездной кран машиниста 395 -->
+	<Control>
+		<ID>135</ID>
+		<Name>Поездной кран машиниста 395</Name>
+		<Description>Рукоятка крана. Управление тормозами поезда</Description>
+		<Type>Switcher</Type>
+		<NumPositions>7</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>6</MaxValue>
+		<value1>1</value1>
+		<value2>6</value2>
+		<KeyNameDec>KEY_Semicolon</KeyNameDec>
+		<KeyNameInc>KEY_Quote</KeyNameInc>
+		<IncButtonName>RIGHT_BUTTON</IncButtonName>
+		<DecButtonName>LEFT_BUTTON</DecButtonName>
+		<PositionModkey>Alt</PositionModkey>
+		<PositionKeys>(KEY_1;0),(KEY_2;1),(KEY_3;2),(KEY_4;3),(KEY_5;4),(KEY_6;5),(KEY_7;6)</PositionKeys>
+		<PositionsNames>I,II,III,IV,Va,V,VI</PositionsNames>
+		<ObjectNameCab1>CAB1_BRAKE_CRANE_HANDLE_POS</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_BRAKE_CRANE_HANDLE_POS</ObjectNameCab2>
+	</Control>
+
+	<!-- Кран вспомогательного тормоза 215 -->
+	<Control>
+		<ID>136</ID>
+		<Name>Кран вспомогательного тормоза 215</Name>
+		<Description>Рукоятка крана. Управление тормозами локомотива</Description>
+		<Type>Axis</Type>
+		<MinValue>0.0</MinValue>
+		<MaxValue>1.0</MaxValue>
+		<Speed>1.0</Speed>
+		<value1>1.0</value1>
+		<value2>1.0</value2>
+		<KeyNameInc>KEY_Rightbracket</KeyNameInc>
+		<KeyNameDec>KEY_Leftbracket</KeyNameDec>
+		<IncButtonName>RIGHT_BUTTON</IncButtonName>
+		<DecButtonName>LEFT_BUTTON</DecButtonName>
+		<SpringReturnLow>0.0</SpringReturnLow>
+		<PositionModkey>Alt</PositionModkey>
+		<PositionKeys>(KEY_8;0),(KEY_9;0.25),(KEY_0;0.5),(KEY_Minus;0.75),(KEY_Equals;1.0)</PositionKeys>
+		<ObjectNameCab1>CAB1_LOCO_CRANE_HANDLE_POS</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_LOCO_CRANE_HANDLE_POS</ObjectNameCab2>
+	</Control>
+
 </Config>
