@@ -111,5 +111,34 @@ void EP1m::stepControls(const double& t, const double& dt)
             vc_inputs.getBool(cab_idx, EP1M_CTRL_RBS) ?
                 tumblers[BUTTON_RBS][cab_idx].set() : tumblers[BUTTON_RBS][cab_idx].reset();
         }
+
+        // Центральная панель тумблеров (ключ + тумблеры)
+        tumblers_panel[cab_idx]->insertKey(vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_KEY_INSERT));
+        tumblers_panel[cab_idx]->setKeyOn(vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_KEY_ON));
+
+        tumblers_panel[cab_idx]->setTumblerState(EP1MTumblersPanel::TUMBLER_MSUD,
+                                                 vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_MSUD));
+        tumblers_panel[cab_idx]->setTumblerState(EP1MTumblersPanel::TUMBLER_LOCK_VVK,
+                                                 vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_LOCK_VVK));
+        tumblers_panel[cab_idx]->setTumblerState(EP1MTumblersPanel::TUMBLER_PANT1,
+                                                 vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_PANT1));
+        tumblers_panel[cab_idx]->setTumblerState(EP1MTumblersPanel::TUMBLER_PANT2,
+                                                 vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_PANT2));
+        tumblers_panel[cab_idx]->setTumblerState(EP1MTumblersPanel::TUMBLER_RETURN_PROTECTION,
+                                                 vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_RETURN_PROTECTION));
+        tumblers_panel[cab_idx]->setTumblerState(EP1MTumblersPanel::TUMBLER_MAIN_SWITCH,
+                                                 vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_MAIN_SWITCH));
+        tumblers_panel[cab_idx]->setTumblerState(EP1MTumblersPanel::TUMBLER_AUX_MACHINES,
+                                                 vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_AUX_MACHINES));
+        tumblers_panel[cab_idx]->setTumblerState(EP1MTumblersPanel::TUMBLER_COMPRESSOR,
+                                                 vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_COMPRESSOR));
+        tumblers_panel[cab_idx]->setTumblerState(EP1MTumblersPanel::TUMBLER_MOTOR_FAN1,
+                                                 vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_MOTOR_FAN1));
+        tumblers_panel[cab_idx]->setTumblerState(EP1MTumblersPanel::TUMBLER_MOTOR_FAN2,
+                                                 vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_MOTOR_FAN2));
+        tumblers_panel[cab_idx]->setTumblerState(EP1MTumblersPanel::TUMBLER_MOTOR_FAN3,
+                                                 vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_MOTOR_FAN3));
+        tumblers_panel[cab_idx]->setTumblerState(EP1MTumblersPanel::TUMBLER_EPT,
+                                                 vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_EPT));
     }
 }

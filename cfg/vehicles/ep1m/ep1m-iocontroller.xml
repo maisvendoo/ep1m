@@ -306,4 +306,213 @@
 		<KeyModOnName>Alt</KeyModOnName>
 	</Control>
 
+	<!-- Ключ центральной панели: вставить/извлечь -->
+	<Control>
+		<ID>121</ID>
+		<Name>Ключ панели</Name>
+		<Description>Вставить/извлечь ключ центральной панели тумблеров</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Y</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<KeyModOffName>Alt</KeyModOffName>
+		<ObjectNameCab1>CAB1_IS_TUMBLERS_KEY</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_IS_TUMBLERS_KEY</ObjectNameCab2>
+	</Control>
+
+	<!-- Ключ центральной панели: включение/выключение -->
+	<Control>
+		<ID>122</ID>
+		<Name>Ключ панели (вкл/выкл)</Name>
+		<Description>Включить/выключить ключ центральной панели тумблеров</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Y</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TUMBLERS_KEY_STATE</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TUMBLERS_KEY_STATE</ObjectNameCab2>
+	</Control>
+
+	<!-- Центральная панель: МСУД -->
+	<Control>
+		<ID>123</ID>
+		<Name>МСУД</Name>
+		<Description>Тумблер МСУД</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_9</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TUMBLER_MSUD</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TUMBLER_MSUD</ObjectNameCab2>
+	</Control>
+
+	<!-- Центральная панель: блокировка ВВК -->
+	<Control>
+		<ID>124</ID>
+		<Name>Блокировка ВВК</Name>
+		<Description>Тумблер блокировки ВВК</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_0</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TUMBLER_LOCK_VVK</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TUMBLER_LOCK_VVK</ObjectNameCab2>
+	</Control>
+
+	<!-- Центральная панель: токоприёмник 1 -->
+	<Control>
+		<ID>125</ID>
+		<Name>Токоприёмник 1</Name>
+		<Description>Тумблер токоприёмника 1</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_I</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TUMBLER_PANT1</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TUMBLER_PANT1</ObjectNameCab2>
+	</Control>
+
+	<!-- Центральная панель: токоприёмник 2 -->
+	<Control>
+		<ID>126</ID>
+		<Name>Токоприёмник 2</Name>
+		<Description>Тумблер токоприёмника 2</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_O</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TUMBLER_PANT2</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TUMBLER_PANT2</ObjectNameCab2>
+	</Control>
+
+	<!-- Центральная панель: возврат защиты ГВ -->
+	<Control>
+		<ID>127</ID>
+		<Name>Возврат защиты ГВ</Name>
+		<Description>Возврат защиты главного выключателя</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_P</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<ObjectNameCab1>CAB1_TUMBLER_RETURN_PROTECTION</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TUMBLER_RETURN_PROTECTION</ObjectNameCab2>
+	</Control>
+
+	<!-- Центральная панель: главный выключатель -->
+	<Control>
+		<ID>128</ID>
+		<Name>Главный выключатель</Name>
+		<Description>Тумблер главного выключателя</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_P</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TUMBLER_MAIN_SWITCH</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TUMBLER_MAIN_SWITCH</ObjectNameCab2>
+	</Control>
+
+	<!-- Центральная панель: вспомогательные машины -->
+	<Control>
+		<ID>129</ID>
+		<Name>Вспомогательные машины</Name>
+		<Description>Тумблер вспомогательных машин</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_T</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TUMBLER_AUX_DEVICES</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TUMBLER_AUX_DEVICES</ObjectNameCab2>
+	</Control>
+
+	<!-- Центральная панель: компрессор -->
+	<Control>
+		<ID>130</ID>
+		<Name>Компрессор (панель)</Name>
+		<Description>Тумблер компрессора</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_4</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TUMBLER_COMPRESSOR</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TUMBLER_COMPRESSOR</ObjectNameCab2>
+	</Control>
+
+	<!-- Центральная панель: вентилятор 1 -->
+	<Control>
+		<ID>131</ID>
+		<Name>Вентилятор 1</Name>
+		<Description>Тумблер мотор-вентилятора 1</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_1</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TUMBLER_FAN1</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TUMBLER_FAN1</ObjectNameCab2>
+	</Control>
+
+	<!-- Центральная панель: вентилятор 2 -->
+	<Control>
+		<ID>132</ID>
+		<Name>Вентилятор 2</Name>
+		<Description>Тумблер мотор-вентилятора 2</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_2</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TUMBLER_FAN2</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TUMBLER_FAN2</ObjectNameCab2>
+	</Control>
+
+	<!-- Центральная панель: вентилятор 3 -->
+	<Control>
+		<ID>133</ID>
+		<Name>Вентилятор 3</Name>
+		<Description>Тумблер мотор-вентилятора 3</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_3</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TUMBLER_FAN3</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TUMBLER_FAN3</ObjectNameCab2>
+	</Control>
+
+	<!-- Центральная панель: ЭПТ -->
+	<Control>
+		<ID>134</ID>
+		<Name>ЭПТ</Name>
+		<Description>Тумблер ЭПТ</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_V</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_TUMBLER_EPB</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TUMBLER_EPB</ObjectNameCab2>
+	</Control>
+
 </Config>

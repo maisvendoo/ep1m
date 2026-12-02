@@ -159,51 +159,14 @@ void EP1MTumblersPanel::ode_system(const state_vector_t &Y,
 //------------------------------------------------------------------------------
 void EP1MTumblersPanel::step(double t, double dt)
 {
-    if (pressed_keys && getKeyState(*pressed_keys, key_symbol))
-    {
-        // Управляем новым нажатием на клавишу
-        if (!prev_key)
-        {
-            prev_key = true; // Запоминаем, что клавиша нажата
+    (void) t;
+    (void) dt;
 
-            // Alt - вставляем/извлекаем ключ
-            if (isModifier(*pressed_keys, MODIFIER_Alt))
-            {
-                insertKey(!isKey());
-                return;
-            }
-
-            // Ctrl - отключаем ключ
-            if (isModifier(*pressed_keys, MODIFIER_Control))
-            {
-                setKeyOn(false);
-                return;
-            }
-
-            // Shift - включаем ключ
-            if (isModifier(*pressed_keys, MODIFIER_Shift))
-            {
-                setKeyOn(true);
-                return;
-            }
-        }
-    }
-    else
+    // Управление ключом и тумблерами выполняется извне через
+    // insertKey()/setKeyOn()/setTumblerState() (источник - IOController).
+    // Клавиатурная обработка здесь больше не выполняется.
+    if (!isKeyOn())
     {
-        prev_key = false; // Запоминаем, что клавиша отпущена
-    }
-
-    if (isKeyOn())
-    {
-        // При разблокированной панели управляем тумблерами
-        for (auto& tumbler : tumblers)
-        {
-            tumbler.step(t, dt);
-        }
-    }
-    else
-    {
-        // При заблокированной панели все тумблеры выключены
         for (auto& tumbler : tumblers)
         {
             tumbler.reset();

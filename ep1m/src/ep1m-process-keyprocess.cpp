@@ -74,9 +74,7 @@ void EP1m::keyProcess(const simulator_time_t& t, const double& dt)
             loco_crane[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);
         }
 
-        // Тумблеры в кабинах
-        tumblers_panel[cab_idx]->step(t.simulation_seconds, dt);
-
+        // Тумблеры центральной панели обрабатываются в stepControls
         for (size_t i = 0; i < SWITCHERS_COUNT; ++i)
         {
             switchers[i][cab_idx].step(t.simulation_seconds, dt);
