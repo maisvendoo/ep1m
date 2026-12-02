@@ -139,5 +139,13 @@ void EP1m::stepControls(const double& t, const double& dt)
 
         // Кран вспомогательного тормоза
         loco_crane[cab_idx]->setHandlePosition(vc_inputs.getValue(cab_idx, EP1M_CTRL_LOCO_CRANE));
+
+        // Свисток и тифон
+        horn[cab_idx]->setSvistokOn(vc_inputs.getBool(cab_idx, EP1M_CTRL_WHISTLE));
+        horn[cab_idx]->setTifonOn(vc_inputs.getBool(cab_idx, EP1M_CTRL_TYPHON));
     }
+
+    // Песочница (кнопка срабатывает из любой кабины)
+    sand_system->setSandDeliveryOn(
+        vc_inputs.getBool(CAB1, EP1M_CTRL_SAND) || vc_inputs.getBool(CAB2, EP1M_CTRL_SAND));
 }

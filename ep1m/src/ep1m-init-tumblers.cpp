@@ -8,11 +8,7 @@ void EP1m::initControl(const QString &modules_dir, const QString &custom_cfg_dir
     (void) modules_dir;
     (void) custom_cfg_dir;
 
-    // Песочница
-    sand_system->setControl(&pressed_keys);
-
-    // Тифон и свисток
-    //horn->setControl(&pressed_keys);
+    // Песочница, свисток и тифон управляются через IOController
 
     // Расцепные рычаги
     oper_rod_fwd->setKeySymbol(KEY_X);
@@ -246,7 +242,6 @@ void EP1m::initControl(const QString &modules_dir, const QString &custom_cfg_dir
         shunting_mode_switcher[cab_idx].setKeyModifierOff(MODIFIER_OnlyControl);
         shunting_mode_switcher[cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
 
-        // Тифон и свисток
-        horn[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Тифон и свисток управляются через IOController
     }
 }

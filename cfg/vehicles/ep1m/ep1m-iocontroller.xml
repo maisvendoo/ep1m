@@ -559,4 +559,43 @@
 		<ObjectNameCab2>CAB2_LOCO_CRANE_HANDLE_POS</ObjectNameCab2>
 	</Control>
 
+	<!-- Кнопка свистка -->
+	<Control>
+		<ID>137</ID>
+		<Name>Свисток</Name>
+		<Description>Звуковой сигнал свистком</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Space</KeyName>
+		<ObjectNameCab1>CAB1_BUTTON_WHISTLE</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_BUTTON_WHISTLE</ObjectNameCab2>
+	</Control>
+
+	<!-- Кнопка тифона -->
+	<Control>
+		<ID>138</ID>
+		<Name>Тифон</Name>
+		<Description>Звуковой сигнал тифоном</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_B</KeyName>
+		<ObjectNameCab1>CAB1_BUTTON_TYPHON</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_BUTTON_TYPHON</ObjectNameCab2>
+	</Control>
+
+	<!-- Кнопка песочницы -->
+	<Control>
+		<ID>139</ID>
+		<Name>Песочница</Name>
+		<Description>Подача песка под колёса</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Delete</KeyName>
+		<ObjectNameCab1>CAB1_BUTTON_SAND</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_BUTTON_SAND</ObjectNameCab2>
+	</Control>
+
 </Config>
