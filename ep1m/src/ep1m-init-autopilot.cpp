@@ -2,6 +2,8 @@
 
 #include    <core/load_module.h>
 
+#include    <ep1m-controls.h>
+
 #include    <QDir>
 
 //------------------------------------------------------------------------------
@@ -23,11 +25,8 @@ void EP1m::initAutopilot(const QString& modules_dir,
             autopilot->setVehicleIndex(model_idx);
             autopilot->read_config(autopilot_config_name, custom_cfg_dir);
             autopilot->initAutoBrakeControl(autopilot_config_name, custom_cfg_dir);
-            autopilot_switcher[cab_idx].setKeyModifierOn(MODIFIER_OnlyAlt);
-            autopilot_switcher[cab_idx].setKeySymbolOn(KEY_F);
-            autopilot_switcher[cab_idx].setKeyModifierOff(MODIFIER_OnlyAlt);
-            autopilot_switcher[cab_idx].setKeySymbolOff(KEY_F);
-            autopilot_switcher[cab_idx].setControl(&pressed_keys);
+
+            // Переключатель автоведения управляется через IOController
 
             auto_feedback[cab_idx] = new ep1m_feedback_t();
             autopilot->setFeedback(auto_feedback[cab_idx]);
@@ -105,12 +104,14 @@ void EP1m::OnAutopilot()
     {
         initAutostartProgram(CAB1);
         autopilot_switcher[CAB1].set();
+        initClientInputSignal(CAB1, EP1M_CTRL_AUTOPILOT, 1.0f);
     }
 
     if (km[CAB2]->isReversHandle())
     {
         initAutostartProgram(CAB2);
         autopilot_switcher[CAB2].set();
+        initClientInputSignal(CAB2, EP1M_CTRL_AUTOPILOT, 1.0f);
     }
 
     autoStartTimer->start();
@@ -124,5 +125,6 @@ void EP1m::OffAutopilot()
     for (auto cab_idx : {CAB1, CAB2})
     {
         autopilot_switcher[cab_idx].reset();
+        initClientInputSignal(cab_idx, EP1M_CTRL_AUTOPILOT, 0.0f);
     }
 }

@@ -143,6 +143,18 @@ void EP1m::stepControls(const double& t, const double& dt)
         // Свисток и тифон
         horn[cab_idx]->setSvistokOn(vc_inputs.getBool(cab_idx, EP1M_CTRL_WHISTLE));
         horn[cab_idx]->setTifonOn(vc_inputs.getBool(cab_idx, EP1M_CTRL_TYPHON));
+
+        // Дверца тумбы устройства блокировки тормозов
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_BRAKE_LOCK_DOOR) ?
+            brake_lock_door[cab_idx].set() : brake_lock_door[cab_idx].reset();
+
+        // Автоведение
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_AUTOPILOT) ?
+            autopilot_switcher[cab_idx].set() : autopilot_switcher[cab_idx].reset();
+
+        // Маневровый/поездной режим
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_SHUNTING_MODE) ?
+            shunting_mode_switcher[cab_idx].set() : shunting_mode_switcher[cab_idx].reset();
     }
 
     // Песочница (кнопка срабатывает из любой кабины)

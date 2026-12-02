@@ -65,6 +65,11 @@ enum
     , EP1M_CTRL_WHISTLE = 137              // Свисток
     , EP1M_CTRL_TYPHON = 138               // Тифон
     , EP1M_CTRL_SAND = 139                 // Кнопка песочницы
+
+    // Переключатели
+    , EP1M_CTRL_BRAKE_LOCK_DOOR = 140      // Дверца тумбы устройства блокировки тормозов
+    , EP1M_CTRL_AUTOPILOT = 141            // Автоведение
+    , EP1M_CTRL_SHUNTING_MODE = 142        // Маневровый/поездной режим
 };
 
 #endif // EP1M_CONTROLS_H

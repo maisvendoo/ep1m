@@ -1,6 +1,7 @@
 #include    <ep1m.h>
 #include    <km-35-01.h>
 #include    <tumblers-panel.h>
+#include    <ep1m-controls.h>
 
 //------------------------------------------------------------------------------
 //
@@ -219,6 +220,8 @@ void EP1m::slotAutostart()
             // Включаем модули автоведения, если мы - бот
             autopilot_switcher[CAB1].set();
             autopilot_switcher[CAB2].set();
+            initClientInputSignal(CAB1, EP1M_CTRL_AUTOPILOT, 1.0f);
+            initClientInputSignal(CAB2, EP1M_CTRL_AUTOPILOT, 1.0f);
         }
     }
 }
@@ -260,11 +263,13 @@ void EP1m::stepShutdownSequence()
     if (autopilot_switcher[CAB1].getState())
     {
         autopilot_switcher[CAB1].reset();
+        initClientInputSignal(CAB1, EP1M_CTRL_AUTOPILOT, 0.0f);
     }
 
     if (autopilot_switcher[CAB2].getState())
     {
         autopilot_switcher[CAB2].reset();
+        initClientInputSignal(CAB2, EP1M_CTRL_AUTOPILOT, 0.0f);
     }
 
     // Выключаем питание шкафа ШП-21

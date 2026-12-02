@@ -83,12 +83,7 @@ void EP1m::initControl(const QString &modules_dir, const QString &custom_cfg_dir
 
     for (auto cab_idx : {CAB1, CAB2})
     {
-        // Дверца тумбы с устройством блокировки тормозов
-        brake_lock_door[cab_idx].setKeySymbolOn(KEY_Backslash);
-        brake_lock_door[cab_idx].setKeyModifierOn(MODIFIER_OnlyShift);
-        brake_lock_door[cab_idx].setKeySymbolOff(KEY_Backslash);
-        brake_lock_door[cab_idx].setKeyModifierOff(MODIFIER_OnlyControl);
-        brake_lock_door[cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Дверца тумбы с устройством блокировки тормозов (управляется через IOController)
 
         // Устройство блокировки тормозов усл.№ 367
         brake_lock[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);
@@ -236,11 +231,7 @@ void EP1m::initControl(const QString &modules_dir, const QString &custom_cfg_dir
         // У помощника не реализовано
         tumblers[BUTTON_P_WHISTLE][cab_idx].setInitState(false);
 
-        shunting_mode_switcher[cab_idx].setKeySymbolOn(KEY_Tilde);
-        shunting_mode_switcher[cab_idx].setKeyModifierOn(MODIFIER_OnlyShift);
-        shunting_mode_switcher[cab_idx].setKeySymbolOff(KEY_Tilde);
-        shunting_mode_switcher[cab_idx].setKeyModifierOff(MODIFIER_OnlyControl);
-        shunting_mode_switcher[cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Маневровый/поездной режим (управляется через IOController)
 
         // Тифон и свисток управляются через IOController
     }

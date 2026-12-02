@@ -598,4 +598,45 @@
 		<ObjectNameCab2>CAB2_BUTTON_SAND</ObjectNameCab2>
 	</Control>
 
+	<!-- Дверца тумбы устройства блокировки тормозов -->
+	<Control>
+		<ID>140</ID>
+		<Name>Дверца тумбы УБТ</Name>
+		<Description>Открытие/закрытие дверцы тумбы устройства блокировки тормозов</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Backslash</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_UBT_DOOR</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_UBT_DOOR</ObjectNameCab2>
+	</Control>
+
+	<!-- Автоведение -->
+	<Control>
+		<ID>141</ID>
+		<Name>Автоведение</Name>
+		<Description>Включение автоведения</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_F</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<KeyModOffName>Alt</KeyModOffName>
+	</Control>
+
+	<!-- Маневровый/поездной режим -->
+	<Control>
+		<ID>142</ID>
+		<Name>Маневровый режим</Name>
+		<Description>Маневровый/поездной режим</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Tilde</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
 </Config>
