@@ -19,18 +19,6 @@ EP1MTumblersPanel::~EP1MTumblersPanel()
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
-void EP1MTumblersPanel::setControl(std::set<std::uint16_t> *keys, control_signals_t *control_signals)
-{
-    Device::setControl(keys, control_signals);
-    for (auto& tumbler : tumblers)
-    {
-        tumbler.setControl(pressed_keys);
-    }
-}
-
-//------------------------------------------------------------------------------
-//
-//------------------------------------------------------------------------------
 void EP1MTumblersPanel::allowKey(bool allow)
 {
     is_key_allowed = allow;

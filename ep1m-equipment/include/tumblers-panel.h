@@ -31,9 +31,6 @@ public:
 
     ~EP1MTumblersPanel() override;
 
-    void setControl(std::set<std::uint16_t>* keys = nullptr,
-                    control_signals_t* control_signals = nullptr) override;
-
     void step(double t, double dt) override;
 
     /// Разрешить установить ключ (для реализации одного ключа на несколько кабин)
