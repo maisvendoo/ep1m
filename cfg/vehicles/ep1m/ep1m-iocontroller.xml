@@ -317,8 +317,8 @@
 		<KeyName>KEY_Y</KeyName>
 		<KeyModOnName>Alt</KeyModOnName>
 		<KeyModOffName>Alt</KeyModOffName>
-		<ObjectNameCab1>CAB1_IS_TUMBLERS_KEY</ObjectNameCab1>
-		<ObjectNameCab2>CAB2_IS_TUMBLERS_KEY</ObjectNameCab2>
+		<!--<ObjectNameCab1>CAB1_IS_TUMBLERS_KEY</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_IS_TUMBLERS_KEY</ObjectNameCab2>-->
 	</Control>
 
 	<!-- Ключ центральной панели: включение/выключение -->
