@@ -968,8 +968,8 @@
 		<NumPositions>3</NumPositions>
 		<MinValue>-1</MinValue>
 		<MaxValue>1</MaxValue>
-		<value1>1</value1>
-		<value2>1</value2>
+		<value1>0</value1>
+		<value2>0</value2>
 		<KeyNameInc>KEY_W</KeyNameInc>
 		<KeyNameDec>KEY_S</KeyNameDec>
 		<ObjectNameCab1>CAB1_REVERS_HANDLE_POS</ObjectNameCab1>

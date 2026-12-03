@@ -175,12 +175,17 @@ void EP1m::stepControls(const double& t, const double& dt)
         // Реверсор (внешнее управление из IOController)
         km[cab_idx]->insertReversHandle(vc_inputs.getBool(cab_idx, EP1M_CTRL_REVERS_HANDLE));
         auto rev_pos = static_cast<int>(std::round(vc_inputs.getValue(cab_idx, EP1M_CTRL_REVERS_POS)));
-        if (rev_pos == -1)
-            km[cab_idx]->setReversBwd();
-        else if (rev_pos == 1)
-            km[cab_idx]->setReversFwd();
-        else
-            km[cab_idx]->setReversZero();
+        int cur_pos = static_cast<int>(std::round(km[cab_idx]->getReversHandlePos()));
+        // Сеттер меняет позицию и играет звук — вызываем только при изменении
+        if (rev_pos != cur_pos)
+        {
+            if (rev_pos == -1)
+                km[cab_idx]->setReversBwd();
+            else if (rev_pos == 1)
+                km[cab_idx]->setReversFwd();
+            else
+                km[cab_idx]->setReversZero();
+        }
     }
 
     // Песочница (кнопка срабатывает из любой кабины)
