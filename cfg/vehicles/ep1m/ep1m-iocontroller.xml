@@ -639,4 +639,71 @@
 		<KeyModOffName>Ctrl</KeyModOffName>
 	</Control>
 
+	<!-- ЭПК-150: вставка/извлечение ключа -->
+	<Control>
+		<ID>143</ID>
+		<Name>ЭПК-150</Name>
+		<Description>Вставить/извлечь ключ ЭПК автостопа</Description>
+		<Type>Toggle</Type>
+		<value1>1.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_N</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<KeyModOffName>Alt</KeyModOffName>
+		<ObjectNameCab1>CAB1_AUTOSTOP_IS_KEY</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_AUTOSTOP_IS_KEY</ObjectNameCab2>
+	</Control>
+
+	<!-- ЭПК-150: поворот ключа -->
+	<Control>
+		<ID>144</ID>
+		<Name>Ключ ЭПК</Name>
+		<Description>Включение ЭПК автостопа</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_N</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_AUTOSTOP_KEY_POS</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_AUTOSTOP_KEY_POS</ObjectNameCab2>
+	</Control>
+
+	<!-- Блокировка 367: вставка/извлечение рукоятки -->
+	<Control>
+		<ID>145</ID>
+		<Name>Блокировка 367</Name>
+		<Description>Вставить/извлечь рукоятку блокировки тормозов</Description>
+		<Type>Toggle</Type>
+		<value1>1.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_BackSpace</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<KeyModOffName>Alt</KeyModOffName>
+		<ObjectNameCab1>CAB1_UBT_IS_KEY_HANDLE</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_UBT_IS_KEY_HANDLE</ObjectNameCab2>
+	</Control>
+
+	<!-- Блокировка 367: комбинированный кран -->
+	<Control>
+		<ID>146</ID>
+		<Name>Комбинированный кран</Name>
+		<Description>Управление комбинированным краном</Description>
+		<Type>Switcher</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyNameDec>KEY_BackSpace</KeyNameDec>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameInc>KEY_BackSpace</KeyNameInc>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<NumPositions>3</NumPositions>
+		<MinValue>-1</MinValue>
+		<MaxValue>1</MaxValue>
+		<PositionsNames>Двойная тяга,Поездное,Экстренное</PositionsNames>
+		<IncButtonName>RIGHT_BUTTON</IncButtonName>
+		<DecButtonName>LEFT_BUTTON</DecButtonName>
+		<ObjectNameCab1>CAB1_UBT_COMBINE_CRANE_POS</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_UBT_COMBINE_CRANE_POS</ObjectNameCab2>
+	</Control>
+
 </Config>

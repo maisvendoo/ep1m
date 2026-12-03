@@ -60,6 +60,10 @@ private:
     /// CAB1_TUMBLERS_KEY_STATE = 35, CAB2 = 235 (см. ep1m-signals.h)
     static constexpr uint16_t panel_key_pos_signal[CABS_NUM] = {35, 235};
 
+    /// SignalID состояния поворота ключа ЭПК (isKeyOn) по кабинам.
+    /// CAB1_AUTOSTOP_KEY_POS = 29, CAB2 = 229 (см. ep1m-signals.h)
+    static constexpr uint16_t epk_key_pos_signal[CABS_NUM] = {29, 229};
+
     /// Обработчики блокируемых тумблеров панели [кабина][тумблер]
     ControlHandler *panel_switcher[CABS_NUM][PANEL_SWITCHERS_NUM] = {};
 
@@ -69,15 +73,24 @@ private:
     /// Обработчик ключа панели: вставлен (121)
     ControlHandler *panel_key_insert[CABS_NUM] = {nullptr, nullptr};
 
+    /// Обработчик ключа ЭПК: вставлен (143)
+    ControlHandler *epk_insert[CABS_NUM] = {nullptr, nullptr};
+
     /// Блокировка тумблеров панели: пока ключ не повёрнут,
     /// возвращаем значения обработчиков к стартовым, отменяя ввод
     void lockPanelSwitchers(int cab_idx, const std::vector<float> *server_signals);
 
-    /// Блокировка извлечения ключа, пока он повёрнут (включён)
+    /// Блокировка извлечения ключа панели, пока он повёрнут (включён)
     void lockPanelKey(int cab_idx, const std::vector<float> *server_signals);
+
+    /// Блокировка извлечения ключа ЭПК, пока он повёрнут (включён)
+    void lockEpkKey(int cab_idx, const std::vector<float> *server_signals);
 
     /// Состояние поворота ключа панели из обратной связи сервера
     bool isPanelKeyOn(int cab_idx, const std::vector<float> *server_signals) const;
+
+    /// Состояние поворота ключа ЭПК из обратной связи сервера
+    bool isEpkKeyOn(int cab_idx, const std::vector<float> *server_signals) const;
 };
 
 #endif // EP1M_IO_CONTROLLER_H

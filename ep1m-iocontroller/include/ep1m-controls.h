@@ -70,6 +70,14 @@ enum
     , EP1M_CTRL_BRAKE_LOCK_DOOR = 140      // Дверца тумбы устройства блокировки тормозов
     , EP1M_CTRL_AUTOPILOT = 141            // Автоведение
     , EP1M_CTRL_SHUNTING_MODE = 142        // Маневровый/поездной режим
+
+    // ЭПК автостопа
+    , EP1M_CTRL_EPK_INSERTION = 143        // Вставка/извлечение ключа ЭПК
+    , EP1M_CTRL_EPK_KEY_ON = 144           // Поворот ключа ЭПК
+
+    // Устройство блокировки тормозов 367
+    , EP1M_CTRL_LOCK367_INSERTION = 145    // Вставка/извлечение рукоятки блокировки 367
+    , EP1M_CTRL_COMBINE_CRANE = 146        // Комбинированный кран (Switcher -1..1)
 };
 
 #endif // EP1M_CONTROLS_H

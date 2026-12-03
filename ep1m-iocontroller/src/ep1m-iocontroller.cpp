@@ -22,6 +22,9 @@ void EP1mIOController::init()
         // Ключ центральной панели: вставлен
         panel_key_insert[cab_idx] = control_handlers[cab_idx].getByKey1(EP1M_CTRL_PANEL_KEY_INSERT).value_or(nullptr);
 
+        // Ключ ЭПК: вставлен
+        epk_insert[cab_idx] = control_handlers[cab_idx].getByKey1(EP1M_CTRL_EPK_INSERTION).value_or(nullptr);
+
         // Тумблеры панели, блокируемые ключом
         for (size_t i = 0; i < PANEL_SWITCHERS_NUM; ++i)
         {
@@ -47,6 +50,7 @@ void EP1mIOController::step(float t, float dt, const std::vector<float> *server_
     {
         lockPanelSwitchers(cab_idx, server_signals);
         lockPanelKey(cab_idx, server_signals);
+        lockEpkKey(cab_idx, server_signals);
     }
 }
 
@@ -119,6 +123,42 @@ void EP1mIOController::lockPanelKey(int cab_idx, const std::vector<float> *serve
     if (panel_key_insert[cab_idx]->toInt() == 0 && isPanelKeyOn(cab_idx, server_signals))
     {
         panel_key_insert[cab_idx]->setValueIfChanged(1.0f);
+    }
+}
+
+//------------------------------------------------------------------------------
+//  Состояние поворота ключа ЭПК из обратной связи сервера
+//------------------------------------------------------------------------------
+bool EP1mIOController::isEpkKeyOn(int cab_idx, const std::vector<float> *server_signals) const
+{
+    if (server_signals == nullptr)
+    {
+        return false;
+    }
+
+    const uint16_t sig = epk_key_pos_signal[cab_idx];
+
+    if (sig >= server_signals->size())
+    {
+        return false;
+    }
+
+    return (*server_signals)[sig] != 0.0f;
+}
+
+//------------------------------------------------------------------------------
+//  Блокировка извлечения ключа ЭПК: нельзя извлечь ключ, пока он повёрнут
+//------------------------------------------------------------------------------
+void EP1mIOController::lockEpkKey(int cab_idx, const std::vector<float> *server_signals)
+{
+    if (epk_insert[cab_idx] == nullptr)
+    {
+        return;
+    }
+
+    if (epk_insert[cab_idx]->toInt() == 0 && isEpkKeyOn(cab_idx, server_signals))
+    {
+        epk_insert[cab_idx]->setValueIfChanged(1.0f);
     }
 }
 

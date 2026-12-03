@@ -85,11 +85,9 @@ void EP1m::initControl(const QString &modules_dir, const QString &custom_cfg_dir
     {
         // Дверца тумбы с устройством блокировки тормозов (управляется через IOController)
 
-        // Устройство блокировки тормозов усл.№ 367
-        brake_lock[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Устройство блокировки тормозов усл.№ 367 (управляется через IOController)
 
-        // Электропневматический клапан автостопа
-        epk[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Электропневматический клапан автостопа (управляется через IOController)
 
         // Панель тумблеров (управление через IOController)
         //tumblers_panel[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);

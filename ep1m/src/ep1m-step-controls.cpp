@@ -155,6 +155,16 @@ void EP1m::stepControls(const double& t, const double& dt)
         // Маневровый/поездной режим
         vc_inputs.getBool(cab_idx, EP1M_CTRL_SHUNTING_MODE) ?
             shunting_mode_switcher[cab_idx].set() : shunting_mode_switcher[cab_idx].reset();
+
+        // ЭПК автостопа
+        epk[cab_idx]->insertKey(vc_inputs.getBool(cab_idx, EP1M_CTRL_EPK_INSERTION));
+        epk[cab_idx]->setKeyOn(vc_inputs.getBool(cab_idx, EP1M_CTRL_EPK_KEY_ON));
+
+        // Устройство блокировки тормозов 367
+        bool lock367_insert = vc_inputs.getBool(cab_idx, EP1M_CTRL_LOCK367_INSERTION);
+        brake_lock[cab_idx]->setStateOn(lock367_insert);
+        brake_lock[cab_idx]->insertLockHandle(lock367_insert);
+        brake_lock[cab_idx]->setCombineCranePosition(vc_inputs.getValue(cab_idx, EP1M_CTRL_COMBINE_CRANE));
     }
 
     // Песочница (кнопка срабатывает из любой кабины)
