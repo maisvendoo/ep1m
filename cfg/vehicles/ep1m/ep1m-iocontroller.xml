@@ -748,4 +748,52 @@
 		<ObjectNameCab2>CAB2_DIMMER_DEVICES_BRIGHTNESS</ObjectNameCab2>
 	</Control>
 
+	<!-- Концевой кран питательной магистрали вперёд -->
+	<Control>
+		<ID>149</ID>
+		<Name>Концевой кран ПМ вперёд</Name>
+		<Description>Открытие/закрытие концевого крана питательной магистрали с передней стороны</Description>
+		<Type>Toggle</Type>
+		<value>0.0</value>
+		<KeyName>KEY_F6</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<!-- Концевой кран питательной магистрали назад -->
+	<Control>
+		<ID>150</ID>
+		<Name>Концевой кран ПМ назад</Name>
+		<Description>Открытие/закрытие концевого крана питательной магистрали с задней стороны</Description>
+		<Type>Toggle</Type>
+		<value>0.0</value>
+		<KeyName>KEY_F7</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<!-- Концевой кран тормозной магистрали вперёд -->
+	<Control>
+		<ID>151</ID>
+		<Name>Концевой кран ТМ вперёд</Name>
+		<Description>Открытие/закрытие концевого крана тормозной магистрали с передней стороны</Description>
+		<Type>Toggle</Type>
+		<value>0.0</value>
+		<KeyName>KEY_F2</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<!-- Концевой кран тормозной магистрали назад -->
+	<Control>
+		<ID>152</ID>
+		<Name>Концевой кран ТМ назад</Name>
+		<Description>Открытие/закрытие концевого крана тормозной магистрали с задней стороны</Description>
+		<Type>Toggle</Type>
+		<value>0.0</value>
+		<KeyName>KEY_F3</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
 </Config>

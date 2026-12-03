@@ -176,4 +176,11 @@ void EP1m::stepControls(const double& t, const double& dt)
     // Песочница (кнопка срабатывает из любой кабины)
     sand_system->setSandDeliveryOn(
         vc_inputs.getBool(CAB1, EP1M_CTRL_SAND) || vc_inputs.getBool(CAB2, EP1M_CTRL_SAND));
+
+    // Концевые краны (общие, не привязаны к кабинам)
+    const size_t shared_cab = vc_inputs.size() - 1;
+    vc_inputs.getBool(shared_cab, EP1M_CTRL_ANGLECOCK_FL_FWD) ? anglecock_fl_fwd->open() : anglecock_fl_fwd->close();
+    vc_inputs.getBool(shared_cab, EP1M_CTRL_ANGLECOCK_FL_BWD) ? anglecock_fl_bwd->open() : anglecock_fl_bwd->close();
+    vc_inputs.getBool(shared_cab, EP1M_CTRL_ANGLECOCK_BP_FWD) ? anglecock_bp_fwd->open() : anglecock_bp_fwd->close();
+    vc_inputs.getBool(shared_cab, EP1M_CTRL_ANGLECOCK_BP_BWD) ? anglecock_bp_bwd->open() : anglecock_bp_bwd->close();
 }

@@ -2,6 +2,8 @@
 
 #include    "filesystem.h"
 
+#include    <ep1m-controls.h>
+
 //------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------
@@ -51,20 +53,24 @@ void EP1m::initBrakeDevices(double p0, double pBP, double pFL)
     {
         hose_fl_fwd->connect();
         anglecock_fl_fwd->open();
+        initClientInputSignal(CABS_NUM, EP1M_CTRL_ANGLECOCK_FL_FWD, 1.0f);
     }
     else
     {
         anglecock_fl_fwd->close();
+        initClientInputSignal(CABS_NUM, EP1M_CTRL_ANGLECOCK_FL_FWD, 0.0f);
     }
 
     if (hose_fl_bwd->isLinked())
     {
         hose_fl_bwd->connect();
         anglecock_fl_bwd->open();
+        initClientInputSignal(CABS_NUM, EP1M_CTRL_ANGLECOCK_FL_BWD, 1.0f);
     }
     else
     {
         anglecock_fl_bwd->close();
+        initClientInputSignal(CABS_NUM, EP1M_CTRL_ANGLECOCK_FL_BWD, 0.0f);
     }
 
     // Состояние рукавов и концевых кранов тормозной магистрали
@@ -72,19 +78,23 @@ void EP1m::initBrakeDevices(double p0, double pBP, double pFL)
     {
         hose_bp_fwd->connect();
         anglecock_bp_fwd->open();
+        initClientInputSignal(CABS_NUM, EP1M_CTRL_ANGLECOCK_BP_FWD, 1.0f);
     }
     else
     {
         anglecock_bp_fwd->close();
+        initClientInputSignal(CABS_NUM, EP1M_CTRL_ANGLECOCK_BP_FWD, 0.0f);
     }
 
     if (hose_bp_bwd->isLinked())
     {
         hose_bp_bwd->connect();
         anglecock_bp_bwd->open();
+        initClientInputSignal(CABS_NUM, EP1M_CTRL_ANGLECOCK_BP_BWD, 1.0f);
     }
     else
     {
         anglecock_bp_bwd->close();
+        initClientInputSignal(CABS_NUM, EP1M_CTRL_ANGLECOCK_BP_BWD, 0.0f);
     }
 }
