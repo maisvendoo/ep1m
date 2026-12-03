@@ -157,24 +157,11 @@ void EP1m::initControl(const QString &modules_dir, const QString &custom_cfg_dir
         // Тумблер "Освещение приборов и пульта"
         // Управление через IOController
 
-        // Регулятор "Яркость освещения пульта"
-        // Не реализовано
+        // Регуляторы яркости пульта и приборов (управляются через IOController)
         switchers[SWITCHER_PANEL_BRIGHTNESS][cab_idx].setNumPositions(3);
-        // Автовозврат в среднее положение
-        switchers[SWITCHER_PANEL_BRIGHTNESS][cab_idx].setSpringFirst();
-        switchers[SWITCHER_PANEL_BRIGHTNESS][cab_idx].setSpringLast();
         switchers[SWITCHER_PANEL_BRIGHTNESS][cab_idx].setInitPosition(1);
 
-        // Регулятор "Яркость освещения приборов"
         switchers[SWITCHER_DEVICES_BRIGHTNESS][cab_idx].setNumPositions(3);
-        switchers[SWITCHER_DEVICES_BRIGHTNESS][cab_idx].setKeySymbolIncrease(KEY_L);
-        switchers[SWITCHER_DEVICES_BRIGHTNESS][cab_idx].setKeyModifierIncrease(MODIFIER_OnlyShift);
-        switchers[SWITCHER_DEVICES_BRIGHTNESS][cab_idx].setKeySymbolDecrease(KEY_L);
-        switchers[SWITCHER_DEVICES_BRIGHTNESS][cab_idx].setKeyModifierDecrease(MODIFIER_OnlyControl);
-        switchers[SWITCHER_DEVICES_BRIGHTNESS][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
-        // Автовозврат в среднее положение
-        switchers[SWITCHER_DEVICES_BRIGHTNESS][cab_idx].setSpringFirst();
-        switchers[SWITCHER_DEVICES_BRIGHTNESS][cab_idx].setSpringLast();
         switchers[SWITCHER_DEVICES_BRIGHTNESS][cab_idx].setInitPosition(1);
 
         // Тумблер "Напряжение батареи или напряжение СПН ЭПТ"

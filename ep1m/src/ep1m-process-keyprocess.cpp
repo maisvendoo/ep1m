@@ -24,24 +24,6 @@ void EP1m::keyProcess(const simulator_time_t& t, const double& dt)
     tumbler_power_supply.step(t.simulation_seconds, dt);
 
     // Обработка управляющих сигналов от IOController (автозапуск,
-    // автовыключение и зеркалирование тумблеров/кнопок)
+    // автовыключение, тумблеры, кнопки, краны, ключи и т.д.)
     stepControls(t.simulation_seconds, dt);
-
-    // Если запущена программа автозапуска/автовыключения - дальше не обрабатываем
-    if (autoStartTimer->isStarted())
-    {
-        return;
-    }
-
-    // Управление оборудованием в кабинах
-    for (auto cab_idx : {CAB1, CAB2})
-    {
-        // Краны машиниста обрабатываются в stepControls (IOController)
-
-        // Тумблеры центральной панели обрабатываются в stepControls
-        for (size_t i = 0; i < SWITCHERS_COUNT; ++i)
-        {
-            switchers[i][cab_idx].step(t.simulation_seconds, dt);
-        }
-    }    
 }

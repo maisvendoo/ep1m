@@ -706,4 +706,46 @@
 		<ObjectNameCab2>CAB2_UBT_COMBINE_CRANE_POS</ObjectNameCab2>
 	</Control>
 
+	<!-- Регулятор яркости пульта (только мышь) -->
+	<Control>
+		<ID>147</ID>
+		<Name>Яркость пульта</Name>
+		<Description>Регулятор яркости подсветки пульта</Description>
+		<Type>Switcher</Type>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<value1>1</value1>
+		<value2>1</value2>
+		<SpringReturnLow>0</SpringReturnLow>
+		<SpringReturnHigh>2</SpringReturnHigh>
+		<IncButtonName>RIGHT_BUTTON</IncButtonName>
+		<DecButtonName>LEFT_BUTTON</DecButtonName>
+		<ObjectNameCab1>CAB1_DIMMER_PANEL_BRIGHTNESS</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_DIMMER_PANEL_BRIGHTNESS</ObjectNameCab2>
+	</Control>
+
+	<!-- Регулятор яркости приборов -->
+	<Control>
+		<ID>148</ID>
+		<Name>Яркость приборов</Name>
+		<Description>Регулятор яркости подсветки приборов</Description>
+		<Type>Switcher</Type>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<value1>1</value1>
+		<value2>1</value2>
+		<KeyNameInc>KEY_L</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_L</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<SpringReturnLow>0</SpringReturnLow>
+		<SpringReturnHigh>2</SpringReturnHigh>
+		<IncButtonName>RIGHT_BUTTON</IncButtonName>
+		<DecButtonName>LEFT_BUTTON</DecButtonName>
+		<ObjectNameCab1>CAB1_DIMMER_DEVICES_BRIGHTNESS</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_DIMMER_DEVICES_BRIGHTNESS</ObjectNameCab2>
+	</Control>
+
 </Config>

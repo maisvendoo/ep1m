@@ -165,6 +165,12 @@ void EP1m::stepControls(const double& t, const double& dt)
         brake_lock[cab_idx]->setStateOn(lock367_insert);
         brake_lock[cab_idx]->insertLockHandle(lock367_insert);
         brake_lock[cab_idx]->setCombineCranePosition(vc_inputs.getValue(cab_idx, EP1M_CTRL_COMBINE_CRANE));
+
+        // Регуляторы яркости (позиция из vc_inputs, пружина — на клиенте)
+        switchers[SWITCHER_PANEL_BRIGHTNESS][cab_idx].setPosition(
+            static_cast<uint16_t>(std::round(vc_inputs.getValue(cab_idx, EP1M_CTRL_PANEL_BRIGHTNESS))));
+        switchers[SWITCHER_DEVICES_BRIGHTNESS][cab_idx].setPosition(
+            static_cast<uint16_t>(std::round(vc_inputs.getValue(cab_idx, EP1M_CTRL_DEVICES_BRIGHTNESS))));
     }
 
     // Песочница (кнопка срабатывает из любой кабины)
