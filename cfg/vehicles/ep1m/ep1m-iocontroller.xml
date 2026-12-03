@@ -719,8 +719,8 @@
 		<value2>1</value2>
 		<SpringReturnLow>0</SpringReturnLow>
 		<SpringReturnHigh>2</SpringReturnHigh>
-		<IncButtonName>RIGHT_BUTTON</IncButtonName>
-		<DecButtonName>LEFT_BUTTON</DecButtonName>
+		<IncButtonName>LEFT_BUTTON</IncButtonName>
+		<DecButtonName>RIGHT_BUTTON</DecButtonName>
 		<ObjectNameCab1>CAB1_DIMMER_PANEL_BRIGHTNESS</ObjectNameCab1>
 		<ObjectNameCab2>CAB2_DIMMER_PANEL_BRIGHTNESS</ObjectNameCab2>
 	</Control>
@@ -742,8 +742,8 @@
 		<KeyModDecName>Ctrl</KeyModDecName>
 		<SpringReturnLow>0</SpringReturnLow>
 		<SpringReturnHigh>2</SpringReturnHigh>
-		<IncButtonName>RIGHT_BUTTON</IncButtonName>
-		<DecButtonName>LEFT_BUTTON</DecButtonName>
+		<IncButtonName>LEFT_BUTTON</IncButtonName>
+		<DecButtonName>RIGHT_BUTTON</DecButtonName>
 		<ObjectNameCab1>CAB1_DIMMER_DEVICES_BRIGHTNESS</ObjectNameCab1>
 		<ObjectNameCab2>CAB2_DIMMER_DEVICES_BRIGHTNESS</ObjectNameCab2>
 	</Control>
