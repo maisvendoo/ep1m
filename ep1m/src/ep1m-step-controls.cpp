@@ -171,6 +171,16 @@ void EP1m::stepControls(const double& t, const double& dt)
             static_cast<uint16_t>(std::round(vc_inputs.getValue(cab_idx, EP1M_CTRL_PANEL_BRIGHTNESS))));
         switchers[SWITCHER_DEVICES_BRIGHTNESS][cab_idx].setPosition(
             static_cast<uint16_t>(std::round(vc_inputs.getValue(cab_idx, EP1M_CTRL_DEVICES_BRIGHTNESS))));
+
+        // Реверсор (внешнее управление из IOController)
+        km[cab_idx]->insertReversHandle(vc_inputs.getBool(cab_idx, EP1M_CTRL_REVERS_HANDLE));
+        auto rev_pos = static_cast<int>(std::round(vc_inputs.getValue(cab_idx, EP1M_CTRL_REVERS_POS)));
+        if (rev_pos == -1)
+            km[cab_idx]->setReversBwd();
+        else if (rev_pos == 1)
+            km[cab_idx]->setReversFwd();
+        else
+            km[cab_idx]->setReversZero();
     }
 
     // Песочница (кнопка срабатывает из любой кабины)

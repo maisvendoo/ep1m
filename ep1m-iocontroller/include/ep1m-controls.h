@@ -103,6 +103,10 @@ enum
 
     // Выключатель питания шкафа ШП-21 (только клавиши, без 3D-объекта)
     , EP1M_CTRL_POWER_SUPPLY = 161
+
+    // Реверсор (кабинный)
+    , EP1M_CTRL_REVERS_HANDLE = 162        // Вставка/извлечение реверсивной рукоятки (Toggle)
+    , EP1M_CTRL_REVERS_POS = 163           // Положение реверсора (Switcher -1..1)
 };
 
 #endif // EP1M_CONTROLS_H

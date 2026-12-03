@@ -946,4 +946,36 @@
 		<KeyModOffName>Ctrl</KeyModOffName>
 	</Control>
 
+	<!-- Вставка рукоятки реверсора -->
+	<Control>
+		<ID>162</ID>
+		<Name>Вставка рукоятки реверсора</Name>
+		<Description>Вставить/извлечь рукоятку реверсора</Description>
+		<Type>Toggle</Type>
+		<value1>1.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_W</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>CAB1_IS_REVERS_HANDLE</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_IS_REVERS_HANDLE</ObjectNameCab2>
+	</Control>
+
+	<!-- Положение реверсора -->
+	<Control>
+		<ID>163</ID>
+		<Name>Положение реверсора</Name>
+		<Description>Положение рукоятки реверсора</Description>
+		<Type>Switcher</Type>
+		<NumPositions>3</NumPositions>
+		<MinValue>-1</MinValue>
+		<MaxValue>1</MaxValue>
+		<value1>1</value1>
+		<value2>1</value2>
+		<KeyNameInc>KEY_W</KeyNameInc>
+		<KeyNameDec>KEY_S</KeyNameDec>
+		<ObjectNameCab1>CAB1_REVERS_HANDLE_POS</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_REVERS_HANDLE_POS</ObjectNameCab2>
+	</Control>
+
 </Config>

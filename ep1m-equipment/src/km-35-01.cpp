@@ -174,29 +174,63 @@ void TracController::stepKeysControl(double t, double dt)
     bool isShift = isModifier(pressed_keys, MODIFIER_OnlyShift);
     bool isControl = isModifier(pressed_keys, MODIFIER_OnlyControl);
 
-    // Управление реверсивной рукояткой
-    if (key_fwd)
+    // Управление реверсивной рукояткой (пропускаем при внешнем управлении из IOController)
+    if (!is_revers_external)
     {
-        if (isShift)
+        if (key_fwd)
         {
-            // Shift - вставляем реверсивку
-            insertReversHandle(true);
+            if (isShift)
+            {
+                // Shift - вставляем реверсивку
+                insertReversHandle(true);
+            }
+            else
+            {
+                if (isControl)
+                {
+                    // Ctrl - извлекаем реверсивку
+                    insertReversHandle(false);
+                }
+                else
+                {
+                    if (isReversHandle())
+                    {
+                        if (!old_fwd_key_state && isZero() && (revers_pos < 1))
+                        {
+                            // Тянем реверсивку от себя
+                            revers_pos++;
+
+                            sound_states[REVERS_CHANGE_POS_SOUND].play();
+                        }
+                    }
+                    else
+                    {
+                        revers_pos = 0;
+                    }
+                }
+            }
         }
-        else
+
+        if (key_bwd)
         {
             if (isControl)
             {
-                // Ctrl - извлекаем реверсивку
-                insertReversHandle(false);
+                if (!old_bwd_key_state && isZero() && (revers_pos != 0))
+                {
+                    // Ctrl - быстрый возврат в нулевую позицию
+                    revers_pos = 0;
+
+                    sound_states[REVERS_CHANGE_POS_SOUND].play();
+                }
             }
             else
             {
                 if (isReversHandle())
                 {
-                    if (!old_fwd_key_state && isZero() && (revers_pos < 1))
+                    if (!old_bwd_key_state && isZero() && (revers_pos > -1))
                     {
-                        // Тянем реверсивку от себя
-                        revers_pos++;
+                        // Тянем реверсивку на себя
+                        revers_pos--;
 
                         sound_states[REVERS_CHANGE_POS_SOUND].play();
                     }
@@ -207,41 +241,10 @@ void TracController::stepKeysControl(double t, double dt)
                 }
             }
         }
+
+        old_fwd_key_state = key_fwd;
+        old_bwd_key_state = key_bwd;
     }
-
-    if (key_bwd)
-    {
-        if (isControl)
-        {
-            if (!old_bwd_key_state && isZero() && (revers_pos != 0))
-            {
-                // Ctrl - быстрый возврат в нулевую позицию
-                revers_pos = 0;
-
-                sound_states[REVERS_CHANGE_POS_SOUND].play();
-            }
-        }
-        else
-        {
-            if (isReversHandle())
-            {
-                if (!old_bwd_key_state && isZero() && (revers_pos > -1))
-                {
-                    // Тянем реверсивку на себя
-                    revers_pos--;
-
-                    sound_states[REVERS_CHANGE_POS_SOUND].play();
-                }
-            }
-            else
-            {
-                revers_pos = 0;
-            }
-        }
-    }
-
-    old_fwd_key_state = key_fwd;
-    old_bwd_key_state = key_bwd;
 
     // Управление контроллером
     if ((revers_pos != 0) && (mode_pos == 0))

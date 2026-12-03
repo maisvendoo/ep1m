@@ -153,6 +153,12 @@ public:
         refV_level = cut(v_level, 0.0, 1.0);
     }
 
+/// Разрешить внешнее управление реверсором (из IOController)
+    void setReversExternalControl(bool state)
+    {
+        is_revers_external = state;
+    }
+
 private:
 
     /// Разрешение установить реверсивку (для реализации одной рукоятки на несколько кабин)
@@ -164,6 +170,9 @@ private:
     std::int8_t mode_pos_old = 0;
 
     std::int8_t revers_pos = 0;
+
+    /// Управление реверсором из внешнего источника (IOController)
+    bool is_revers_external = false;
 
     bool old_fwd_key_state = false;
 
