@@ -19,34 +19,9 @@ void EP1m::initControl(const QString &modules_dir, const QString &custom_cfg_dir
 
     // Концевые краны питательной магистрали (управляются через IOController)
 
-    // Рукава питательной магистрали
-    hose_fl_fwd->setKeySymbolConnect(KEY_F5);
-    hose_fl_fwd->setKeyModifierConnect(MODIFIER_OnlyShift);
-    hose_fl_fwd->setKeySymbolDisconnect(KEY_F5);
-    hose_fl_fwd->setKeyModifierDisconnect(MODIFIER_OnlyControl);
-    hose_fl_fwd->setControl(&pressed_keys);
-
-    hose_fl_bwd->setKeySymbolConnect(KEY_F8);
-    hose_fl_bwd->setKeyModifierConnect(MODIFIER_OnlyShift);
-    hose_fl_bwd->setKeySymbolDisconnect(KEY_F8);
-    hose_fl_bwd->setKeyModifierDisconnect(MODIFIER_OnlyControl);
-    hose_fl_bwd->setControl(&pressed_keys);
+    // Рукава магистралей (управляются через IOController)
 
     // Концевые краны тормозной магистрали (управляются через IOController)
-
-    // Рукава тормозной магистрали
-    hose_bp_fwd->setKeySymbolConnect(KEY_F1);
-    hose_bp_fwd->setKeyModifierConnect(MODIFIER_OnlyShift);
-    hose_bp_fwd->setKeySymbolDisconnect(KEY_F1);
-    hose_bp_fwd->setKeyModifierDisconnect(MODIFIER_OnlyControl);
-    hose_bp_fwd->setControl(&pressed_keys);
-
-    hose_bp_bwd->setKeySymbolConnect(KEY_F4);
-    hose_bp_bwd->setKeyModifierConnect(MODIFIER_OnlyShift);
-    hose_bp_bwd->setKeySymbolDisconnect(KEY_F4);
-    hose_bp_bwd->setKeyModifierDisconnect(MODIFIER_OnlyControl);
-    hose_bp_bwd->setControl(&pressed_keys);
-
 
     // Выключатель шкафа питания ШП-21
     tumbler_power_supply.setKeySymbolOn(KEY_U);

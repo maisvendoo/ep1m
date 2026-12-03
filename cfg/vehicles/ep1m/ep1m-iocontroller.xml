@@ -796,4 +796,84 @@
 		<KeyModOffName>Ctrl</KeyModOffName>
 	</Control>
 
+	<!-- Рукав питательной магистрали вперёд -->
+	<Control>
+		<ID>153</ID>
+		<Name>Рукав ПМ вперёд</Name>
+		<Description>Соединение/разъединение рукава питательной магистрали с передней стороны</Description>
+		<Type>Switcher</Type>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<value>1.0</value>
+		<SpringReturnLow>0</SpringReturnLow>
+		<SpringReturnHigh>2</SpringReturnHigh>
+		<KeyNameInc>KEY_F5</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_F5</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<DecAction>Разъединить/Подвесить</DecAction>
+		<IncAction>Соединить/Снять</IncAction>
+	</Control>
+
+	<!-- Рукав питательной магистрали назад -->
+	<Control>
+		<ID>154</ID>
+		<Name>Рукав ПМ назад</Name>
+		<Description>Соединение/разъединение рукава питательной магистрали с задней стороны</Description>
+		<Type>Switcher</Type>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<value>1.0</value>
+		<SpringReturnLow>0</SpringReturnLow>
+		<SpringReturnHigh>2</SpringReturnHigh>
+		<KeyNameInc>KEY_F8</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_F8</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<DecAction>Разъединить/Подвесить</DecAction>
+		<IncAction>Соединить/Снять</IncAction>
+	</Control>
+
+	<!-- Рукав тормозной магистрали вперёд -->
+	<Control>
+		<ID>155</ID>
+		<Name>Рукав ТМ вперёд</Name>
+		<Description>Соединение/разъединение рукава тормозной магистрали с передней стороны</Description>
+		<Type>Switcher</Type>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<value>1.0</value>
+		<SpringReturnLow>0</SpringReturnLow>
+		<SpringReturnHigh>2</SpringReturnHigh>
+		<KeyNameInc>KEY_F1</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_F1</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<DecAction>Разъединить/Подвесить</DecAction>
+		<IncAction>Соединить/Снять</IncAction>
+	</Control>
+
+	<!-- Рукав тормозной магистрали назад -->
+	<Control>
+		<ID>156</ID>
+		<Name>Рукав ТМ назад</Name>
+		<Description>Соединение/разъединение рукава тормозной магистрали с задней стороны</Description>
+		<Type>Switcher</Type>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<value>1.0</value>
+		<SpringReturnLow>0</SpringReturnLow>
+		<SpringReturnHigh>2</SpringReturnHigh>
+		<KeyNameInc>KEY_F4</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_F4</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<DecAction>Разъединить/Подвесить</DecAction>
+		<IncAction>Соединить/Снять</IncAction>
+	</Control>
+
 </Config>

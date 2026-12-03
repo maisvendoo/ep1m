@@ -183,4 +183,10 @@ void EP1m::stepControls(const double& t, const double& dt)
     vc_inputs.getBool(shared_cab, EP1M_CTRL_ANGLECOCK_FL_BWD) ? anglecock_fl_bwd->open() : anglecock_fl_bwd->close();
     vc_inputs.getBool(shared_cab, EP1M_CTRL_ANGLECOCK_BP_FWD) ? anglecock_bp_fwd->open() : anglecock_bp_fwd->close();
     vc_inputs.getBool(shared_cab, EP1M_CTRL_ANGLECOCK_BP_BWD) ? anglecock_bp_bwd->open() : anglecock_bp_bwd->close();
+
+    // Рукава магистралей (общие, не привязаны к кабинам)
+    hose_fl_fwd->setExternalState(static_cast<int>(std::round(vc_inputs.getValue(shared_cab, EP1M_CTRL_HOSE_FL_FWD))));
+    hose_fl_bwd->setExternalState(static_cast<int>(std::round(vc_inputs.getValue(shared_cab, EP1M_CTRL_HOSE_FL_BWD))));
+    hose_bp_fwd->setExternalState(static_cast<int>(std::round(vc_inputs.getValue(shared_cab, EP1M_CTRL_HOSE_BP_FWD))));
+    hose_bp_bwd->setExternalState(static_cast<int>(std::round(vc_inputs.getValue(shared_cab, EP1M_CTRL_HOSE_BP_BWD))));
 }
