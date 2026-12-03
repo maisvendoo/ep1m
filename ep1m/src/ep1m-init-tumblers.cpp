@@ -38,6 +38,7 @@ void EP1m::initControl(const QString &modules_dir, const QString &custom_cfg_dir
         // Контроллер
         // Реверсор управляется извне (IOController), главная рукоятка КМ — с клавиатуры
         km[cab_idx]->setReversExternalControl(true);
+        km[cab_idx]->setVrefExternalControl(true);
         km[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);
 
         // Панель на столешнице справа

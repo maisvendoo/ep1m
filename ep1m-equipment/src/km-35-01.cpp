@@ -356,27 +356,31 @@ void TracController::stepKeysControl(double t, double dt)
 
     refV_motion_speed = 0.0;
 
-    if (key_v_ref_inc)
+    // Задатчик скорости — внешнее управление (IOController)
+    if (!is_vref_external)
     {
-        if (isShift)
-            refV_motion_speed = refV_high_speed_coeff;
-        else
-            refV_motion_speed = 1.0;
-    }
-
-    if (key_v_ref_dec)
-    {
-        if (isControl)
-        {
-            refV_motion_speed = 0.0;
-            refV_level = 0.0;
-        }
-        else
+        if (key_v_ref_inc)
         {
             if (isShift)
-                refV_motion_speed = -refV_high_speed_coeff;
+                refV_motion_speed = refV_high_speed_coeff;
             else
-                refV_motion_speed = -1.0;
+                refV_motion_speed = 1.0;
+        }
+
+        if (key_v_ref_dec)
+        {
+            if (isControl)
+            {
+                refV_motion_speed = 0.0;
+                refV_level = 0.0;
+            }
+            else
+            {
+                if (isShift)
+                    refV_motion_speed = -refV_high_speed_coeff;
+                else
+                    refV_motion_speed = -1.0;
+            }
         }
     }
 

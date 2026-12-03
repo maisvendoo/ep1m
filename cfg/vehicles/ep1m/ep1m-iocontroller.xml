@@ -976,4 +976,24 @@
 		<ObjectNameCab2>CAB2_REVERS_HANDLE_POS</ObjectNameCab2>
 	</Control>
 
+	<!-- Задатчик скорости -->
+	<Control>
+		<ID>164</ID>
+		<Name>Задатчик скорости</Name>
+		<Description>Регулятор заданной скорости (Vреф)</Description>
+		<Type>Axis</Type>
+		<MinValue>0.0</MinValue>
+		<MaxValue>1.0</MaxValue>
+		<Speed>0.35</Speed>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyNameInc>KEY_Q</KeyNameInc>
+		<KeyNameDec>KEY_E</KeyNameDec>
+		<ResetKey>KEY_E</ResetKey>
+		<ResetModkey>Ctrl</ResetModkey>
+		<PositionForReset>0</PositionForReset>
+		<ObjectNameCab1>CAB1_REF_SPEED_POS</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_REF_SPEED_POS</ObjectNameCab2>
+	</Control>
+
 </Config>

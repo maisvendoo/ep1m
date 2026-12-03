@@ -186,6 +186,9 @@ void EP1m::stepControls(const double& t, const double& dt)
             else
                 km[cab_idx]->setReversZero();
         }
+
+        // Задатчик скорости (внешнее управление из IOController)
+        km[cab_idx]->setVrefLevel(vc_inputs.getValue(cab_idx, EP1M_CTRL_VREF));
     }
 
     // Песочница (кнопка срабатывает из любой кабины)

@@ -159,6 +159,12 @@ public:
         is_revers_external = state;
     }
 
+    /// Разрешить внешнее управление задатчиком скорости (из IOController)
+    void setVrefExternalControl(bool state)
+    {
+        is_vref_external = state;
+    }
+
 private:
 
     /// Разрешение установить реверсивку (для реализации одной рукоятки на несколько кабин)
@@ -173,6 +179,9 @@ private:
 
     /// Управление реверсором из внешнего источника (IOController)
     bool is_revers_external = false;
+
+    /// Внешнее управление задатчиком скорости (из IOController)
+    bool is_vref_external = false;
 
     bool old_fwd_key_state = false;
 
