@@ -57,6 +57,8 @@ void EP1m::initBrakeDevices(double p0, double pBP, double pFL)
     }
     else
     {
+        // Разобщённый рукав фиксируем на держателе (герметизируем)
+        hose_fl_fwd->fix();
         anglecock_fl_fwd->close();
         initClientInputSignal(CABS_NUM, EP1M_CTRL_ANGLECOCK_FL_FWD, 0.0f);
     }
@@ -69,6 +71,7 @@ void EP1m::initBrakeDevices(double p0, double pBP, double pFL)
     }
     else
     {
+        hose_fl_bwd->fix();
         anglecock_fl_bwd->close();
         initClientInputSignal(CABS_NUM, EP1M_CTRL_ANGLECOCK_FL_BWD, 0.0f);
     }
@@ -82,6 +85,7 @@ void EP1m::initBrakeDevices(double p0, double pBP, double pFL)
     }
     else
     {
+        hose_bp_fwd->fix();
         anglecock_bp_fwd->close();
         initClientInputSignal(CABS_NUM, EP1M_CTRL_ANGLECOCK_BP_FWD, 0.0f);
     }
@@ -94,6 +98,7 @@ void EP1m::initBrakeDevices(double p0, double pBP, double pFL)
     }
     else
     {
+        hose_bp_bwd->fix();
         anglecock_bp_bwd->close();
         initClientInputSignal(CABS_NUM, EP1M_CTRL_ANGLECOCK_BP_BWD, 0.0f);
     }
