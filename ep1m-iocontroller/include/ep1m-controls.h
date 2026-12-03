@@ -100,6 +100,9 @@ enum
     , EP1M_CTRL_OPER_ROD_BWD = 158         // Расцепной рычаг задней сцепки
     , EP1M_CTRL_OPER_ROD_FIX_FWD = 159     // Фиксация расцепного рычага передней сцепки (Toggle)
     , EP1M_CTRL_OPER_ROD_FIX_BWD = 160     // Фиксация расцепного рычага задней сцепки
+
+    // Выключатель питания шкафа ШП-21 (только клавиши, без 3D-объекта)
+    , EP1M_CTRL_POWER_SUPPLY = 161
 };
 
 #endif // EP1M_CONTROLS_H

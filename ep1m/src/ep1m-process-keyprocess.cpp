@@ -21,8 +21,6 @@ void EP1m::keyProcess(const simulator_time_t& t, const double& dt)
     km[CAB2]->allowReversHandle(!(km[CAB1]->isReversHandle()));
     km[CAB1]->allowReversHandle(!(km[CAB2]->isReversHandle()));
 
-    tumbler_power_supply.step(t.simulation_seconds, dt);
-
     // Обработка управляющих сигналов от IOController (автозапуск,
     // автовыключение, тумблеры, кнопки, краны, ключи и т.д.)
     stepControls(t.simulation_seconds, dt);

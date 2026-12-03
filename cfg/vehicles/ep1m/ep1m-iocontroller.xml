@@ -934,4 +934,16 @@
 		<KeyModOffName>Alt+Shift</KeyModOffName>
 	</Control>
 
+	<!-- Выключатель питания шкафа ШП-21 (только клавиши) -->
+	<Control>
+		<ID>161</ID>
+		<Name>Выключатель ШП-21</Name>
+		<Description>Включение/выключение питания шкафа и преобразователя ШП-21</Description>
+		<Type>Toggle</Type>
+		<value>0.0</value>
+		<KeyName>KEY_U</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
 </Config>

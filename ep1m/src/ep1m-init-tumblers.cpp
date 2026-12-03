@@ -18,12 +18,7 @@ void EP1m::initControl(const QString &modules_dir, const QString &custom_cfg_dir
 
     // Концевые краны тормозной магистрали (управляются через IOController)
 
-    // Выключатель шкафа питания ШП-21
-    tumbler_power_supply.setKeySymbolOn(KEY_U);
-    tumbler_power_supply.setKeyModifierOn(MODIFIER_OnlyShift);
-    tumbler_power_supply.setKeySymbolOff(KEY_U);
-    tumbler_power_supply.setKeyModifierOff(MODIFIER_OnlyControl);
-    tumbler_power_supply.setControl(&pressed_keys);
+    // Выключатель шкафа питания ШП-21 (управляется через IOController)
 
     // Управление ослаблением поля через МСУД
     msud->setControl(&pressed_keys);

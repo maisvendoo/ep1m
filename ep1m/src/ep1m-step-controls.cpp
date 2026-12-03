@@ -200,4 +200,8 @@ void EP1m::stepControls(const double& t, const double& dt)
         oper_rod_bwd->setExternalState(-1.0);
     else
         oper_rod_bwd->setExternalState(vc_inputs.getValue(shared_cab, EP1M_CTRL_OPER_ROD_BWD));
+
+    // Выключатель питания шкафа ШП-21 (общий, только клавиши)
+    vc_inputs.getBool(shared_cab, EP1M_CTRL_POWER_SUPPLY) ?
+        tumbler_power_supply.set() : tumbler_power_supply.reset();
 }
