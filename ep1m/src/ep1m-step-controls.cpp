@@ -189,4 +189,15 @@ void EP1m::stepControls(const double& t, const double& dt)
     hose_fl_bwd->setExternalState(static_cast<int>(std::round(vc_inputs.getValue(shared_cab, EP1M_CTRL_HOSE_FL_BWD))));
     hose_bp_fwd->setExternalState(static_cast<int>(std::round(vc_inputs.getValue(shared_cab, EP1M_CTRL_HOSE_BP_FWD))));
     hose_bp_bwd->setExternalState(static_cast<int>(std::round(vc_inputs.getValue(shared_cab, EP1M_CTRL_HOSE_BP_BWD))));
+
+    // Расцепные рычаги сцепных устройств (общие, не привязаны к кабинам)
+    if (vc_inputs.getBool(shared_cab, EP1M_CTRL_OPER_ROD_FIX_FWD))
+        oper_rod_fwd->setExternalState(-1.0);
+    else
+        oper_rod_fwd->setExternalState(vc_inputs.getValue(shared_cab, EP1M_CTRL_OPER_ROD_FWD));
+
+    if (vc_inputs.getBool(shared_cab, EP1M_CTRL_OPER_ROD_FIX_BWD))
+        oper_rod_bwd->setExternalState(-1.0);
+    else
+        oper_rod_bwd->setExternalState(vc_inputs.getValue(shared_cab, EP1M_CTRL_OPER_ROD_BWD));
 }

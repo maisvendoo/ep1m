@@ -10,12 +10,7 @@ void EP1m::initControl(const QString &modules_dir, const QString &custom_cfg_dir
 
     // Песочница, свисток и тифон управляются через IOController
 
-    // Расцепные рычаги
-    oper_rod_fwd->setKeySymbol(KEY_X);
-    oper_rod_fwd->setControl(&pressed_keys);
-
-    oper_rod_bwd->setKeySymbol(KEY_C);
-    oper_rod_bwd->setControl(&pressed_keys);
+    // Расцепные рычаги (управляются через IOController)
 
     // Концевые краны питательной магистрали (управляются через IOController)
 

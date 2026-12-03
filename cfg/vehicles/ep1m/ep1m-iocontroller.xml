@@ -876,4 +876,62 @@
 		<IncAction>Соединить/Снять</IncAction>
 	</Control>
 
+	<!-- Расцепной рычаг передней сцепки -->
+	<Control>
+		<ID>157</ID>
+		<Name>Расцепной рычаг передней сцепки</Name>
+		<Description>Расцепление/сцепление переднего сцепного устройства. Пружинный возврат из расцепления</Description>
+		<Type>Switcher</Type>
+		<NumPositions>2</NumPositions>
+		<MinValue>-1.0</MinValue>
+		<MaxValue>1.0</MaxValue>
+		<value>1.0</value>
+		<SpringReturnLow>0</SpringReturnLow>
+		<KeyNameInc>KEY_X</KeyNameInc>
+		<KeyModIncName></KeyModIncName>
+		<KeyNameDec>KEY_X</KeyNameDec>
+		<KeyModDecName>Shift</KeyModDecName>
+	</Control>
+
+	<!-- Расцепной рычаг задней сцепки -->
+	<Control>
+		<ID>158</ID>
+		<Name>Расцепной рычаг задней сцепки</Name>
+		<Description>Расцепление/сцепление заднего сцепного устройства. Пружинный возврат из расцепления</Description>
+		<Type>Switcher</Type>
+		<NumPositions>2</NumPositions>
+		<MinValue>-1.0</MinValue>
+		<MaxValue>1.0</MaxValue>
+		<value>1.0</value>
+		<SpringReturnLow>0</SpringReturnLow>
+		<KeyNameInc>KEY_C</KeyNameInc>
+		<KeyModIncName></KeyModIncName>
+		<KeyNameDec>KEY_C</KeyNameDec>
+		<KeyModDecName>Shift</KeyModDecName>
+	</Control>
+
+	<!-- Фиксация расцепного рычага передней сцепки -->
+	<Control>
+		<ID>159</ID>
+		<Name>Фиксация расцепного рычага передней сцепки</Name>
+		<Description>Зафиксировать/снять фиксацию рычага в расцепленном положении</Description>
+		<Type>Toggle</Type>
+		<value>0.0</value>
+		<KeyName>KEY_X</KeyName>
+		<KeyModOnName>Alt+Shift</KeyModOnName>
+		<KeyModOffName>Alt+Shift</KeyModOffName>
+	</Control>
+
+	<!-- Фиксация расцепного рычага задней сцепки -->
+	<Control>
+		<ID>160</ID>
+		<Name>Фиксация расцепного рычага задней сцепки</Name>
+		<Description>Зафиксировать/снять фиксацию рычага в расцепленном положении</Description>
+		<Type>Toggle</Type>
+		<value>0.0</value>
+		<KeyName>KEY_C</KeyName>
+		<KeyModOnName>Alt+Shift</KeyModOnName>
+		<KeyModOffName>Alt+Shift</KeyModOffName>
+	</Control>
+
 </Config>
