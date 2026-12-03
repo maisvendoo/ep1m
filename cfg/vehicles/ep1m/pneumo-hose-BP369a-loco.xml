@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+	<Device>
+		<Name>BPepb</Name>
+		<Order>6</Order>
+		<LinesNum>2</LinesNum>
+
+		<!-- Признак использования рукава на локомотиве: 0 - вагон, 1 - локомотив -->
+		<IsHoseAtLoco>1</IsHoseAtLoco>
+
+		<!-- Коэффициент громкости озвучки к потоку опорожнения магистрали через рукав -->
+		<K_sound>1.5</K_sound>
+
+		<!-- Точка изгиба в начале рукава, в локальных координатах подвижной единицы (считая что рукав спереди), м -->
+		<RootPosition>-0.3 10.9 0.72</RootPosition>
+
+		<!-- Длина средней части рукава, м -->
+		<MiddleLength>0.435</MiddleLength>
+
+		<!-- Длина жёсткого окончания рукава с соединительной головкой, м -->
+		<HeadLength>0.157</HeadLength>
+
+		<ExistingSideAngle>26.565</ExistingSideAngle>
+		<FreeSideAngle>26.565</FreeSideAngle>
+		<FixedSideAngle>-24.0</FixedSideAngle>
+
+		<SideGap>-0.01</SideGap>
+
+		<ExistingDownAngle>-45.0</ExistingDownAngle>
+		<FreeDownAngle>-60.0</FreeDownAngle>
+		<FixedDownAngle>-90.0</FixedDownAngle>
+
+		<ExistingHeadUpAngle>24.0</ExistingHeadUpAngle>
+		<FreeHeadUpAngle>12.0</FreeHeadUpAngle>
+		<FixedHeadUpAngle>-33.13</FixedHeadUpAngle>
+		<ReadyToConnectHeadUpAngle>36.0</ReadyToConnectHeadUpAngle>
+
+		<SideSlope>0</SideSlope>
+
+		<AngleOmega>8.0</AngleOmega>
+		<FreeAngleOmega>8.0</FreeAngleOmega>
+		<FreeAngleBeta>1.0</FreeAngleBeta>
+	</Device>
+</Config>

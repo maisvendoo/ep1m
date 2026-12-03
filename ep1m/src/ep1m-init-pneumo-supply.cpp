@@ -28,10 +28,10 @@ void EP1m::initPneumoSupply(const QString& modules_dir, const QString& custom_cf
 
     // Рукава питательной магистрали
     hose_fl_fwd = new PneumoHose();
-    hose_fl_fwd->read_config("pneumo-hose-FL");
+    hose_fl_fwd->read_config("pneumo-hose-FL", custom_cfg_dir);
     forward_connectors.push_back(hose_fl_fwd);
 
     hose_fl_bwd = new PneumoHose();
-    hose_fl_bwd->read_config("pneumo-hose-FL");
+    hose_fl_bwd->read_config("pneumo-hose-FL", custom_cfg_dir);
     backward_connectors.push_back(hose_fl_bwd);
 }
