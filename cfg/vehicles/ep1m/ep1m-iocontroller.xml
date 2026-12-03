@@ -957,8 +957,6 @@
 		<KeyName>KEY_W</KeyName>
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
-		<ObjectNameCab1>CAB1_IS_REVERS_HANDLE</ObjectNameCab1>
-		<ObjectNameCab2>CAB2_IS_REVERS_HANDLE</ObjectNameCab2>
 	</Control>
 
 	<!-- Положение реверсора -->
