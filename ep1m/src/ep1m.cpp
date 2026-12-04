@@ -100,7 +100,7 @@ void EP1m::process(const simulator_time_t& t, const double& dt)
 
     // Обработка управляющих сигналов от IOController (автозапуск,
     // автовыключение, тумблеры, кнопки, краны, ключи и т.д.)
-    stepControls(t.simulation_seconds, dt);
+    //stepControls(t.simulation_seconds, dt);
 }
 
 //------------------------------------------------------------------------------
@@ -154,6 +154,8 @@ void EP1m::step(const double& t, const double& dt)
 
     // Работа прочих устройств
     stepOtherEquipment(t, dt);
+
+    stepControls(t, dt);
 
     // Регистрация параметров движения
     if (is_Registrator_on)
