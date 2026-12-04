@@ -12,6 +12,7 @@ void EP1m::initOtherEquipment(const QString& modules_dir, const QString& custom_
     {
         horn[i] = new TrainHorn();
         horn[i]->read_config("train-horn");
+        horn[i]->lockManualControl(true);
     }
 
     // Система подачи песка
