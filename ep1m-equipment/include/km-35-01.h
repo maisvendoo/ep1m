@@ -192,48 +192,15 @@ private:
     /// Внешнее управление главной рукояткой (из IOController)
     bool is_main_handle_external = false;
 
-    bool old_fwd_key_state = false;
-
-    bool old_bwd_key_state = false;
-
-    bool old_traction_key = false;
-
-    bool old_brake_key = false;
-
     int trac_level = 0;
 
     int brake_level = 0;
 
-    /// Вращение контроллера по сигналу таймера
-    int handle_motion_speed = 0;
-
-    /// Коэффициент ускорения контроллера с нажатым Shift
-    int handle_high_speed_coeff = 8;
-
     /// Положение регулятора скорости
     double refV_level = 0.0;
 
-    /// Шаг вращения регулятора скорости
-    double refV_step = 1.0 / 140.0;
-
-    /// Вращение регулятора скорости по сигналу таймера
-    double refV_motion_speed = 0.0;
-
-    /// Коэффициент ускорения регулятора скорости с нажатым Shift
-    double refV_high_speed_coeff = 8.0;
-
-    Timer tracTimer;
-
-    Timer brakeTimer;
-
-    Timer speedTimer;
-
     /// Признак реверсивной рукоятки
     Trigger is_revers_handle;
-
-    Trigger traction;
-
-    Trigger brake;
 
     std::array<sound_state_t, NUM_SOUNDS> sound_states;
 
@@ -246,16 +213,6 @@ private:
     void load_config(CfgReader &cfg) override;
 
     void stepKeysControl(double t, double dt) override;
-
-    void processDiscretePositions(bool key_state, bool old_key_state, int dir);
-
-private slots:
-
-    void slotTracLevelProcess();
-
-    void slotBrakeLevelProcess();
-
-    void slotSpeedLevelProcess();
 };
 
 #endif // KM_35_01_H
