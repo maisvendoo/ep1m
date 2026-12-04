@@ -246,113 +246,117 @@ void TracController::stepKeysControl(double t, double dt)
         old_bwd_key_state = key_bwd;
     }
 
-    // Управление контроллером
-    if ((revers_pos != 0) && (mode_pos == 0))
+    // Управление главной рукояткой (пропускаем при внешнем управлении из IOController)
+    if (!is_main_handle_external)
     {
-        trac_level = brake_level = 0;
-        traction.reset();
-        brake.reset();
-        processDiscretePositions(key_traction, old_traction_key, 1);
-        processDiscretePositions(key_brakes, old_brake_key, -1);
-    }
-
-    // Тут реализуем процесс перемещения главной рукоятки!!!
-
-    if (mode_pos == -1)
-    {
-        traction.reset();
-        handle_motion_speed = 0;
-
-        if (!brakeTimer.isStarted())
-            brakeTimer.start();
-
-        if (key_traction)
+        // Управление контроллером
+        if ((revers_pos != 0) && (mode_pos == 0))
         {
-            if (brake_level == 0)
+            trac_level = brake_level = 0;
+            traction.reset();
+            brake.reset();
+            processDiscretePositions(key_traction, old_traction_key, 1);
+            processDiscretePositions(key_brakes, old_brake_key, -1);
+        }
+
+        // Тут реализуем процесс перемещения главной рукоятки!!!
+
+        if (mode_pos == -1)
+        {
+            traction.reset();
+            handle_motion_speed = 0;
+
+            if (!brakeTimer.isStarted())
+                brakeTimer.start();
+
+            if (key_traction)
             {
-                mode_pos = 0;
-                brakeTimer.stop();
-                brake.reset();
+                if (brake_level == 0)
+                {
+                    mode_pos = 0;
+                    brakeTimer.stop();
+                    brake.reset();
+                }
+                else
+                {
+                    if (isShift)
+                        handle_motion_speed = handle_high_speed_coeff;
+                    else
+                        handle_motion_speed = 1;
+                }
+            }
+
+            if (key_brakes)
+            {
+                if (brake.getState())
+                {
+                    if (isShift)
+                        handle_motion_speed = -handle_high_speed_coeff;
+                    else
+                        handle_motion_speed = -1;
+                }
+
+                if (isControl)
+                {
+                    mode_pos = 0;
+                    brakeTimer.stop();
+                    brake.reset();
+                }
             }
             else
             {
-                if (isShift)
-                    handle_motion_speed = handle_high_speed_coeff;
+                brake.set();
+            }
+        }
+
+        brakeTimer.step(t, dt);
+
+        if (mode_pos == 1)
+        {
+            brake.reset();
+            handle_motion_speed = 0;
+
+            if (!tracTimer.isStarted())
+                tracTimer.start();
+
+            if (key_brakes)
+            {
+                if ( (trac_level == 0) || isControl )
+                {
+                    mode_pos = 0;
+                    tracTimer.stop();
+                    traction.reset();
+                }
                 else
-                    handle_motion_speed = 1;
-            }
-        }
-
-        if (key_brakes)
-        {
-            if (brake.getState())
-            {
-                if (isShift)
-                    handle_motion_speed = -handle_high_speed_coeff;
-                else
-                    handle_motion_speed = -1;
+                {
+                    if (isShift)
+                        handle_motion_speed = -handle_high_speed_coeff;
+                    else
+                        handle_motion_speed = -1;
+                }
             }
 
-            if (isControl)
+            if (key_traction)
             {
-                mode_pos = 0;
-                brakeTimer.stop();
-                brake.reset();
-            }
-        }
-        else
-        {
-            brake.set();
-        }
-    }
-
-    brakeTimer.step(t, dt);
-
-    if (mode_pos == 1)
-    {
-        brake.reset();
-        handle_motion_speed = 0;
-
-        if (!tracTimer.isStarted())
-            tracTimer.start();
-
-        if (key_brakes)
-        {
-            if ( (trac_level == 0) || isControl )
-            {
-                mode_pos = 0;
-                tracTimer.stop();
-                traction.reset();
+                if (traction.getState())
+                {
+                    if (isShift)
+                        handle_motion_speed = handle_high_speed_coeff;
+                    else
+                        handle_motion_speed = 1;
+                }
             }
             else
             {
-                if (isShift)
-                    handle_motion_speed = -handle_high_speed_coeff;
-                else
-                    handle_motion_speed = -1;
+                traction.set();
             }
         }
 
-        if (key_traction)
-        {
-            if (traction.getState())
-            {
-                if (isShift)
-                    handle_motion_speed = handle_high_speed_coeff;
-                else
-                    handle_motion_speed = 1;
-            }
-        }
-        else
-        {
-            traction.set();
-        }
+        tracTimer.step(t, dt);
+
+        old_traction_key = key_traction;
+        old_brake_key = key_brakes;
     }
-
-    tracTimer.step(t, dt);
-
-    old_traction_key = key_traction;
-    old_brake_key = key_brakes;
 
     refV_motion_speed = 0.0;
 

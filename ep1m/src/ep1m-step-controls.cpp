@@ -189,6 +189,21 @@ void EP1m::stepControls(const double& t, const double& dt)
 
         // Задатчик скорости (внешнее управление из IOController)
         km[cab_idx]->setVrefLevel(vc_inputs.getValue(cab_idx, EP1M_CTRL_VREF));
+
+        // Главная рукоятка КМ (кастомный обработчик KM35).
+        // При активном автопилоте ручное управление блокируется —
+        // автопилот сам пишет mode_pos и уровень (см. stepAutopilot).
+        const bool autopilot_active = (static_cast<size_t>(cab_idx) < autopilot.size())
+                                      && (autopilot[cab_idx] != nullptr)
+                                      && autopilot[cab_idx]->isActive();
+
+        if (!autopilot_active)
+        {
+            int km_mode = static_cast<int>(std::round(vc_inputs.getValue(cab_idx, EP1M_CTRL_KM_HANDLE)));
+            float km_level = vc_inputs.getParam(cab_idx, EP1M_CTRL_KM_HANDLE, 0);
+            km[cab_idx]->setMode(static_cast<std::int8_t>(km_mode));
+            km[cab_idx]->setLevel(km_level);
+        }
     }
 
     // Песочница (кнопка срабатывает из любой кабины)
