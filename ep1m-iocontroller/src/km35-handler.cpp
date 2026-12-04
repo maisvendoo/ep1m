@@ -63,15 +63,23 @@ void HandlerKm35::sendState()
 //------------------------------------------------------------------------------
 void HandlerKm35::increase(float coeff)
 {
+    if (m_at_neutral)
+    {
+        // Зафиксированы в нейтрали: движение в ней заблокировано
+        return;
+    }
+
     const float step = m_val_step * coeff;
 
     if (m_pos < 0.0f)
     {
-        // Идём из тормоза к нейтрали: при пересечении 0 останавливаемся в ней
+        // Идём из тормоза к нейтрали: при достижении/пересечении 0
+        // останавливаемся в ней (обязательная остановка, проскок запрещён)
         float new_pos = m_pos + step;
-        if (new_pos > 0.0f)
+        if (new_pos >= 0.0f)
         {
             new_pos = 0.0f;
+            m_at_neutral = true;
         }
 
         m_pos = std::clamp(new_pos, -1.0f, 1.0f);
@@ -92,6 +100,12 @@ void HandlerKm35::increase(float coeff)
 //------------------------------------------------------------------------------
 void HandlerKm35::decrease(float coeff)
 {
+    if (m_at_neutral)
+    {
+        // Зафиксированы в нейтрали: движение в ней заблокировано
+        return;
+    }
+
     const float step = m_val_step * coeff;
 
     if (m_pos > 0.0f)
@@ -101,6 +115,7 @@ void HandlerKm35::decrease(float coeff)
         if (new_pos < 0.0f)
         {
             new_pos = 0.0f;
+            m_at_neutral = true;
         }
 
         m_pos = std::clamp(new_pos, -1.0f, 1.0f);
@@ -161,6 +176,7 @@ void HandlerKm35::processKeyInput(const std::set<uint16_t> &pressed_keys)
     // Ни одна клавиша не нажата
     m_hold_dir = 0;
     m_repeat_acc = 0.0f;
+    m_at_neutral = false;
 }
 
 //------------------------------------------------------------------------------
@@ -172,6 +188,7 @@ void HandlerKm35::processMouseInput(uint32_t button, bool is_pressed)
     {
         m_hold_dir = 0;
         m_repeat_acc = 0.0f;
+        m_at_neutral = false;
         return;
     }
 
