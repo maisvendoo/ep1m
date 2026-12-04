@@ -153,6 +153,9 @@ void HandlerKm35::processKeyInput(const std::set<uint16_t> &pressed_keys)
 {
     m_shift_held = isKeyModifier(pressed_keys, "Shift");
 
+    const bool inc = getKeyState(pressed_keys, keyCodeInc);
+    const bool dec = getKeyState(pressed_keys, keyCodeDec);
+
     // Сброс в нейтраль по ResetKey+ResetModkey (конфигурируется, как в Vref)
     if (resetKey != KEY_Undefined)
     {
@@ -161,30 +164,46 @@ void HandlerKm35::processKeyInput(const std::set<uint16_t> &pressed_keys)
             setNeutral();
             m_hold_dir = 0;
             m_repeat_acc = 0.0f;
+            m_prev_inc = inc;
+            m_prev_dec = dec;
             return;
         }
     }
 
-    if (getKeyState(pressed_keys, keyCodeInc))
+    // Направление для автоповтора
+    if (inc)
     {
         m_hold_dir = +1;
-        increase(m_shift_held ? m_high_speed_coeff : 1.0f);
-        m_repeat_acc = 0.0f;
-        return;
     }
-
-    if (getKeyState(pressed_keys, keyCodeDec))
+    else if (dec)
     {
         m_hold_dir = -1;
-        decrease(m_shift_held ? m_high_speed_coeff : 1.0f);
-        m_repeat_acc = 0.0f;
-        return;
+    }
+    else
+    {
+        m_hold_dir = 0;
     }
 
-    // Ни одна клавиша не нажата
-    m_hold_dir = 0;
-    m_repeat_acc = 0.0f;
-    m_at_neutral = false;
+    // Движение только на фронте нажатия (один шаг при входе в сектор)
+    if (inc && !m_prev_inc && !dec)
+    {
+        increase(m_shift_held ? m_high_speed_coeff : 1.0f);
+        m_repeat_acc = -m_repeat_delay;   // дать серверу время применить шаг
+    }
+    else if (dec && !m_prev_dec && !inc)
+    {
+        decrease(m_shift_held ? m_high_speed_coeff : 1.0f);
+        m_repeat_acc = -m_repeat_delay;
+    }
+
+    // Сбросили удержание клавиш, но не нейтраль (она живёт до отпускания)
+    if (!inc && !dec && (m_prev_inc || m_prev_dec))
+    {
+        m_at_neutral = false;
+    }
+
+    m_prev_inc = inc;
+    m_prev_dec = dec;
 }
 
 //------------------------------------------------------------------------------
@@ -204,7 +223,7 @@ void HandlerKm35::processMouseInput(uint32_t button, bool is_pressed)
     {
         m_hold_dir = +1;
         increase(1.0f);
-        m_repeat_acc = 0.0f;
+        m_repeat_acc = -m_repeat_delay;
         return;
     }
 
@@ -212,7 +231,7 @@ void HandlerKm35::processMouseInput(uint32_t button, bool is_pressed)
     {
         m_hold_dir = -1;
         decrease(1.0f);
-        m_repeat_acc = 0.0f;
+        m_repeat_acc = -m_repeat_delay;
         return;
     }
 }
