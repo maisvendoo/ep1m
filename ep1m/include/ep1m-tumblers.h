@@ -7,7 +7,7 @@
 enum
 {
     SWITCHERS_COUNT = 2,
-    TUMBLERS_COUNT = 32
+    TUMBLERS_COUNT = 33
 };
 
 //------------------------------------------------------------------------------
@@ -63,6 +63,11 @@ enum
     BUTTON_MAIN_SWITCH_OFF = 27,
     BUTTON_P_TYPHON = 28,
     BUTTON_P_WHISTLE = 29,
+
+    // Кнопки машиниста (свисток, тифон, песок) - триггеры по кабинам
+    BUTTON_WHISTLE = 30,
+    BUTTON_TYPHON = 31,
+    BUTTON_SAND = 32,
 };
 
 #endif // EP1M_TUMBLERS_H

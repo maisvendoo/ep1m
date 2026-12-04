@@ -139,6 +139,16 @@ void EP1m::stepControls(const double& t, const double& dt)
         vc_inputs.getBool(cab_idx, EP1M_CTRL_P_WHISTLE) ?
             tumblers[BUTTON_P_WHISTLE][cab_idx].set() : tumblers[BUTTON_P_WHISTLE][cab_idx].reset();
 
+        // Кнопки машиниста (свисток, тифон, песок)
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_WHISTLE) ?
+            tumblers[BUTTON_WHISTLE][cab_idx].set() : tumblers[BUTTON_WHISTLE][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_TYPHON) ?
+            tumblers[BUTTON_TYPHON][cab_idx].set() : tumblers[BUTTON_TYPHON][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_SAND) ?
+            tumblers[BUTTON_SAND][cab_idx].set() : tumblers[BUTTON_SAND][cab_idx].reset();
+
         // Центральная панель тумблеров (ключ + тумблеры)
         tumblers_panel[cab_idx]->insertKey(vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_KEY_INSERT));
         tumblers_panel[cab_idx]->setKeyOn(vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_KEY_ON));
@@ -175,13 +185,13 @@ void EP1m::stepControls(const double& t, const double& dt)
         // Кран вспомогательного тормоза
         loco_crane[cab_idx]->setHandlePosition(vc_inputs.getValue(cab_idx, EP1M_CTRL_LOCO_CRANE));
 
-        // Свисток и тифон (основные кнопки + кнопки пульта помощника)
+        // Свисток и тифон (от состояния триггеров кнопок машиниста и пульта помощника)
         horn[cab_idx]->setSvistokOn(
-            vc_inputs.getBool(cab_idx, EP1M_CTRL_WHISTLE) ||
-            vc_inputs.getBool(cab_idx, EP1M_CTRL_P_WHISTLE));
+            tumblers[BUTTON_WHISTLE][cab_idx].getState() ||
+            tumblers[BUTTON_P_WHISTLE][cab_idx].getState());
         horn[cab_idx]->setTifonOn(
-            vc_inputs.getBool(cab_idx, EP1M_CTRL_TYPHON) ||
-            vc_inputs.getBool(cab_idx, EP1M_CTRL_P_TYPHON));
+            tumblers[BUTTON_TYPHON][cab_idx].getState() ||
+            tumblers[BUTTON_P_TYPHON][cab_idx].getState());
 
         // Дверца тумбы устройства блокировки тормозов
         vc_inputs.getBool(cab_idx, EP1M_CTRL_BRAKE_LOCK_DOOR) ?
@@ -245,9 +255,10 @@ void EP1m::stepControls(const double& t, const double& dt)
         }
     }
 
-    // Песочница (кнопка срабатывает из любой кабины)
+    // Песочница (общая, активируется от состояния кнопок песка обеих кабин)
     sand_system->setSandDeliveryOn(
-        vc_inputs.getBool(CAB1, EP1M_CTRL_SAND) || vc_inputs.getBool(CAB2, EP1M_CTRL_SAND));
+        tumblers[BUTTON_SAND][CAB1].getState() ||
+        tumblers[BUTTON_SAND][CAB2].getState());
 
     // Концевые краны (общие, не привязаны к кабинам)
     const size_t shared_cab = vc_inputs.size() - 1;

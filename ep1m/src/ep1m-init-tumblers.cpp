@@ -154,6 +154,11 @@ void EP1m::initControl(const QString &modules_dir, const QString &custom_cfg_dir
         // У помощника не реализовано
         tumblers[BUTTON_P_WHISTLE][cab_idx].setInitState(false);
 
+        // Кнопки машиниста: свисток, тифон, песок (триггеры по кабинам)
+        tumblers[BUTTON_WHISTLE][cab_idx].setInitState(false);
+        tumblers[BUTTON_TYPHON][cab_idx].setInitState(false);
+        tumblers[BUTTON_SAND][cab_idx].setInitState(false);
+
         // Маневровый/поездной режим (управляется через IOController)
 
         // Тифон и свисток управляются через IOController
