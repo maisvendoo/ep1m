@@ -27,6 +27,11 @@ public:
     /// Обработка клавиатурного ввода в кастомном модуле
     void processKeyboardInput(std::set<uint16_t> &pressed_keys) override;
 
+protected:
+
+    /// Создать обработчик контрола (поддержка кастомного типа KM35)
+    ControlHandler *create_handler(QString type, QDomNode secNode, CfgReader &cfg) override;
+
 private:
 
     enum

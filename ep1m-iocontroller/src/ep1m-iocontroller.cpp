@@ -2,12 +2,39 @@
 
 #include    <core/get_module.h>
 
+#include    <km35-handler.h>
+
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
 EP1mIOController::EP1mIOController() : IOController(nullptr)
 {
 
+}
+
+//------------------------------------------------------------------------------
+//  Создание обработчика контрола. Поддерживаем кастомный тип KM35
+//  (главная рукоятка контроллера машиниста).
+//------------------------------------------------------------------------------
+ControlHandler *EP1mIOController::create_handler(QString type, QDomNode secNode, CfgReader &cfg)
+{
+    ControlHandler *ctrl_handler = nullptr;
+
+    if (type == "KM35")
+    {
+        ctrl_handler = new HandlerKm35;
+    }
+    else
+    {
+        ctrl_handler = IOController::create_handler(type, secNode, cfg);
+    }
+
+    if (ctrl_handler != nullptr)
+    {
+        ctrl_handler->load_config(cfg, secNode);
+    }
+
+    return ctrl_handler;
 }
 
 //------------------------------------------------------------------------------
