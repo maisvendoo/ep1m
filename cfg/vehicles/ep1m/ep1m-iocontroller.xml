@@ -996,4 +996,27 @@
 		<ObjectNameCab2>CAB2_REF_SPEED_POS</ObjectNameCab2>
 	</Control>
 
+	<!-- Главная рукоятка контроллера машиниста (кастомный обработчик KM35) -->
+	<Control>
+		<ID>165</ID>
+		<Name>Главная рукоятка контроллера</Name>
+		<Description>Непрерывный вал КМ: сектор тяга/0/тормоз + уровень. value=сектор, params[0]=уровень</Description>
+		<Type>KM35</Type>
+		<NumParams>1</NumParams>
+		<NumPositions>3</NumPositions>
+		<MinValue>-1</MinValue>
+		<MaxValue>1</MaxValue>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyNameInc>KEY_A</KeyNameInc>
+		<KeyNameDec>KEY_D</KeyNameDec>
+		<IncButtonName>LEFT_BUTTON</IncButtonName>
+		<DecButtonName>RIGHT_BUTTON</DecButtonName>
+		<StepValue>0.01</StepValue>
+		<RepeatInterval>0.1</RepeatInterval>
+		<HighSpeedCoeff>8</HighSpeedCoeff>
+		<ObjectNameCab1>CAB1_KM_MAIN_HANDLE_POS</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_KM_MAIN_HANDLE_POS</ObjectNameCab2>
+	</Control>
+
 </Config>
