@@ -32,14 +32,12 @@ void EP1m::initControl(const QString &modules_dir, const QString &custom_cfg_dir
         // Электропневматический клапан автостопа (управляется через IOController)
 
         // Панель тумблеров (управление через IOController)
-        //tumblers_panel[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);
 
         // Контроллер
         // Реверсор, задатчик скорости и главная рукоятка КМ управляются извне (IOController)
         km[cab_idx]->setReversExternalControl(true);
         km[cab_idx]->setVrefExternalControl(true);
         km[cab_idx]->setMainHandleExternalControl(true);
-        km[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);
 
         // Панель на столешнице справа
         // Тумблер "Автоматическая подсыпка песка"
@@ -138,12 +136,6 @@ void EP1m::initControl(const QString &modules_dir, const QString &custom_cfg_dir
         // Рукоятки бдительности
         // Управление через IOController
 
-
-        //tumblers[BUTTON_RBP][cab_idx].setKeySymbolOn(KEY_Tilde);
-        //tumblers[BUTTON_RBP][cab_idx].setKeyModifierOn(ANY_MODIFIERS);
-        //tumblers[BUTTON_RBP][cab_idx].setKeySymbolOff(KEY_Undefined);
-        //tumblers[BUTTON_RBP][cab_idx].setKeyModifierOff(KEY_Undefined);
-        //tumblers[BUTTON_RBP][cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
 
         // Пульт помощника
         // Кнопка "Экстренное торможение"

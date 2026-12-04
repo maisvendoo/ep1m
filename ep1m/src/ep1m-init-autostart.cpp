@@ -51,13 +51,6 @@ bool EP1m::initAutostartProgram(int cab_autostart_request)
     brake_lock[autostart_cab]->setStateOn(true);
     epk[autostart_cab]->insertKey(true);
 
-    km[CAB1]->setControl();
-    km[CAB2]->setControl();
-    brake_lock[CAB1]->setControl();
-    brake_lock[CAB2]->setControl();
-    epk[CAB1]->setControl();
-    epk[CAB2]->setControl();
-
     start_count = 0;
     autostart_triggers.clear();
     autostart_triggers.push_back(tumblers_panel[autostart_cab]->getTumblerPtr(EP1MTumblersPanel::TUMBLER_LOCK_VVK));
@@ -128,13 +121,6 @@ bool EP1m::initShutdownProgram(int cab_shutdown_request)
 
     autostart_shutdown = true;
     autostart_cab = cab_shutdown_request;
-
-    km[CAB1]->setControl();
-    km[CAB2]->setControl();
-    brake_lock[CAB1]->setControl();
-    brake_lock[CAB2]->setControl();
-    epk[CAB1]->setControl();
-    epk[CAB2]->setControl();
 
     start_count = 0;
     autostart_triggers.clear();
@@ -208,13 +194,6 @@ void EP1m::slotAutostart()
 
         km[autostart_cab]->setReversFwd();
 
-        km[CAB1]->setControl(&pressed_keys_by_cabine[CAB1]);
-        km[CAB2]->setControl(&pressed_keys_by_cabine[CAB2]);
-        brake_lock[CAB1]->setControl(&pressed_keys_by_cabine[CAB1]);
-        brake_lock[CAB2]->setControl(&pressed_keys_by_cabine[CAB2]);
-        epk[CAB1]->setControl(&pressed_keys_by_cabine[CAB1]);
-        epk[CAB2]->setControl(&pressed_keys_by_cabine[CAB2]);
-
         if (auto_start_autopilot)
         {
             // Включаем модули автоведения, если мы - бот
@@ -250,14 +229,6 @@ void EP1m::stepShutdownSequence()
 
     // Выключаем автостоп (ключ оставляем на месте)
     epk[autostart_cab]->setKeyOn(false);
-
-    // Возвращаем управление в кабины
-    km[CAB1]->setControl(&pressed_keys_by_cabine[CAB1]);
-    km[CAB2]->setControl(&pressed_keys_by_cabine[CAB2]);
-    brake_lock[CAB1]->setControl(&pressed_keys_by_cabine[CAB1]);
-    brake_lock[CAB2]->setControl(&pressed_keys_by_cabine[CAB2]);
-    epk[CAB1]->setControl(&pressed_keys_by_cabine[CAB1]);
-    epk[CAB2]->setControl(&pressed_keys_by_cabine[CAB2]);
 
     // Выключаем автоведение, если оно включено
     if (autopilot_switcher[CAB1].getState())

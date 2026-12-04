@@ -211,8 +211,6 @@ private:
                     double t) override;
 
     void load_config(CfgReader &cfg) override;
-
-    void stepKeysControl(double t, double dt) override;
 };
 
 #endif // KM_35_01_H
