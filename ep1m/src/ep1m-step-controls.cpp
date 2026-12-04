@@ -7,6 +7,22 @@
 //------------------------------------------------------------------------------
 void EP1m::stepControls(const double& t, const double& dt)
 {
+    // Не допускаем двух рукояток в устройствах блокировки тормозов
+    brake_lock[CAB2]->allowLockHandle(!(brake_lock[CAB1]->isLockHandle()));
+    brake_lock[CAB1]->allowLockHandle(!(brake_lock[CAB2]->isLockHandle()));
+
+    // Не допускаем двух ключей в электропневматических клапанах автостопа
+    epk[CAB2]->allowKey(!(epk[CAB1]->isKey()));
+    epk[CAB1]->allowKey(!(epk[CAB2]->isKey()));
+
+    // Не допускаем двух ключей в панелях тумблеров
+    tumblers_panel[CAB2]->allowKey(!(tumblers_panel[CAB1]->isKey()));
+    tumblers_panel[CAB1]->allowKey(!(tumblers_panel[CAB2]->isKey()));
+
+    // Не допускаем двух реверсивных рукояток в контроллерах машиниста
+    km[CAB2]->allowReversHandle(!(km[CAB1]->isReversHandle()));
+    km[CAB1]->allowReversHandle(!(km[CAB2]->isReversHandle()));
+
     // Автозапуск / автовыключение
     // Отсекаем управление, если идёт соответствующая программа
     if (autoStartTimer->isStarted())

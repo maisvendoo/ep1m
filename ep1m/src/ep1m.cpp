@@ -91,14 +91,16 @@ void EP1m::process(const simulator_time_t& t, const double& dt)
     if (needDebugMsg)
         debugPrint(t, dt);
 
-    keyProcess(t, dt);
-
     signalsOutput(t, dt);
 
     soundsOutput(t, dt);
 
     // Работа автоведения
     stepAutopilot(t.simulation_seconds, dt);
+
+    // Обработка управляющих сигналов от IOController (автозапуск,
+    // автовыключение, тумблеры, кнопки, краны, ключи и т.д.)
+    stepControls(t.simulation_seconds, dt);
 }
 
 //------------------------------------------------------------------------------
