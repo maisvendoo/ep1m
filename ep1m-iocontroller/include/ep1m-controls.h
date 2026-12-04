@@ -122,6 +122,10 @@ enum
     , EP1M_CTRL_MAIN_SWITCH_OFF = 169     // Кнопка аварийного отключения ГВ (Toggle)
     , EP1M_CTRL_P_TYPHON = 170            // Кнопка тифона на пульте помощника (Button)
     , EP1M_CTRL_P_WHISTLE = 171           // Кнопка свистка на пульте помощника (Button)
+
+    // Ступени ослабления поля МСУД (общие, не привязаны к кабине; клавиши)
+    , EP1M_CTRL_FW_STEP_UP = 172          // Кнопка ОП вверх (+)
+    , EP1M_CTRL_FW_STEP_DOWN = 173        // Кнопка ОП вниз (-)
 };
 
 #endif // EP1M_CONTROLS_H

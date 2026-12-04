@@ -33,6 +33,9 @@ public:
         return this->msud_output;
     }
 
+    /// Задать состояние кнопок ступеней ослабления поля (ОП) из IOController
+    void setFieldWeakStepButtons(bool button_up, bool button_down);
+
 private:
 
     // Напряжение питания
@@ -136,8 +139,6 @@ private:
      void stepDiscrete(double t, double dt) override;
 
      void load_config(CfgReader &cfg) override;
-
-     void stepKeysControl(double t, double dt) override;
 
      // Обработка переходов мсуд из состояния в состояние
      void stateProcess(double t, double dt);

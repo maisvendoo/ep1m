@@ -260,4 +260,9 @@ void EP1m::stepControls(const double& t, const double& dt)
     // Выключатель питания шкафа ШП-21 (общий, только клавиши)
     vc_inputs.getBool(shared_cab, EP1M_CTRL_POWER_SUPPLY) ?
         tumbler_power_supply.set() : tumbler_power_supply.reset();
+
+    // Ступени ослабления поля МСУД (общие, только клавиши)
+    msud->setFieldWeakStepButtons(
+        vc_inputs.getBool(shared_cab, EP1M_CTRL_FW_STEP_UP),
+        vc_inputs.getBool(shared_cab, EP1M_CTRL_FW_STEP_DOWN));
 }

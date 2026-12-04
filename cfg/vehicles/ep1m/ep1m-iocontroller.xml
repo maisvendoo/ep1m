@@ -1103,4 +1103,26 @@
 		<ObjectNameCab2>CAB2_BUTTON_P_WHISTLE</ObjectNameCab2>
 	</Control>
 
+	<!-- Ступень ослабления поля МСУД вверх (клавиша, общая) -->
+	<Control>
+		<ID>172</ID>
+		<Name>Ослабление поля вверх</Name>
+		<Description>Кнопка увеличения ступени ослабления возбуждения ТЭД</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Equals</KeyName>
+	</Control>
+
+	<!-- Ступень ослабления поля МСУД вниз (клавиша, общая) -->
+	<Control>
+		<ID>173</ID>
+		<Name>Ослабление поля вниз</Name>
+		<Description>Кнопка уменьшения ступени ослабления возбуждения ТЭД</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Minus</KeyName>
+	</Control>
+
 </Config>

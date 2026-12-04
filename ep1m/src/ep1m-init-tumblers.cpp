@@ -21,8 +21,7 @@ void EP1m::initControl(const QString &modules_dir, const QString &custom_cfg_dir
     // Выключатель шкафа питания ШП-21 (управляется через IOController)
 
     // Управление ослаблением поля через МСУД
-    msud->setControl(&pressed_keys);
-
+    // Ступени ослабления поля МСУД управляются из IOController (кнопки ОП)
 
     for (auto cab_idx : {CAB1, CAB2})
     {

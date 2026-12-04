@@ -178,16 +178,16 @@ void MSUD::load_config(CfgReader &cfg)
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
-void MSUD::stepKeysControl(double t, double dt)
+void MSUD::setFieldWeakStepButtons(bool button_up, bool button_down)
 {
-    Q_UNUSED(t)
-    Q_UNUSED(dt)
-
+    // Сохраняем фронтовую логику старых клавиш: фиксируем предыдущее
+    // состояние, затем обновляем текущее - field_weak_control реагирует
+    // только на изменение (key_state && !old_key_state).
     old_key_state_plus = key_state_plus;
-    key_state_plus = getKeyState(pressed_keys, KEY_Equals);
+    key_state_plus = button_up;
 
     old_key_state_minus = key_state_minus;
-    key_state_minus = getKeyState(pressed_keys, KEY_Minus);
+    key_state_minus = button_down;
 }
 
 //------------------------------------------------------------------------------
