@@ -104,6 +104,25 @@ void EP1m::stepControls(const double& t, const double& dt)
         vc_inputs.getBool(cab_idx, EP1M_CTRL_RBS) ?
             tumblers[BUTTON_RBS][cab_idx].set() : tumblers[BUTTON_RBS][cab_idx].reset();
 
+        // Органы, управляемые только мышью
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_SHASSIS_LIGHT) ?
+            tumblers[TUMBLER_SHASSIS_LIGHT][cab_idx].set() : tumblers[TUMBLER_SHASSIS_LIGHT][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_RBP) ?
+            tumblers[BUTTON_RBP][cab_idx].set() : tumblers[BUTTON_RBP][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_EMERGENCY_BRAKE) ?
+            tumblers[BUTTON_EMERGENCY_BRAKE][cab_idx].set() : tumblers[BUTTON_EMERGENCY_BRAKE][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_MAIN_SWITCH_OFF) ?
+            tumblers[BUTTON_MAIN_SWITCH_OFF][cab_idx].set() : tumblers[BUTTON_MAIN_SWITCH_OFF][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_P_TYPHON) ?
+            tumblers[BUTTON_P_TYPHON][cab_idx].set() : tumblers[BUTTON_P_TYPHON][cab_idx].reset();
+
+        vc_inputs.getBool(cab_idx, EP1M_CTRL_P_WHISTLE) ?
+            tumblers[BUTTON_P_WHISTLE][cab_idx].set() : tumblers[BUTTON_P_WHISTLE][cab_idx].reset();
+
         // Центральная панель тумблеров (ключ + тумблеры)
         tumblers_panel[cab_idx]->insertKey(vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_KEY_INSERT));
         tumblers_panel[cab_idx]->setKeyOn(vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_KEY_ON));
