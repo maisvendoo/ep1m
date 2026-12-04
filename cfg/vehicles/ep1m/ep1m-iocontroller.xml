@@ -209,6 +209,7 @@
 		<value1>0.0</value1>
 		<value2>0.0</value2>
 		<KeyName>KEY_Slash</KeyName>
+		<PressButton>LEFT_BUTTON</PressButton>
 		<ObjectNameCab1>CAB1_BUTTON_RELEASE_BRAKES</ObjectNameCab1>
 		<ObjectNameCab2>CAB2_BUTTON_RELEASE_BRAKES</ObjectNameCab2>
 	</Control>
@@ -222,6 +223,7 @@
 		<value1>0.0</value1>
 		<value2>0.0</value2>
 		<KeyName>KEY_R</KeyName>
+		<PressButton>LEFT_BUTTON</PressButton>
 		<ObjectNameCab1>CAB1_BUTTON_COMPRESSOR</ObjectNameCab1>
 		<ObjectNameCab2>CAB2_BUTTON_COMPRESSOR</ObjectNameCab2>
 	</Control>
@@ -265,6 +267,7 @@
 		<value1>0.0</value1>
 		<value2>0.0</value2>
 		<KeyName>KEY_Z</KeyName>
+		<PressButton>LEFT_BUTTON</PressButton>
 		<ObjectNameCab1>CAB1_BUTTON_RB</ObjectNameCab1>
 		<ObjectNameCab2>CAB2_BUTTON_RB</ObjectNameCab2>
 	</Control>
@@ -278,6 +281,7 @@
 		<value1>0.0</value1>
 		<value2>0.0</value2>
 		<KeyName>KEY_M</KeyName>
+		<PressButton>LEFT_BUTTON</PressButton>
 		<ObjectNameCab1>CAB1_BUTTON_RBS</ObjectNameCab1>
 		<ObjectNameCab2>CAB2_BUTTON_RBS</ObjectNameCab2>
 	</Control>
@@ -406,6 +410,7 @@
 		<value2>0.0</value2>
 		<KeyName>KEY_P</KeyName>
 		<KeyModOnName>Alt</KeyModOnName>
+		<PressButton>LEFT_BUTTON</PressButton>
 		<ObjectNameCab1>CAB1_TUMBLER_RETURN_PROTECTION</ObjectNameCab1>
 		<ObjectNameCab2>CAB2_TUMBLER_RETURN_PROTECTION</ObjectNameCab2>
 	</Control>
@@ -568,6 +573,7 @@
 		<value1>0.0</value1>
 		<value2>0.0</value2>
 		<KeyName>KEY_Space</KeyName>
+		<PressButton>LEFT_BUTTON</PressButton>
 		<ObjectNameCab1>CAB1_BUTTON_WHISTLE</ObjectNameCab1>
 		<ObjectNameCab2>CAB2_BUTTON_WHISTLE</ObjectNameCab2>
 	</Control>
@@ -581,6 +587,7 @@
 		<value1>0.0</value1>
 		<value2>0.0</value2>
 		<KeyName>KEY_B</KeyName>
+		<PressButton>LEFT_BUTTON</PressButton>
 		<ObjectNameCab1>CAB1_BUTTON_TYPHON</ObjectNameCab1>
 		<ObjectNameCab2>CAB2_BUTTON_TYPHON</ObjectNameCab2>
 	</Control>
@@ -594,6 +601,7 @@
 		<value1>0.0</value1>
 		<value2>0.0</value2>
 		<KeyName>KEY_Delete</KeyName>
+		<PressButton>LEFT_BUTTON</PressButton>
 		<ObjectNameCab1>CAB1_BUTTON_SAND</ObjectNameCab1>
 		<ObjectNameCab2>CAB2_BUTTON_SAND</ObjectNameCab2>
 	</Control>
