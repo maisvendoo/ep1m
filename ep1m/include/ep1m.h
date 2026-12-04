@@ -530,6 +530,11 @@ private:
     /// Шаг последовательности выключения электровоза
     void stepShutdownSequence();
 
+    /// Синхронизация состояния задействованных органов на клиент после
+    /// автозапуска/автовыключения (чтобы stepControls не сбросил их старыми
+    /// значениями vc_inputs)
+    void syncClientInputs(int cab_idx);
+
     ep1m_control_t *auto_control[CABS_NUM] = {nullptr, nullptr};
 
     ep1m_feedback_t *auto_feedback[CABS_NUM];
