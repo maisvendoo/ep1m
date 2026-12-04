@@ -114,6 +114,14 @@ enum
     // Главная рукоятка контроллера (кастомный обработчик KM35)
     // value = сектор (-1/0/+1), params[0] = уровень 0..1
     , EP1M_CTRL_KM_HANDLE = 165
+
+    // Органы, управляемые только мышью (кабинные, клавиш нет)
+    , EP1M_CTRL_SHASSIS_LIGHT = 166       // Тумблер подсветки шасси (Toggle)
+    , EP1M_CTRL_RBP = 167                 // Рукоятка бдительности РБП (Button)
+    , EP1M_CTRL_EMERGENCY_BRAKE = 168     // Кнопка экстренного торможения (Toggle)
+    , EP1M_CTRL_MAIN_SWITCH_OFF = 169     // Кнопка аварийного отключения ГВ (Toggle)
+    , EP1M_CTRL_P_TYPHON = 170            // Кнопка пневматического тифона (Button)
+    , EP1M_CTRL_P_WHISTLE = 171           // Кнопка пневматического свистка (Button)
 };
 
 #endif // EP1M_CONTROLS_H

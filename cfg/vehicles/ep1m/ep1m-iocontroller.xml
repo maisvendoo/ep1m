@@ -1015,11 +1015,92 @@
 		<ResetKey>KEY_D</ResetKey>
 		<ResetModkey>Ctrl</ResetModkey>
 		<PositionForReset>0</PositionForReset>
-		<StepValue>0.05</StepValue>
-		<RepeatInterval>0.05</RepeatInterval>
+		<StepValue>0.02</StepValue>
+		<RepeatInterval>0.02</RepeatInterval>
 		<HighSpeedCoeff>8</HighSpeedCoeff>
 		<ObjectNameCab1>CAB1_KM_MAIN_HANDLE_POS</ObjectNameCab1>
 		<ObjectNameCab2>CAB2_KM_MAIN_HANDLE_POS</ObjectNameCab2>
+	</Control>
+
+	<!-- Тумблер подсветки шасси (только мышь) -->
+	<Control>
+		<ID>166</ID>
+		<Name>Подсветка шасси</Name>
+		<Description>Тумблер включения подсветки шасси</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<OnButton>LEFT_BUTTON</OnButton>
+		<OffButton>RIGHT_BUTTON</OffButton>
+		<ObjectNameCab1>CAB1_TUMBLER_SHASSIS_LIGHT</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_TUMBLER_SHASSIS_LIGHT</ObjectNameCab2>
+	</Control>
+
+	<!-- Рукоятка бдительности РБП (только мышь) -->
+	<Control>
+		<ID>167</ID>
+		<Name>Рукоятка бдительности РБП</Name>
+		<Description>Кнопка подтверждения бдительности РБП</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<PressButton>LEFT_BUTTON</PressButton>
+		<ObjectNameCab1>CAB1_BUTTON_RBP</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_BUTTON_RBP</ObjectNameCab2>
+	</Control>
+
+	<!-- Кнопка экстренного торможения (только мышь) -->
+	<Control>
+		<ID>168</ID>
+		<Name>Экстренное торможение</Name>
+		<Description>Кнопка экстренного торможения на пульте помощника</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<OnButton>LEFT_BUTTON</OnButton>
+		<OffButton>RIGHT_BUTTON</OffButton>
+		<ObjectNameCab1>CAB1_VALVE_P_EMERGENCY_BRAKE</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_VALVE_P_EMERGENCY_BRAKE</ObjectNameCab2>
+	</Control>
+
+	<!-- Кнопка аварийного отключения ГВ (только мышь) -->
+	<Control>
+		<ID>169</ID>
+		<Name>Аварийное отключение ГВ</Name>
+		<Description>Кнопка аварийного отключения главного выключателя</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<OnButton>LEFT_BUTTON</OnButton>
+		<OffButton>RIGHT_BUTTON</OffButton>
+		<ObjectNameCab1>CAB1_BUTTON_P_MAIN_SWITCH_OFF</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_BUTTON_P_MAIN_SWITCH_OFF</ObjectNameCab2>
+	</Control>
+
+	<!-- Кнопка пневматического тифона (только мышь) -->
+	<Control>
+		<ID>170</ID>
+		<Name>Пневматический тифон</Name>
+		<Description>Кнопка пневматического тифона</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<PressButton>LEFT_BUTTON</PressButton>
+		<ObjectNameCab1>CAB1_BUTTON_P_TYPHON</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_BUTTON_P_TYPHON</ObjectNameCab2>
+	</Control>
+
+	<!-- Кнопка пневматического свистка (только мышь) -->
+	<Control>
+		<ID>171</ID>
+		<Name>Пневматический свисток</Name>
+		<Description>Кнопка пневматического свистка</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<PressButton>LEFT_BUTTON</PressButton>
+		<ObjectNameCab1>CAB1_BUTTON_P_WHISTLE</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_BUTTON_P_WHISTLE</ObjectNameCab2>
 	</Control>
 
 </Config>
