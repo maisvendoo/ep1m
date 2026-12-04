@@ -111,6 +111,7 @@ void EP1m::stepAutopilot(double t, double dt)
     }
     else
     {
-        horn[cab_idx]->lockManualControl(false);
+        // Убрать этот КОСТЫЛЬ!!!
+        horn[cab_idx]->lockManualControl(true);
     }
 }
