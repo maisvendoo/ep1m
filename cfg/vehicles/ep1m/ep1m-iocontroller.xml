@@ -1012,7 +1012,7 @@
 		<KeyNameDec>KEY_D</KeyNameDec>
 		<IncButtonName>LEFT_BUTTON</IncButtonName>
 		<DecButtonName>RIGHT_BUTTON</DecButtonName>
-		<ResetKey>KEY_E</ResetKey>
+		<ResetKey>KEY_D</ResetKey>
 		<ResetModkey>Ctrl</ResetModkey>
 		<PositionForReset>0</PositionForReset>
 		<StepValue>0.05</StepValue>
