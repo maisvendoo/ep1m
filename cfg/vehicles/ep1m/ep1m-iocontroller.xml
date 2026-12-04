@@ -1080,8 +1080,8 @@
 	<!-- Кнопка пневматического тифона (только мышь) -->
 	<Control>
 		<ID>170</ID>
-		<Name>Пневматический тифон</Name>
-		<Description>Кнопка пневматического тифона</Description>
+		<Name>Тифон (пульт помощника)</Name>
+		<Description>Кнопка тифона на пульте помощника</Description>
 		<Type>Button</Type>
 		<value1>0.0</value1>
 		<value2>0.0</value2>
@@ -1090,11 +1090,11 @@
 		<ObjectNameCab2>CAB2_BUTTON_P_TYPHON</ObjectNameCab2>
 	</Control>
 
-	<!-- Кнопка пневматического свистка (только мышь) -->
+	<!-- Кнопка свистка на пульте помощника (только мышь) -->
 	<Control>
 		<ID>171</ID>
-		<Name>Пневматический свисток</Name>
-		<Description>Кнопка пневматического свистка</Description>
+		<Name>Свисток (пульт помощника)</Name>
+		<Description>Кнопка свистка на пульте помощника</Description>
 		<Type>Button</Type>
 		<value1>0.0</value1>
 		<value2>0.0</value2>

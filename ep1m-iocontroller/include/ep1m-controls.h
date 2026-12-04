@@ -120,8 +120,8 @@ enum
     , EP1M_CTRL_RBP = 167                 // Рукоятка бдительности РБП (Button)
     , EP1M_CTRL_EMERGENCY_BRAKE = 168     // Кнопка экстренного торможения (Toggle)
     , EP1M_CTRL_MAIN_SWITCH_OFF = 169     // Кнопка аварийного отключения ГВ (Toggle)
-    , EP1M_CTRL_P_TYPHON = 170            // Кнопка пневматического тифона (Button)
-    , EP1M_CTRL_P_WHISTLE = 171           // Кнопка пневматического свистка (Button)
+    , EP1M_CTRL_P_TYPHON = 170            // Кнопка тифона на пульте помощника (Button)
+    , EP1M_CTRL_P_WHISTLE = 171           // Кнопка свистка на пульте помощника (Button)
 };
 
 #endif // EP1M_CONTROLS_H
