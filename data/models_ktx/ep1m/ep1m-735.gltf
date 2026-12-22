@@ -4240,63 +4240,63 @@
   "images": [
     {
       "name": "ep1m_5_N",
-      "uri": "textures\\ep1m_5_N.ktx2"
+      "uri": "textures/ep1m_5_N.ktx2"
     },
     {
       "name": "ep1m_5_ORM",
-      "uri": "textures\\ep1m_5_ORM.ktx2"
+      "uri": "textures/ep1m_5_ORM.ktx2"
     },
     {
       "name": "ep1m_5_RGBA",
-      "uri": "textures\\ep1m_5_RGBA.ktx2"
+      "uri": "textures/ep1m_5_RGBA.ktx2"
     },
     {
       "name": "ep1m_4_N",
-      "uri": "textures\\ep1m_4_N.ktx2"
+      "uri": "textures/ep1m_4_N.ktx2"
     },
     {
       "name": "ep1m_4_ORM",
-      "uri": "textures\\ep1m_4_ORM.ktx2"
+      "uri": "textures/ep1m_4_ORM.ktx2"
     },
     {
       "name": "ep1m_4_RGBA",
-      "uri": "textures\\ep1m_4_RGBA.ktx2"
+      "uri": "textures/ep1m_4_RGBA.ktx2"
     },
     {
       "name": "ep1m_1_N",
-      "uri": "textures\\ep1m_1_N.ktx2"
+      "uri": "textures/ep1m_1_N.ktx2"
     },
     {
       "name": "ep1m_1_ORM",
-      "uri": "textures\\ep1m_1_ORM.ktx2"
+      "uri": "textures/ep1m_1_ORM.ktx2"
     },
     {
       "name": "ep1m_1_RGBA",
-      "uri": "textures\\ep1m_1_RGBA.ktx2"
+      "uri": "textures/ep1m_1_RGBA.ktx2"
     },
     {
       "name": "ep1m_2_N",
-      "uri": "textures\\ep1m_2_N.ktx2"
+      "uri": "textures/ep1m_2_N.ktx2"
     },
     {
       "name": "ep1m_2_ORM",
-      "uri": "textures\\ep1m_2_ORM.ktx2"
+      "uri": "textures/ep1m_2_ORM.ktx2"
     },
     {
       "name": "ep1m_2_RGBA",
-      "uri": "textures\\ep1m_2_RGBA.ktx2"
+      "uri": "textures/ep1m_2_RGBA.ktx2"
     },
     {
       "name": "ep1m_3_N",
-      "uri": "textures\\ep1m_3_N.ktx2"
+      "uri": "textures/ep1m_3_N.ktx2"
     },
     {
       "name": "ep1m_3_ORM",
-      "uri": "textures\\ep1m_3_ORM.ktx2"
+      "uri": "textures/ep1m_3_ORM.ktx2"
     },
     {
       "name": "ep1m_3_RGBA",
-      "uri": "textures\\ep1m_3_RGBA.ktx2"
+      "uri": "textures/ep1m_3_RGBA.ktx2"
     }
   ],
   "materials": [
