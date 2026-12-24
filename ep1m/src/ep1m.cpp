@@ -109,6 +109,8 @@ void EP1m::process(const simulator_time_t& t, const double& dt)
 void EP1m::preStep(const double& t)
 {
     preStepCouplings(t);
+
+    preStepHoses(t);
 }
 
 //------------------------------------------------------------------------------

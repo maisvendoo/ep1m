@@ -55,16 +55,8 @@ void EP1m::stepPneumoSupply(const double& t, const double& dt)
     // Рукава питательной магистрали
     hose_fl_fwd->setPressure(anglecock_fl_fwd->getPressureToHose());
     hose_fl_fwd->setFlowCoeff(anglecock_fl_fwd->getFlowCoeff());
-    hose_fl_fwd->setVehiclePosition(profile_point_data.position,
-                                    profile_point_data.right,
-                                    profile_point_data.orth,
-                                    profile_point_data.up);
     hose_fl_fwd->step(t, dt);
     hose_fl_bwd->setPressure(anglecock_fl_bwd->getPressureToHose());
     hose_fl_bwd->setFlowCoeff(anglecock_fl_bwd->getFlowCoeff());
-    hose_fl_bwd->setVehiclePosition(profile_point_data.position,
-                                    -profile_point_data.right,
-                                    -profile_point_data.orth,
-                                    profile_point_data.up);
     hose_fl_bwd->step(t, dt);
 }

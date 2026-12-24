@@ -766,6 +766,9 @@
 		<KeyName>KEY_F6</KeyName>
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectName>FL_fwd_Anglecock_handle</ObjectName>
+		<PositionsNames>Закрыто,Отрыто</PositionsNames>
+		<ActionNames>Закрыть,Открыть</ActionNames>
 	</Control>
 
 	<!-- Концевой кран питательной магистрали назад -->
@@ -778,6 +781,9 @@
 		<KeyName>KEY_F7</KeyName>
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectName>FL_bwd_Anglecock_handle</ObjectName>
+		<PositionsNames>Закрыто,Отрыто</PositionsNames>
+		<ActionNames>Закрыть,Открыть</ActionNames>
 	</Control>
 
 	<!-- Концевой кран тормозной магистрали вперёд -->
@@ -790,6 +796,9 @@
 		<KeyName>KEY_F2</KeyName>
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectName>BP_fwd_Anglecock_handle</ObjectName>
+		<PositionsNames>Закрыто,Отрыто</PositionsNames>
+		<ActionNames>Закрыть,Открыть</ActionNames>
 	</Control>
 
 	<!-- Концевой кран тормозной магистрали назад -->
@@ -802,6 +811,9 @@
 		<KeyName>KEY_F3</KeyName>
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectName>BP_bwd_Anglecock_handle</ObjectName>
+		<PositionsNames>Закрыто,Отрыто</PositionsNames>
+		<ActionNames>Закрыть,Открыть</ActionNames>
 	</Control>
 
 	<!-- Рукав питательной магистрали вперёд -->
@@ -820,6 +832,7 @@
 		<KeyModIncName>Shift</KeyModIncName>
 		<KeyNameDec>KEY_F5</KeyNameDec>
 		<KeyModDecName>Ctrl</KeyModDecName>
+		<ObjectName>FL_fwd_Head_R1</ObjectName>
 		<DecAction>Разъединить/Подвесить</DecAction>
 		<IncAction>Соединить/Снять</IncAction>
 	</Control>
@@ -840,6 +853,7 @@
 		<KeyModIncName>Shift</KeyModIncName>
 		<KeyNameDec>KEY_F8</KeyNameDec>
 		<KeyModDecName>Ctrl</KeyModDecName>
+		<ObjectName>FL_bwd_Head_R1</ObjectName>
 		<DecAction>Разъединить/Подвесить</DecAction>
 		<IncAction>Соединить/Снять</IncAction>
 	</Control>
@@ -860,6 +874,7 @@
 		<KeyModIncName>Shift</KeyModIncName>
 		<KeyNameDec>KEY_F1</KeyNameDec>
 		<KeyModDecName>Ctrl</KeyModDecName>
+		<ObjectName>BP_fwd_Head_369A</ObjectName>
 		<DecAction>Разъединить/Подвесить</DecAction>
 		<IncAction>Соединить/Снять</IncAction>
 	</Control>
@@ -880,6 +895,7 @@
 		<KeyModIncName>Shift</KeyModIncName>
 		<KeyNameDec>KEY_F4</KeyNameDec>
 		<KeyModDecName>Ctrl</KeyModDecName>
+		<ObjectName>BP_bwd_Head_369A</ObjectName>
 		<DecAction>Разъединить/Подвесить</DecAction>
 		<IncAction>Соединить/Снять</IncAction>
 	</Control>
@@ -888,58 +904,42 @@
 	<Control>
 		<ID>157</ID>
 		<Name>Расцепной рычаг передней сцепки</Name>
-		<Description>Расцепление/сцепление переднего сцепного устройства. Пружинный возврат из расцепления</Description>
+		<Description>Расцепление переднего сцепного устройства.</Description>
 		<Type>Switcher</Type>
-		<NumPositions>2</NumPositions>
-		<MinValue>-1.0</MinValue>
-		<MaxValue>1.0</MaxValue>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
 		<value>1.0</value>
 		<SpringReturnLow>0</SpringReturnLow>
+		<SpringReturnHigh>2</SpringReturnHigh>
 		<KeyNameInc>KEY_X</KeyNameInc>
-		<KeyModIncName></KeyModIncName>
+		<KeyModIncName>Shift</KeyModIncName>
 		<KeyNameDec>KEY_X</KeyNameDec>
-		<KeyModDecName>Shift</KeyModDecName>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<ObjectName>SA-3_fwd_OperatingRod</ObjectName>
+		<DecAction>Сбросить и закрепить рычаг</DecAction>
+		<IncAction>Расцепить, при долгом удержании зафиксировать</IncAction>
 	</Control>
 
 	<!-- Расцепной рычаг задней сцепки -->
 	<Control>
 		<ID>158</ID>
 		<Name>Расцепной рычаг задней сцепки</Name>
-		<Description>Расцепление/сцепление заднего сцепного устройства. Пружинный возврат из расцепления</Description>
+		<Description>Расцепление заднего сцепного устройства</Description>
 		<Type>Switcher</Type>
-		<NumPositions>2</NumPositions>
-		<MinValue>-1.0</MinValue>
-		<MaxValue>1.0</MaxValue>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
 		<value>1.0</value>
 		<SpringReturnLow>0</SpringReturnLow>
-		<KeyNameInc>KEY_C</KeyNameInc>
-		<KeyModIncName></KeyModIncName>
-		<KeyNameDec>KEY_C</KeyNameDec>
-		<KeyModDecName>Shift</KeyModDecName>
-	</Control>
-
-	<!-- Фиксация расцепного рычага передней сцепки -->
-	<Control>
-		<ID>159</ID>
-		<Name>Фиксация расцепного рычага передней сцепки</Name>
-		<Description>Зафиксировать/снять фиксацию рычага в расцепленном положении</Description>
-		<Type>Toggle</Type>
-		<value>0.0</value>
-		<KeyName>KEY_X</KeyName>
-		<KeyModOnName>Alt+Shift</KeyModOnName>
-		<KeyModOffName>Alt+Shift</KeyModOffName>
-	</Control>
-
-	<!-- Фиксация расцепного рычага задней сцепки -->
-	<Control>
-		<ID>160</ID>
-		<Name>Фиксация расцепного рычага задней сцепки</Name>
-		<Description>Зафиксировать/снять фиксацию рычага в расцепленном положении</Description>
-		<Type>Toggle</Type>
-		<value>0.0</value>
-		<KeyName>KEY_C</KeyName>
-		<KeyModOnName>Alt+Shift</KeyModOnName>
-		<KeyModOffName>Alt+Shift</KeyModOffName>
+		<SpringReturnHigh>2</SpringReturnHigh>
+		<KeyNameInc>KEY_С</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_С</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<ObjectName>SA-3_bwd_OperatingRod</ObjectName>
+		<DecAction>Сбросить и закрепить рычаг</DecAction>
+		<IncAction>Расцепить, при долгом удержании зафиксировать</IncAction>
 	</Control>
 
 	<!-- Выключатель питания шкафа ШП-21 (только клавиши) -->

@@ -807,394 +807,47 @@ enum
 
     SOUND_SAND_DELIVERY = 682,
 
+
+    // Рукава питательной магистрали
+    HOSE_FL_FWD_ANGLE_SIDE = 683,   ///< Поворот переднего рукава ПМ влево-вправо (0.0 .. 2.0), радиан
+    HOSE_FL_FWD_ANGLE_DOWN = 684,   ///< Поворот переднего рукава ПМ вниз-вверх (0.0 .. 2.0), радиан
+    HOSE_FL_FWD_ANGLE_HEAD_UP = 685,///< Поворот передней соединительной головки ПМ вниз-вверх (0.0 .. 2.0), радиан
+    ANGLECOCK_FL_FWD_STATE = 686,   ///< Рукоятка переднего концевого крана ПМ
+
+    HOSE_FL_BWD_ANGLE_SIDE = 687,   ///< Поворот заднего рукава ПМ влево-вправо (0.0 .. 2.0), радиан
+    HOSE_FL_BWD_ANGLE_DOWN = 688,   ///< Поворот заднего рукава ПМ вниз-вверх (0.0 .. 2.0), радиан
+    HOSE_FL_BWD_ANGLE_HEAD_UP = 689,///< Поворот задней соединительной головки ПМ вниз-вверх (0.0 .. 2.0), радиан
+    ANGLECOCK_FL_BWD_STATE = 690,   ///< Рукоятка заднего концевого крана ПМ
+
+    // Рукава тормозной магистрали
+    HOSE_BP_FWD_ANGLE_SIDE = 691,   ///< Поворот переднего рукава ТМ влево-вправо (0.0 .. 2.0), радиан
+    HOSE_BP_FWD_ANGLE_DOWN = 692,   ///< Поворот переднего рукава ТМ вниз-вверх (0.0 .. 2.0), радиан
+    HOSE_BP_FWD_ANGLE_HEAD_UP = 693,///< Поворот передней соединительной головки ТМ вниз-вверх (0.0 .. 2.0), радиан
+    ANGLECOCK_BP_FWD_STATE = 694,   ///< Рукоятка переднего концевого крана ТМ
+    HOSE_BP_FWD_HOLDER_STATE = 695, ///< Рукоятка переднего кронштейна ТМ
+    HOSE_BP_FWD_SLOPE_STATE = 696,  ///< Боковой изгиб переднего рукава ТМ к кронштейну
+
+    HOSE_BP_BWD_ANGLE_SIDE = 697,   ///< Поворот заднего рукава ТМ влево-вправо (0.0 .. 2.0), радиан
+    HOSE_BP_BWD_ANGLE_DOWN = 698,   ///< Поворот заднего рукава ТМ вниз-вверх (0.0 .. 2.0), радиан
+    HOSE_BP_BWD_ANGLE_HEAD_UP = 699,///< Поворот задней соединительной головки ТМ вниз-вверх (0.0 .. 2.0), радиан
+    ANGLECOCK_BP_BWD_STATE = 700,   ///< Рукоятка заднего концевого крана ТМ
+    HOSE_BP_BWD_HOLDER_STATE = 701, ///< Рукоятка заднего кронштейна ТМ
+    HOSE_BP_BWD_SLOPE_STATE = 702,  ///< Боковой изгиб заднего рукава ТМ к кронштейну
+
+    // Автосцепки
+    COUPLING_FWD_OPERATING_ROD = 703,   ///< Состояние переднего расцепного рычата (0 - закреплён, 1 - нормальное, 2 - натянутая цепочка, 3 - расцепление, 4 - зафиксирован)
+    COUPLING_FWD_LOCK_STATE = 704,      ///< Состояние замка передней автосцепки (0 - нормальное, 1 - расцепленное)
+    COUPLING_FWD_LOCKKEEPER = 705,      ///< Состояние замкодержателя передней автосцепки (0 - нормальное, 1 - удержание замка)
+    COUPLING_FWD_ROTATE_STATE = 706,    ///< Поворот корпуса передней сцепки к соседней
+    COUPLING_FWD_SHIFT = 707,           ///< Смещение корпуса передней сцепки к соседней
+
+    COUPLING_BWD_OPERATING_ROD = 708,   ///< Состояние заднего расцепного рычата (0 - закреплён, 1 - нормальное, 2 - натянутая цепочка, 3 - расцепление, 4 - зафиксирован)
+    COUPLING_BWD_LOCK_STATE = 709,      ///< Состояние замка задней автосцепки (0 - нормальное, 1 - расцепленное)
+    COUPLING_BWD_LOCKKEEPER = 710,      ///< Состояние замкодержателя задней автосцепки (0 - нормальное, 1 - удержание замка)
+    COUPLING_BWD_ROTATE_STATE = 711,    ///< Поворот корпуса задней сцепки к соседней
+    COUPLING_BWD_SHIFT = 712,           ///< Смещение корпуса задней сцепки к соседней
+
     SIGNALS_NUM_TOTAL
-
-
-/*
-    SIGNAL_UNLOCK_KEY = 0, // Ключ блокировки тумблеров
-
-    // Тумблеры блока выключателей
-    SIGNAL_TUMBLER_MSUD = 1, // МСУД
-
-    REF_SPEED = 3,
-
-    // РБ
-    RB1 = 4,
-
-    // РБС
-    RBS = 5,
-
-    STRELKA_EPT_AMP = 10,
-
-    LAMP_TC3 = 12,
-    LAMP_TC2 = 13,
-    LAMP_TC1 = 14,
-
-    SIGNAL_TUMBLER_PCHF = 15,
-    SIGNAL_TUMBLER_SIGNAL_PANEL = 16,
-    SIGNAL_TUMBLER_AUTO_MODE = 17,
-    SIGNAL_TUMBLER_MPK = 18,
-
-    LAMP_NCH = 19,
-
-    RUK_395 = 20,
-
-    STRELKA_TM = 21,
-    STRELKA_UR = 22,
-    STRELKA_GR = 23,
-    STRELKA_TC = 24,
-
-    KVT215_AXIS = 29,
-    KVT215_RUK = 30,
-
-    SIGNAL_TUMBLER_LOCK_VVK = 31, // Блокирование ВВК
-    SIGNAL_TUMBLER_PANT1 = 32, // Токоприемник 1
-    SIGNAL_TUMBLER_PANT2 = 33, // Токоприемник 2
-    SIGNAL_TUMBLER_RETURN_PROTECTION = 35, // Возврат защиты ГВ
-    SIGNAL_TUMBLER_MAIN_SWITCH = 36, // Главный выключатель
-
-    SIGNAL_PANT1 = 40, // Передний токоприемник
-    SIGNAL_PANT2 = 41, // Задний токоприемник
-
-    LAMP_GV = 42,
-
-    LAMP_EPT_O = 44,
-    LAMP_EPT_P = 45,
-    LAMP_EPT_T = 46,
-
-    LAMP_MK1 = 50,
-    LAMP_MK2 = 51,
-    LAMP_MV1 = 52,
-    LAMP_MV2 = 53,
-    LAMP_MV3 = 54,
-
-    LAMP_TD1 = 55,
-    LAMP_TD2 = 56,
-    LAMP_TD3 = 57,
-    LAMP_TD4 = 58,
-    LAMP_TD5 = 59,
-    LAMP_TD6 = 60,
-    LAMP_DM1 = 61,
-    LAMP_DM2 = 62,
-
-    BUTTON_SVISTOK = 63,
-    BUTTON_TIFON = 64,
-
-    SIGNAL_TUMBLER_AUX_MACHINES = 65, // Вспомогательные машины
-    SIGNAL_TUMBLER_COMPRESSOR = 66, // Компрессор
-    SIGNAL_TUMBLER_MOTOR_FAN1 = 67, // Вентилятор 1
-    SIGNAL_TUMBLER_MOTOR_FAN2 = 68, // Вентилятор 2
-    SIGNAL_TUMBLER_MOTOR_FAN3 = 69, // Вентилятор 3
-
-    BUTTON_BRAKE_RELEASE = 70, // Кнопка "Отпуск тормозов"
-    BUTTON_SANDBOX = 71, // Кнопка песок
-
-    GV = 72, // Нож ГВ
-
-    STRELKA_I_TED = 97, // Ток якоря тяговых двигателей
-    STRELKA_U_KS = 98, // Напряжение КС
-
-    STRELKA_EPT_VOLT = 99,
-
-    SIGNAL_TUMBLER_EPT = 100, // ЭПТ
-
-    SIGNAL_REVERS = 101, // Реверсивка
-    SIGNAL_KONTROLLER = 102, // Главная рукоятка КМ
-
-    // КЛУБ-У
-    SIGNAL_KLUB_U_POWER_SUPPLAY = 110,   // питание
-    // Символы табло "Станция"
-    SIGNAL_KLUB_U_STATION_SYMB1 = 111,
-    SIGNAL_KLUB_U_STATION_SYMB2 = 112,
-    SIGNAL_KLUB_U_STATION_SYMB3 = 113,
-    SIGNAL_KLUB_U_STATION_SYMB4 = 114,
-    SIGNAL_KLUB_U_STATION_SYMB5 = 115,
-    SIGNAL_KLUB_U_STATION_SYMB6 = 116,
-    SIGNAL_KLUB_U_STATION_SYMB7 = 117,
-    SIGNAL_KLUB_U_STATION_SYMB8 = 118,
-    // Символы информационной строки
-    SIGNAL_KLUB_U_STRING_SYMB1  = 121,
-    SIGNAL_KLUB_U_STRING_SYMB2  = 122,
-    SIGNAL_KLUB_U_STRING_SYMB3  = 123,
-    SIGNAL_KLUB_U_STRING_SYMB4  = 124,
-    SIGNAL_KLUB_U_STRING_SYMB5  = 125,
-    SIGNAL_KLUB_U_STRING_SYMB6  = 126,
-    SIGNAL_KLUB_U_STRING_SYMB7  = 127,
-    SIGNAL_KLUB_U_STRING_SYMB8  = 128,
-    SIGNAL_KLUB_U_STRING_SYMB9  = 129,
-    SIGNAL_KLUB_U_STRING_SYMB10 = 130,
-    SIGNAL_KLUB_U_STRING_SYMB11 = 131,
-    SIGNAL_KLUB_U_STRING_SYMB12 = 132,
-    SIGNAL_KLUB_U_STRING_SYMB13 = 133,
-    SIGNAL_KLUB_U_STRING_SYMB14 = 134,
-    SIGNAL_KLUB_U_STRING_SYMB15 = 135,
-    SIGNAL_KLUB_U_STRING_SYMB16 = 136,
-    SIGNAL_KLUB_U_STRING_SYMB17 = 137,
-    SIGNAL_KLUB_U_STRING_SYMB18 = 138,
-    SIGNAL_KLUB_U_STRING_SYMB19 = 139,
-    SIGNAL_KLUB_U_STRING_SYMB20 = 140,
-    SIGNAL_KLUB_U_STRING_SYMB21 = 141,
-    SIGNAL_KLUB_U_STRING_SYMB22 = 142,
-    SIGNAL_KLUB_U_STRING_SYMB23 = 143,
-    SIGNAL_KLUB_U_STRING_SYMB24 = 144,
-
-    SIGNAL_KLUB_U_SHEDULE_TIME  = 147,
-    SIGNAL_KLUB_U_TIME          = 148,
-    SIGNAL_KLUB_U_COORDINATE    = 149,
-    SIGNAL_KLUB_U_ZAPRET_OTPUSKA= 150,
-    SIGNAL_KLUB_U_EPK           = 151,   // ЭПК
-    SIGNAL_KLUB_U_ALSN          = 152,   // код АЛСН
-    SIGNAL_KLUB_U_ALSN_FB       = 153,   // кол-во свободных БУ
-    SIGNAL_KLUB_U_STRAIGHT      = 154,
-    SIGNAL_KLUB_U_SIDE          = 155,
-    SIGNAL_KLUB_U_BDITELNOST    = 156,
-    SIGNAL_KLUB_U_M             = 157,
-    SIGNAL_KLUB_U_P             = 158,
-    SIGNAL_KLUB_U_CASSETE       = 159,
-    SIGNAL_KLUB_U_SPEED         = 160,
-    SIGNAL_KLUB_U_SPEED_LIMIT   = 161,
-    SIGNAL_KLUB_U_SPEED_LIMIT_2 = 162,
-    SIGNAL_KLUB_U_REVERSOR      = 163,
-    SIGNAL_KLUB_U_TARGET_DIST   = 164,
-    SIGNAL_KLUB_U_PRESSURE_TM   = 165,
-    SIGNAL_KLUB_U_PRESSURE_UR   = 166,
-    SIGNAL_KLUB_U_TRACK_NUM     = 167,
-    SIGNAL_KLUB_U_ACCELERATION  = 168,
-
-    // МСУД
-    SIGNAL_MSUD_POWER_SUPPLAY   = 169,
-    SIGNAL_MSUD_MODE            = 170, // авторег/ручное
-    SIGNAL_MSUD_TC              = 171,
-    SIGNAL_MSUD_DB              = 172,
-    SIGNAL_MSUD_MK              = 173,
-    SIGNAL_MSUD_DM              = 174,
-    SIGNAL_MSUD_NC              = 175,
-    SIGNAL_MSUD_OB              = 176,
-    SIGNAL_MSUD_KZ              = 177,
-    SIGNAL_MSUD_OV              = 178,
-    SIGNAL_MSUD_MPK             = 179,
-    SIGNAL_MSUD_REVERSOR        = 180, // вперед/назад
-    SIGNAL_MSUD_TRACTION_TYPE   = 181, // тяга/рекуперация
-    SIGNAL_MSUD_TRACTION_STATE  = 182, // собрана/разобрана
-    SIGNAL_MSUD_TRACTION        = 183, // Тяга
-    SIGNAL_MSUD_CURCUIT_VOZB    = 184, // Ток возбуждения
-    SIGNAL_MSUD_SPEED1          = 185, // Скорость
-    SIGNAL_MSUD_SPEED2          = 186, //
-    SIGNAL_MSUD_CURRENT_ANHCOR1 = 187, // Ток якоря
-    SIGNAL_MSUD_CURRENT_ANHCOR2 = 188, //
-    SIGNAL_MSUD_CURRENT_EPT     = 189, // ТОК ЭПТ
-    SIGNAL_MSUD_VOLTAGE_EPT     = 190, // НАПРЯЖЕНИЕ ЭПТ
-    SIGNAL_MSUD_OSLAB_POLE1     = 191, // Ослбаление поля 1
-    SIGNAL_MSUD_OSLAB_POLE2     = 192, // Ослбаление поля 2
-    SIGNAL_MSUD_OSLAB_POLE3     = 193, // Ослбаление поля 3
-    SIGNAL_MSUD_VIP_ZONE        = 96,  // Зона ВИП
-    SIGNAL_MSUD_TIME            = 95,  // Текущее время
-
-
-
-    // Колесные пары
-    SIGNAL_WHEEL1 = 194, // Колесная пара 1
-    SIGNAL_WHEEL2 = 195, // Колесная пара 2
-    SIGNAL_WHEEL3 = 196, // Колесная пара 3
-    SIGNAL_WHEEL4 = 197, // Колесная пара 4
-    SIGNAL_WHEEL5 = 198, // Колесная пара 5
-    SIGNAL_WHEEL6 = 199,  // Колесная пара 6
-
-    // Звуки
-    SOUND_SVISTOK = 201,
-    SOUND_TIFON = 202,
-
-    SOUND_REVERSOR = 203,
-    SOUND_CONTROLLER = 204,
-
-    SOUND_BRAKE_LOCK_CHANGE_LOCK_POS = 208,
-    SOUND_BRAKE_LOCK_CHANGE_COMB_POS = 209,
-    SOUND_BRAKE_LOCK_BP_DRAIN_FLOW = 210,
-    SOUND_BRAKE_CRANE_CHANGE_POS = 211,
-    SOUND_BRAKE_CRANE_ER_STAB_FLOW = 212,
-    SOUND_BRAKE_CRANE_ER_FILL_FLOW = 213,
-    SOUND_BRAKE_CRANE_ER_DRAIN_FLOW = 214,
-    SOUND_BRAKE_CRANE_BP_FILL_FLOW = 215,
-    SOUND_BRAKE_CRANE_BP_DRAIN_FLOW = 216,
-    SOUND_LOCO_CRANE_CHANGE_POS = 217,
-    SOUND_LOCO_CRANE_BC_FILL_FLOW = 218,
-    SOUND_LOCO_CRANE_BC_DRAIN_FLOW = 219,
-
-    SOUND_TUMBLER_MSUD_ON = 220,
-    SOUND_TUMBLER_MSUD_OFF = 221,
-    SOUND_TUMBLER_LOCK_VVK_ON = 222,
-    SOUND_TUMBLER_LOCK_VVK_OFF = 223,
-    SOUND_TUMBLER_PANT1_ON = 224,
-    SOUND_TUMBLER_PANT1_OFF = 225,
-    SOUND_TUMBLER_PANT2_ON = 226,
-    SOUND_TUMBLER_PANT2_OFF = 227,
-    SOUND_TUMBLER_RETURN_PROTECTION_ON = 228,
-    SOUND_TUMBLER_RETURN_PROTECTION_OFF = 229,
-    SOUND_TUMBLER_MAIN_SWITCH_ON = 230,
-    SOUND_TUMBLER_MAIN_SWITCH_OFF = 231,
-    SOUND_TUMBLER_AUX_MACHINES_ON = 232,
-    SOUND_TUMBLER_AUX_MACHINES_OFF = 233,
-    SOUND_TUMBLER_COMPRESSOR_ON = 234,
-    SOUND_TUMBLER_COMPRESSOR_OFF = 235,
-    SOUND_TUMBLER_MOTOR_FAN1_ON = 236,
-    SOUND_TUMBLER_MOTOR_FAN1_OFF = 237,
-    SOUND_TUMBLER_MOTOR_FAN2_ON = 238,
-    SOUND_TUMBLER_MOTOR_FAN2_OFF = 239,
-    SOUND_TUMBLER_MOTOR_FAN3_ON = 240,
-    SOUND_TUMBLER_MOTOR_FAN3_OFF = 241,
-    SOUND_TUMBLER_EPT_ON = 242,
-    SOUND_TUMBLER_EPT_OFF = 243,
-
-    SOUND_TRANSFORMER = 244,
-
-    SOUND_FAN1_LOW = 245,
-    SOUND_FAN1_HIGH = 246,
-    SOUND_FAN2_LOW = 247,
-    SOUND_FAN2_HIGH = 248,
-    SOUND_FAN3_LOW = 249,
-    SOUND_FAN3_HIGH = 250,
-    SOUND_FAN4 = 251,
-
-    SOUND_TUMBLER_PCHF_ON = 252,
-    SOUND_TUMBLER_PCHF_OFF = 253,
-    SOUND_TUMBLER_SIGNALING_ON = 254,
-    SOUND_TUMBLER_SIGNALING_OFF = 255,
-    SOUND_TUMBLER_AUTOREG_ON = 256,
-    SOUND_TUMBLER_AUTOREG_OFF = 257,
-    SOUND_TUMBLER_MPK_ON = 258,
-    SOUND_TUMBLER_MPK_OFF = 259,
-
-    SOUND_COMPRESSOR = 260,
-    SOUND_PANT2_UP = 261,
-    SOUND_PANT2_DOWN = 262,
-    SOUND_PANT1_UP = 263,
-    SOUND_PANT1_DOWN = 264,
-
-    SOUND_MAIN_SWITCH_ON = 265,
-    SOUND_MAIN_SWITCH_OFF = 266,
-
-    SOUND_EPK_KEY_ON = 267,
-    SOUND_EPK_KEY_OFF = 268,
-
-    SOUND_KM5 = 269,
-    SOUND_VZ6 = 270,
-    SOUND_KV44 = 271,
-    SOUND_KV39 = 272,
-    SOUND_KV21 = 273,
-    SOUND_KV22 = 274,
-    SOUND_KV23 = 275,
-    SOUND_KV41 = 276,
-    SOUND_KM7 = 277,
-    SOUND_KM8 = 278,
-    SOUND_KM9 = 279,
-    SOUND_KM11 = 280,
-    SOUND_KM12 = 281,
-    SOUND_KM13 = 282,
-
-    SOUND_KM43 = 283,
-    SOUND_KV11 = 284,
-    SOUND_KV12 = 285,
-    SOUND_KV13 = 286,
-    SOUND_KV14 = 287,
-    SOUND_KV15 = 288,
-    SOUND_KT10 = 289,
-    SOUND_KT1 = 290,
-    SOUND_KM41 = 291,
-    SOUND_KM42 = 292,
-    SOUND_KT4 = 293,
-    SOUND_KT5 = 294,
-    SOUND_KM14 = 295,
-    SOUND_K1 = 296,
-    SOUND_KLUB_ON = 297,
-    SOUND_KLUB_BUTTONS = 298,
-
-    SOUND_5_10 = 299,
-    SOUND_10_20 = 300,
-    SOUND_20_30 = 301,
-    SOUND_30_40 = 302,
-    SOUND_40_50 = 303,
-    SOUND_50_60 = 304,
-    SOUND_60_70 = 305,
-    SOUND_70_80 = 306,
-    SOUND_80_90 = 307,
-    SOUND_90_100 = 308,
-    SOUND_100_110 = 309,
-    SOUND_110_120 = 310,
-    SOUND_120_130 = 311,
-    SOUND_130_140 = 312,
-    SOUND_140_INF = 313,
-
-    SOUND_TED_4_6 = 314,
-    SOUND_TED_6_8 = 315,
-    SOUND_TED_8_10 = 316,
-    SOUND_TED_10_12 = 317,
-    SOUND_TED_12_14 = 318,
-    SOUND_TED_14_16 = 319,
-    SOUND_TED_16_18 = 320,
-    SOUND_TED_18_20 = 321,
-    SOUND_TED_20_22 = 322,
-    SOUND_TED_22_24 = 323,
-    SOUND_TED_24_26 = 324,
-    SOUND_TED_26_28 = 325,
-    SOUND_TED_28_30 = 326,
-    SOUND_TED_30_32 = 327,
-    SOUND_TED_32_34 = 328,
-    SOUND_TED_34_36 = 329,
-    SOUND_TED_36_38 = 330,
-    SOUND_TED_38_40 = 331,
-    SOUND_TED_40_42 = 332,
-    SOUND_TED_42_44 = 333,
-    SOUND_TED_44_46 = 334,
-    SOUND_TED_46_48 = 335,
-    SOUND_TED_48_50 = 336,
-    SOUND_TED_50_52 = 337,
-    SOUND_TED_52_54 = 338,
-    SOUND_TED_54_56 = 339,
-    SOUND_TED_56_58 = 340,
-    SOUND_TED_58_60 = 341,
-    SOUND_TED_60_62 = 342,
-    SOUND_TED_62_64 = 343,
-    SOUND_TED_64_66 = 344,
-    SOUND_TED_66_68 = 345,
-    SOUND_TED_68_70 = 346,
-    SOUND_TED_70_72 = 347,
-    SOUND_TED_72_74 = 348,
-    SOUND_TED_74_76 = 349,
-    SOUND_TED_76_78 = 350,
-    SOUND_TED_78_80 = 351,
-    SOUND_TED_80_82 = 352,
-    SOUND_TED_82_84 = 353,
-    SOUND_TED_84_86 = 354,
-    SOUND_TED_86_88 = 355,
-    SOUND_TED_88_90 = 356,
-    SOUND_TED_90_92 = 357,
-    SOUND_TED_92_94 = 358,
-    SOUND_TED_94_96 = 359,
-    SOUND_TED_96_98 = 360,
-    SOUND_TED_98_100 = 361,
-    SOUND_TED_100_102 = 362,
-    SOUND_TED_102_104 = 363,
-    SOUND_TED_104_106 = 364,
-    SOUND_TED_106_108 = 365,
-    SOUND_TED_108_110 = 366,
-    SOUND_TED_110_112 = 367,
-    SOUND_TED_112_114 = 368,
-    SOUND_TED_114_116 = 369,
-    SOUND_TED_116_118 = 370,
-    SOUND_TED_118_120 = 371,
-    SOUND_TED_120_122 = 372,
-    SOUND_TED_122_124 = 373,
-    SOUND_TED_124_126 = 374,
-    SOUND_TED_126_128 = 375,
-    SOUND_TED_128_130 = 376,
-    SOUND_TED_130_132 = 377,
-    SOUND_TED_132_134 = 378,
-    SOUND_TED_134_136 = 379,
-    SOUND_TED_136_138 = 380,
-    SOUND_TED_138_140 = 381,
-
-    SOUND_EPK = 382,
-    SOUND_SAND_DELIVERY = 383*/
 };
 
 #endif // EP1M_SIGNALS_H
