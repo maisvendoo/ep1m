@@ -48,4 +48,40 @@
 		<AnimationsConfigDir>ep1m</AnimationsConfigDir>
 	</Model>
 
+	<Model>
+		<ModelName>ep1m/SA-3_loco_ep1m_fwd.gltf</ModelName>
+		<ModelShift>0.0 11.266 1.05</ModelShift>
+		<AnimationsConfigDir>ep1m</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>ep1m/SA-3_loco_ep1m_bwd.gltf</ModelName>
+		<ModelShift>0.0 -11.266 1.05</ModelShift>
+		<AnimationsConfigDir>ep1m</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>default-objects/Hose369a_loco_BP_fixR_L_fwd.gltf</ModelName>
+		<ModelShift>-0.30 10.975 0.66</ModelShift>
+		<AnimationsConfigDir>ep1m</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>default-objects/Hose369a_loco_BP_fixR_L_bwd.gltf</ModelName>
+		<ModelShift>0.30 -10.975 0.66</ModelShift>
+		<AnimationsConfigDir>ep1m</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>default-objects/HoseR17_loco_FL_R_fwd.gltf</ModelName>
+		<ModelShift>0.30 10.975 0.66</ModelShift>
+		<AnimationsConfigDir>ep1m</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>default-objects/HoseR17_loco_FL_R_bwd.gltf</ModelName>
+		<ModelShift>-0.30 -10.975 0.66</ModelShift>
+		<AnimationsConfigDir>ep1m</AnimationsConfigDir>
+	</Model>
+
 </Config>
