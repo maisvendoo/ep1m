@@ -215,8 +215,19 @@ void EP1m::stepControls(const double& t, const double& dt)
             shunting_mode_switcher[cab_idx].set() : shunting_mode_switcher[cab_idx].reset();
 
         // ЭПК автостопа
-        epk[cab_idx]->insertKey(vc_inputs.getBool(cab_idx, EP1M_CTRL_EPK_INSERTION));
-        epk[cab_idx]->setKeyOn(vc_inputs.getBool(cab_idx, EP1M_CTRL_EPK_KEY_ON));
+        {
+            bool is_epk_insert = vc_inputs.getBool(cab_idx, EP1M_CTRL_EPK_INSERTION);
+            bool is_key_epk_ON = vc_inputs.getBool(cab_idx, EP1M_CTRL_EPK_KEY_ON);
+
+            if (is_key_epk_ON)
+            {
+                is_epk_insert = true;
+                initClientInputSignal(cab_idx, EP1M_CTRL_EPK_INSERTION, 1.0f);
+            }
+
+            epk[cab_idx]->insertKey(is_epk_insert);
+            epk[cab_idx]->setKeyOn(is_key_epk_ON);
+        }
 
         // Устройство блокировки тормозов 367
         bool lock367_insert = vc_inputs.getBool(cab_idx, EP1M_CTRL_LOCK367_INSERTION);
