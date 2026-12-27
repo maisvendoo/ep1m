@@ -11,8 +11,6 @@
 	</Common>
 
 	<Vehicle>
-		<ModuleDir>ep1m</ModuleDir>
-		<Module>ep1m</Module>
 		<ModuleConfigDir>ep1m</ModuleConfigDir>
 		<ModuleConfig>ep1m-735</ModuleConfig>
 		<IsOrientationForward>1</IsOrientationForward>
