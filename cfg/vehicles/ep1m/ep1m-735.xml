@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Config>
 	<Vehicle>
+		<ModuleDir>ep1m</ModuleDir>
+		<Module>ep1m</Module>
 		<EmptyMass>132000</EmptyMass>
 		<PayloadMass>1000</PayloadMass>
 		<Length>22.532</Length>
