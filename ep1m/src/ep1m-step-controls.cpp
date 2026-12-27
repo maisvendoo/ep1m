@@ -230,13 +230,9 @@ void EP1m::stepControls(const double& t, const double& dt)
         }
 
         // Устройство блокировки тормозов 367
-        {
-            bool lock367_insert = vc_inputs.getBool(cab_idx, EP1M_CTRL_LOCK367_INSERTION);
-            brake_lock[cab_idx]->setStateOn(lock367_insert);
-            brake_lock[cab_idx]->insertLockHandle(lock367_insert);
-            if (!lock367_insert && brake_lock[cab_idx]->isLockHandle())
-                initClientInputSignal(cab_idx, EP1M_CTRL_LOCK367_INSERTION, 1.0f);
-        }
+        bool lock367_insert = vc_inputs.getBool(cab_idx, EP1M_CTRL_LOCK367_INSERTION);
+        brake_lock[cab_idx]->setStateOn(lock367_insert);
+        brake_lock[cab_idx]->insertLockHandle(lock367_insert);
         brake_lock[cab_idx]->setCombineCranePosition(vc_inputs.getValue(cab_idx, EP1M_CTRL_COMBINE_CRANE));
 
         // Регуляторы яркости (позиция из vc_inputs, пружина — на клиенте)
