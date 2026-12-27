@@ -220,19 +220,23 @@ void EP1m::stepControls(const double& t, const double& dt)
             bool is_key_epk_ON = vc_inputs.getBool(cab_idx, EP1M_CTRL_EPK_KEY_ON);
 
             if (is_key_epk_ON)
-            {
                 is_epk_insert = true;
-                initClientInputSignal(cab_idx, EP1M_CTRL_EPK_INSERTION, 1.0f);
-            }
 
             epk[cab_idx]->insertKey(is_epk_insert);
             epk[cab_idx]->setKeyOn(is_key_epk_ON);
+
+            initClientInputSignal(cab_idx, EP1M_CTRL_EPK_INSERTION,
+                                  epk[cab_idx]->isKey() ? 1.0f : 0.0f);
         }
 
         // Устройство блокировки тормозов 367
-        bool lock367_insert = vc_inputs.getBool(cab_idx, EP1M_CTRL_LOCK367_INSERTION);
-        brake_lock[cab_idx]->setStateOn(lock367_insert);
-        brake_lock[cab_idx]->insertLockHandle(lock367_insert);
+        {
+            bool lock367_insert = vc_inputs.getBool(cab_idx, EP1M_CTRL_LOCK367_INSERTION);
+            brake_lock[cab_idx]->setStateOn(lock367_insert);
+            brake_lock[cab_idx]->insertLockHandle(lock367_insert);
+            initClientInputSignal(cab_idx, EP1M_CTRL_LOCK367_INSERTION,
+                                  brake_lock[cab_idx]->isLockHandle() ? 1.0f : 0.0f);
+        }
         brake_lock[cab_idx]->setCombineCranePosition(vc_inputs.getValue(cab_idx, EP1M_CTRL_COMBINE_CRANE));
 
         // Регуляторы яркости (позиция из vc_inputs, пружина — на клиенте)
@@ -245,8 +249,8 @@ void EP1m::stepControls(const double& t, const double& dt)
         {
             bool revers_insert = vc_inputs.getBool(cab_idx, EP1M_CTRL_REVERS_HANDLE);
             km[cab_idx]->insertReversHandle(revers_insert);
-            if (!revers_insert && km[cab_idx]->isReversHandle())
-                initClientInputSignal(cab_idx, EP1M_CTRL_REVERS_HANDLE, 1.0f);
+            initClientInputSignal(cab_idx, EP1M_CTRL_REVERS_HANDLE,
+                                  km[cab_idx]->isReversHandle() ? 1.0f : 0.0f);
         }
         auto rev_pos = static_cast<int>(std::round(vc_inputs.getValue(cab_idx, EP1M_CTRL_REVERS_POS)));
         int cur_pos = static_cast<int>(std::round(km[cab_idx]->getReversHandlePos()));
