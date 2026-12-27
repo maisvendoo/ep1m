@@ -150,8 +150,19 @@ void EP1m::stepControls(const double& t, const double& dt)
             tumblers[BUTTON_SAND][cab_idx].set() : tumblers[BUTTON_SAND][cab_idx].reset();
 
         // Центральная панель тумблеров (ключ + тумблеры)
-        tumblers_panel[cab_idx]->insertKey(vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_KEY_INSERT));
-        tumblers_panel[cab_idx]->setKeyOn(vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_KEY_ON));
+        {
+            bool panel_key_insert = vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_KEY_INSERT);
+            bool panel_key_on = vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_KEY_ON);
+
+            if (panel_key_on)
+                panel_key_insert = true;
+
+            tumblers_panel[cab_idx]->insertKey(panel_key_insert);
+            tumblers_panel[cab_idx]->setKeyOn(panel_key_on);
+
+            initClientInputSignal(cab_idx, EP1M_CTRL_PANEL_KEY_INSERT,
+                                  tumblers_panel[cab_idx]->isKey() ? 1.0f : 0.0f);
+        }
 
         tumblers_panel[cab_idx]->setTumblerState(EP1MTumblersPanel::TUMBLER_MSUD,
                                                  vc_inputs.getBool(cab_idx, EP1M_CTRL_PANEL_MSUD));
