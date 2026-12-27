@@ -1,4 +1,5 @@
 #include    <ep1m.h>
+#include    <ep1m-controls.h>
 
 //------------------------------------------------------------------------------
 //
@@ -103,7 +104,20 @@ void EP1m::stepAutopilot(double t, double dt)
         // Управление КВТ
         loco_crane[cab_idx]->setHandlePosition(auto_control[cab_idx]->kvt_pos);
 
-        auto_control[cab_idx]->spotlight_ON ? tumblers[TUMBLER_SPOTLIGHT_LOW][cab_idx].set() : tumblers[TUMBLER_SPOTLIGHT_LOW][cab_idx].reset();
+        if (auto_control[cab_idx]->spotlight_ON)
+        {
+            tumblers[TUMBLER_SPOTLIGHT_LOW][cab_idx].set();
+            tumblers[TUMBLER_SPOTLIGHT_HIGH][cab_idx].set();
+        }
+        else
+        {
+            tumblers[TUMBLER_SPOTLIGHT_LOW][cab_idx].reset();
+            tumblers[TUMBLER_SPOTLIGHT_HIGH][cab_idx].reset();
+        }
+        initClientInputSignal(cab_idx, EP1M_CTRL_SPOTLIGHT_LOW,
+            tumblers[TUMBLER_SPOTLIGHT_LOW][cab_idx].getState() ? 1.0f : 0.0f);
+        initClientInputSignal(cab_idx, EP1M_CTRL_SPOTLIGHT_HIGH,
+            tumblers[TUMBLER_SPOTLIGHT_HIGH][cab_idx].getState() ? 1.0f : 0.0f);
 
         horn[cab_idx]->lockManualControl(true);
         horn[cab_idx]->setSvistokOn(auto_control[cab_idx]->whistle);

@@ -198,8 +198,17 @@ void EP1m::stepControls(const double& t, const double& dt)
             brake_lock_door[cab_idx].set() : brake_lock_door[cab_idx].reset();
 
         // Автоведение
-        vc_inputs.getBool(cab_idx, EP1M_CTRL_AUTOPILOT) ?
-            autopilot_switcher[cab_idx].set() : autopilot_switcher[cab_idx].reset();
+        {
+            bool ap_cmd = vc_inputs.getBool(cab_idx, EP1M_CTRL_AUTOPILOT);
+
+            if (ap_cmd && !autopilot_switcher[cab_idx].getState())
+            {
+                km[cab_idx]->setReversFwd();
+                initClientInputSignal(cab_idx, EP1M_CTRL_REVERS_POS, 1.0f);
+            }
+
+            ap_cmd ? autopilot_switcher[cab_idx].set() : autopilot_switcher[cab_idx].reset();
+        }
 
         // Маневровый/поездной режим
         vc_inputs.getBool(cab_idx, EP1M_CTRL_SHUNTING_MODE) ?
@@ -252,6 +261,25 @@ void EP1m::stepControls(const double& t, const double& dt)
             float km_level = vc_inputs.getParam(cab_idx, EP1M_CTRL_KM_HANDLE, 0);
             km[cab_idx]->setMode(static_cast<std::int8_t>(km_mode));
             km[cab_idx]->setLevel(km_level);
+        }
+    }
+
+    // При автоведении фиксируем состояние буферных фонарей и подсветки приборов
+    for (auto cab_idx : {CAB1, CAB2})
+    {
+        if (autopilot_switcher[cab_idx].getState())
+        {
+            initClientInputSignal(cab_idx, EP1M_CTRL_DEVICES_LIGHT, 1.0f);
+            initClientInputSignal(cab_idx, EP1M_CTRL_BUFFERLIGHT_L, 1.0f);
+            initClientInputSignal(cab_idx, EP1M_CTRL_BUFFERLIGHT_R, 1.0f);
+            initClientInputSignal(cab_idx, EP1M_CTRL_BUFFERCOLOR_L, 1.0f);
+            initClientInputSignal(cab_idx, EP1M_CTRL_BUFFERCOLOR_R, 1.0f);
+        }
+        else if (autopilot_switcher[1 - cab_idx].getState())
+        {
+            initClientInputSignal(cab_idx, EP1M_CTRL_BUFFERLIGHT_L, 1.0f);
+            initClientInputSignal(cab_idx, EP1M_CTRL_BUFFERLIGHT_R, 0.0f);
+            initClientInputSignal(cab_idx, EP1M_CTRL_BUFFERCOLOR_L, 1.0f);
         }
     }
 
