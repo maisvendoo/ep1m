@@ -283,12 +283,7 @@ void EP1m::stepControls(const double& t, const double& dt)
         }
 
         // Задатчик скорости (внешнее управление из IOController)
-        km[cab_idx]->setVrefLevel(vc_inputs.getValue(cab_idx, EP1M_CTRL_VREF));
-
-        // Ступени ослабления поля МСУД (общие, только клавиши)
-        msud->setFieldWeakStepButtons(
-            vc_inputs.getBool(cab_idx, EP1M_CTRL_FW_STEP_UP),
-            vc_inputs.getBool(cab_idx, EP1M_CTRL_FW_STEP_DOWN));
+        km[cab_idx]->setVrefLevel(vc_inputs.getValue(cab_idx, EP1M_CTRL_VREF));        
 
         // Главная рукоятка КМ (кастомный обработчик KM35).
         // При активном автопилоте ручное управление блокируется —
@@ -349,5 +344,10 @@ void EP1m::stepControls(const double& t, const double& dt)
 
     // Выключатель питания шкафа ШП-21 (общий, только клавиши)
     vc_inputs.getBool(shared_cab, EP1M_CTRL_POWER_SUPPLY) ?
-        tumbler_power_supply.set() : tumbler_power_supply.reset();    
+        tumbler_power_supply.set() : tumbler_power_supply.reset();
+
+    // Ступени ослабления поля МСУД (общие, только клавиши)
+    msud->setFieldWeakStepButtons(
+        vc_inputs.getBool(CAB1, EP1M_CTRL_FW_STEP_UP) || vc_inputs.getBool(CAB2, EP1M_CTRL_FW_STEP_UP),
+        vc_inputs.getBool(CAB1, EP1M_CTRL_FW_STEP_DOWN) || vc_inputs.getBool(CAB2, EP1M_CTRL_FW_STEP_DOWN));
 }
