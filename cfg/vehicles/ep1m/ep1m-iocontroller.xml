@@ -685,9 +685,7 @@
 		<Type>Toggle</Type>
 		<value1>1.0</value1>
 		<value2>0.0</value2>
-		<KeyName>KEY_BackSpace</KeyName>
-		<KeyModOnName>Alt</KeyModOnName>
-		<KeyModOffName>Alt</KeyModOffName>
+		<KeyName>KEY_BackSpace</KeyName>		
 		<ObjectNameCab1>Cab1_Bl367_handle_holder</ObjectNameCab1>
 		<ObjectNameCab2>Cab2_Bl367_handle_holder</ObjectNameCab2>
 	</Control>
