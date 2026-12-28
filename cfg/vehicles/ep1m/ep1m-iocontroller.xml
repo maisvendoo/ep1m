@@ -703,8 +703,8 @@
 		<KeyName>KEY_BackSpace</KeyName>
 		<KeyModOnName>Alt</KeyModOnName>
 		<KeyModOffName>Alt</KeyModOffName>
-		<ObjectNameCab1>CAB1_UBT_KEY_HANDLE_POS</ObjectNameCab1>
-		<ObjectNameCab2>CAB2_UBT_KEY_HANDLE_POS</ObjectNameCab2>
+		<ObjectNameCab1>CAB1_UBT_IS_KEY_HANDLE</ObjectNameCab1>
+		<ObjectNameCab2>CAB2_UBT_IS_KEY_HANDLE</ObjectNameCab2>
 	</Control>
 
 	<!-- Блокировка 367: комбинированный кран -->
