@@ -256,6 +256,8 @@ void EP1m::stepControls(const double& t, const double& dt)
                 brake_lock[cab_idx]->insertLockHandle(false);
             }
 
+            initClientInputSignal(cab_idx, EP1M_CTRL_LOCK367_INSERTION,
+                                  brake_lock[cab_idx]->isLockHandle() ? 1.0f : 0.0f);
             initClientInputSignal(cab_idx, EP1M_CTRL_LOCK_367_STATE,
                                   brake_lock[cab_idx]->isRefStateOn() ? 1.0f : 0.0f);
         }
