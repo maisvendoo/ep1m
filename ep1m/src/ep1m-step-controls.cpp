@@ -248,7 +248,7 @@ void EP1m::stepControls(const double& t, const double& dt)
             if (lock367_insert)
             {
                 brake_lock[cab_idx]->insertLockHandle(true);
-                brake_lock[cab_idx]->setStateOn(true);
+                brake_lock[cab_idx]->setStateOn(lock367_state);
             }
             else
             {
