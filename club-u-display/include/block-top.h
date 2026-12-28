@@ -18,7 +18,6 @@
 
 
 #include <QLabel>
-#include <QTimer>
 
 #include    "image-widget.h"
 #include    "text-paint.h"
@@ -82,10 +81,6 @@ private:
     int oldSheduleH_ = -1;
     int oldSheduleM_ = -1;
     int oldSheduleS_ = -1;
-/*
-    QTimer timeTimer_;
-*/
-
 };
 
 #endif // TOPBLOCK_H

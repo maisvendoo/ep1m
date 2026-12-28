@@ -2,7 +2,6 @@
 #define MIDDLEBLOCK_H
 
 #include <QLabel>
-#include <QTimer>
 
 
 #include    "text-paint.h"
@@ -21,6 +20,7 @@ public:
 
     void blinkingSpeed(bool flag);
 
+    void drawSpeed(bool blink_visible);
 
 private:
     TextPaint*   txtCurSpeed_ = nullptr;
@@ -29,10 +29,7 @@ private:
     int oldSpeed_ = -1;
     int oldSpeedLimit_ = -1;
 
-    QTimer timerForBlink;
     bool forceBlinking_ = true;
-
-
 };
 
 #endif // MIDDLEBLOCK_H

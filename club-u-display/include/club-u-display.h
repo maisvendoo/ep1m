@@ -48,6 +48,9 @@ private:
     double upd_time = 0.0;
     int  upd_block = 0;
 
+    double timerBlink_ = 0.0;
+    double timeoutBlink_ = 0.5;  ///< полупериод для таймера
+
     void initMainWindow();
     void initBlocks_();
 };

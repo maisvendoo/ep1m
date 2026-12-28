@@ -1,8 +1,6 @@
 #ifndef MSUD_DISPLAY_H
 #define MSUD_DISPLAY_H
 
-#include    <QTimer>
-
 #include    "display.h"
 
 #include    "status-bar.h"
@@ -69,14 +67,8 @@ private:
 
     QLabel* labCurTime_;
 
-    QTimer timerTC_;
-    QTimer timerDB_;
-    QTimer timerMK_;
-    QTimer timerDM_;
-    QTimer timerNC_;
-    QTimer timerOB_;
-    QTimer timerKZ_;
-    QTimer timerOV_;
+    double timerBlink_ = 0.0;
+    double timeoutBlink_ = 0.5;  ///< полупериод для таймера
 
     double upd_interval = 0.1;
     double upd_time = 0.0;
@@ -85,15 +77,12 @@ private:
     void initDisplay_();
 
     // Создание и расположение лейбла
-    void createLab_(QLabel* &lab, QSize size,
+    void createLab_(QLabel*& lab, QSize size,
                     QString color,
                     Qt::Alignment align = Qt::AlignHCenter);
 
-    // Создается соединение таймера и лейбла для "моргания"
-    void createConnectionTimer_(QTimer &timer, QLabel* &lab);
-
     // Отображение лейбла/скрытие/стар "моргания"
-    void setStateLabKO_(QLabel* &lab, int signalEnum, QTimer &timer);
+    void setStateLabKO_(QLabel*& lab, int signalEnum, bool blink_visible);
 };
 
 #endif // MSUD_DISPLAY_H

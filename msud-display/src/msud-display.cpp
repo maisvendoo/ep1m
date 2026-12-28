@@ -4,7 +4,6 @@
 #include    <QLabel>
 #include    <QFontDatabase>
 #include    <core/get_module.h>
-//#include    <QTime>
 
 #include    "ep1m-signals.h"
 
@@ -292,23 +291,6 @@ void MsudDisplay::initDisplay_()
 
     createLab_(labCurTime_, QSize(135, fooH), "yellow", Qt::AlignLeft);
     labCurTime_->move(640, 560);
-/*
-    connect(&timeTimer_, &QTimer::timeout, [&]()
-    {
-        labCurTime_->setText(QTime::currentTime().toString("hh.mm.ss"));
-    });
-    timeTimer_.start(1000);
-*/
-
-
-    createConnectionTimer_(timerTC_, labKO_TC_);
-    createConnectionTimer_(timerDB_, labKO_DB_);
-    createConnectionTimer_(timerMK_, labKO_MK_);
-    createConnectionTimer_(timerDM_, labKO_DM_);
-    createConnectionTimer_(timerNC_, labKO_NC_);
-    createConnectionTimer_(timerOB_, labKO_OB_);
-    createConnectionTimer_(timerKZ_, labKO_KZ_);
-    createConnectionTimer_(timerOV_, labKO_OV_);
 }
 
 
@@ -316,7 +298,7 @@ void MsudDisplay::initDisplay_()
 //-----------------------------------------------------------------------------
 //
 //-----------------------------------------------------------------------------
-void MsudDisplay::createLab_(QLabel* &lab, QSize size, QString color, Qt::Alignment align)
+void MsudDisplay::createLab_(QLabel*& lab, QSize size, QString color, Qt::Alignment align)
 {
     lab = new QLabel("0", fon_);
     lab->resize(size);
@@ -329,41 +311,21 @@ void MsudDisplay::createLab_(QLabel* &lab, QSize size, QString color, Qt::Alignm
 }
 
 
-
 //-----------------------------------------------------------------------------
 //
 //-----------------------------------------------------------------------------
-void MsudDisplay::createConnectionTimer_(QTimer &timer, QLabel *&lab)
-{
-    connect(&timer, &QTimer::timeout, [&]()
-    {
-        lab->setVisible(!lab->isVisible());
-    });
-    timer.setInterval(500);
-}
-
-
-
-//-----------------------------------------------------------------------------
-//
-//-----------------------------------------------------------------------------
-void MsudDisplay::setStateLabKO_(QLabel *&lab, int signalEnum, QTimer &timer)
+void MsudDisplay::setStateLabKO_(QLabel*& lab, int signalEnum, bool blink_visible)
 {
     int sigVal = static_cast<int>(input_signals[signalEnum]);
 
     if (sigVal == 2)
     {
-        if (!timer.isActive())
-            timer.start();
+        lab->setVisible(blink_visible);
     }
     else
     {
-        if (timer.isActive())
-            timer.stop();
-
         lab->setVisible(sigVal);
     }
-
 }
 
 
@@ -374,6 +336,14 @@ void MsudDisplay::setStateLabKO_(QLabel *&lab, int signalEnum, QTimer &timer)
 void MsudDisplay::update(double t, double dt)
 {
     (void) t;
+
+    // Увеличиваем таймер мигания
+    timerBlink_ += dt;
+    if (timerBlink_ > timeoutBlink_)
+    {
+        // Закончили положительный полупериод - сбрасываем на отрицательный
+        timerBlink_ = -timeoutBlink_;
+    }
 
     // Интервал обновления
     upd_time += dt;
@@ -387,7 +357,9 @@ void MsudDisplay::update(double t, double dt)
     need_repaint = true;
     upd_time = 0.0;
 
-    if (input_signals[signal_id] == 0.0f)
+    bool cab1 = (signal_id == MSUD_CAB1_POWER);
+    bool cab2 = (signal_id == MSUD_CAB2_POWER);
+    if (!(cab1 || cab2) || input_signals[signal_id] == 0.0f)
     {
         fon_->setVisible(false);
         return;
@@ -402,11 +374,21 @@ void MsudDisplay::update(double t, double dt)
                            .arg(seconds % 60, 2, 10, QChar('0'));
     labCurTime_->setText(cur_time);
 
+    bool blink_visible = (timerBlink_ > 0.0);
+    setStateLabKO_(labKO_TC_, MSUD_TC, blink_visible);
+    setStateLabKO_(labKO_DB_, MSUD_DB, blink_visible);
+    setStateLabKO_(labKO_MK_, MSUD_MK, blink_visible);
+    setStateLabKO_(labKO_DM_, MSUD_DM, blink_visible);
+    setStateLabKO_(labKO_NC_, MSUD_NC, blink_visible);
+    setStateLabKO_(labKO_OB_, MSUD_OB, blink_visible);
+    setStateLabKO_(labKO_KZ_, MSUD_KZ, blink_visible);
+    setStateLabKO_(labKO_OV_, MSUD_OV, blink_visible);
+
     // Обновляем блоки экрана по очереди
     ++upd_block;
 
-    // Блок обновлений №1 и №3
-    if ((upd_block == 1) || (upd_block == 3))
+    // Блок обновлений №1
+    if (upd_block == 1)
     {
         if (static_cast<int>(input_signals[MSUD_MODE]) == 1)
         {
@@ -473,21 +455,7 @@ void MsudDisplay::update(double t, double dt)
     }
 
     // Блок обновлений №2
-    if (upd_block == 2)
-    {
-        setStateLabKO_(labKO_TC_, MSUD_TC, timerTC_);
-        setStateLabKO_(labKO_DB_, MSUD_DB, timerDB_);
-        setStateLabKO_(labKO_MK_, MSUD_MK, timerMK_);
-        setStateLabKO_(labKO_DM_, MSUD_DM, timerDM_);
-        setStateLabKO_(labKO_NC_, MSUD_NC, timerNC_);
-        setStateLabKO_(labKO_OB_, MSUD_OB, timerOB_);
-        setStateLabKO_(labKO_KZ_, MSUD_KZ, timerKZ_);
-        setStateLabKO_(labKO_OV_, MSUD_OV, timerOV_);
-        return;
-    }
-
-    // Блок обновлений №4
-    if (upd_block >= 4)
+    if (upd_block >= 2)
     {
         if (static_cast<int>(input_signals[MSUD_MPK]) == 1)
             labKO_MPK_->setText(KO_MPK1);
@@ -497,12 +465,15 @@ void MsudDisplay::update(double t, double dt)
             labKO_MPK_->setText("");
 
 
-        if (static_cast<int>(input_signals[MSUD_REVERSOR]) == 1)
-            labPC1_->setText(REVERSOR_FWD);
-        else if (static_cast<int>(input_signals[MSUD_REVERSOR]) == 2)
+        if (   (cab1 && (static_cast<int>(input_signals[MSUD_REVERSOR]) == 2))
+            || (cab2 && (static_cast<int>(input_signals[MSUD_REVERSOR]) == 1)))
+        {
             labPC1_->setText(REVERSOR_BWD);
+        }
         else
+        {
             labPC1_->setText(REVERSOR_FWD);
+        }
 
         if (static_cast<int>(input_signals[MSUD_TRACTION_TYPE]) == 1)
         {

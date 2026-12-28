@@ -23,17 +23,6 @@ MiddleBlock::MiddleBlock(QSize _size, QWidget *parent) : QLabel(parent)
     txtCurSpeedLimit_->move(0, 68);
     txtCurSpeedLimit_->setParams(3, 29);
     txtCurSpeedLimit_->setText(QString("000"));
-
-
-    // Моргание скорости, если подходим к ограничению скорости
-    connect(&timerForBlink, &QTimer::timeout, [&]()
-    {
-        if ((oldSpeedLimit_ - oldSpeed_ <= 3) || forceBlinking_)
-            txtCurSpeed_->setVisible(!txtCurSpeed_->isVisible());
-        else
-            txtCurSpeed_->setVisible(true);
-    });
-    timerForBlink.start(500);
 }
 
 
@@ -87,3 +76,18 @@ void MiddleBlock::blinkingSpeed(bool flag)
 }
 
 
+
+//-----------------------------------------------------------------------------
+//
+//-----------------------------------------------------------------------------
+void MiddleBlock::drawSpeed(bool blink_visible)
+{
+    if ((oldSpeedLimit_ - oldSpeed_ <= 3) || forceBlinking_)
+    {
+        txtCurSpeed_->setVisible(blink_visible);
+    }
+    else
+    {
+        txtCurSpeed_->setVisible(true);
+    }
+}

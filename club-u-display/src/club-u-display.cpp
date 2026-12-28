@@ -172,6 +172,14 @@ void ClubUDisplay::update(double t, double dt)
 {
     (void) t;
 
+    // Увеличиваем таймер мигания
+    timerBlink_ += dt;
+    if (timerBlink_ > timeoutBlink_)
+    {
+        // Закончили положительный полупериод - сбрасываем на отрицательный
+        timerBlink_ = -timeoutBlink_;
+    }
+
     // Интервал обновления
     upd_time += dt;
     if ((upd_time < upd_interval) || (signal_id < 0))
@@ -226,6 +234,9 @@ void ClubUDisplay::update(double t, double dt)
 
     int seconds = static_cast<int>(input_signals[SIGNAL_TIME]);
     topBlock_->setCurTime(seconds / 3600, seconds / 60 % 60, seconds % 60);
+
+    bool blink_visible = (timerBlink_ > 0.0);
+    middleBlock_->drawSpeed(blink_visible);
 
     // Обновляем блоки экрана по очереди
     ++upd_block;
