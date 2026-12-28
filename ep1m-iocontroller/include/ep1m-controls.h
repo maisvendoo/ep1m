@@ -125,6 +125,8 @@ enum
     , EP1M_CTRL_FW_STEP_UP = 172          // Кнопка ОП вверх (+)
     , EP1M_CTRL_FW_STEP_DOWN = 173        // Кнопка ОП вниз (-)
 
+    // Поворот рукоятки блокировки 367 (вкл/выкл)
+    , EP1M_CTRL_LOCK_367_STATE = 174
 };
 
 #endif // EP1M_CONTROLS_H
