@@ -183,10 +183,7 @@ void MSUD::setFieldWeakStepButtons(bool button_up, bool button_down)
     // Сохраняем фронтовую логику старых клавиш: фиксируем предыдущее
     // состояние, затем обновляем текущее - field_weak_control реагирует
     // только на изменение (key_state && !old_key_state).
-    old_key_state_plus = key_state_plus;
     key_state_plus = button_up;
-
-    old_key_state_minus = key_state_minus;
     key_state_minus = button_down;
 }
 
@@ -527,19 +524,17 @@ void MSUD::field_weak_control(double t, double dt)
         return;
     }
 
-    if (key_state_plus && !old_key_state_plus)
+    if (key_state_plus && !old_key_state_plus && (msud_output.field_weak_step < STEP3))
     {
         msud_output.field_weak_step++;
     }
+    old_key_state_plus = key_state_plus;
 
-    if (key_state_minus && !old_key_state_minus)
+    if (key_state_minus && !old_key_state_minus && (msud_output.field_weak_step > STEP0))
     {
         msud_output.field_weak_step--;
     }
-
-    msud_output.field_weak_step = std::clamp(msud_output.field_weak_step,
-                                             static_cast<std::uint8_t>(STEP0),
-                                             static_cast<std::uint8_t>(STEP3));
+    old_key_state_minus = key_state_minus;
 
     for (size_t i = 0; i < msud_output.op.size(); ++i)
     {
